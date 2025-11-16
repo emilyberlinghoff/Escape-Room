@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gp2212.escaperoom.GameUi">
+
+    <top>
+        <HBox spacing="10">
+            <children>
+                <Label text="Location:"/>
+                <Label fx:id="locationNameLabel" style="-fx-font-weight: bold;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="New Game" onAction="#onNewGame"/>
+                <Button text="Load" onAction="#onLoadGame"/>
+                <Button text="Save" onAction="#onSaveGame"/>
+            </children>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.7">
+            <items>
+                <VBox spacing="6">
+                    <children>
+                        <Label text="Description"/>
+                        <TextArea fx:id="locationDescriptionArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  prefRowCount="6"/>
+
+                        <Label text="Game Log"/>
+                        <TextArea fx:id="logArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  VBox.vgrow="ALWAYS"/>
+                    </children>
+                    <padding>
+                        <Insets top="10" right="5" bottom="10" left="10"/>
+                    </padding>
+                </VBox>
+
+                <VBox spacing="6">
+                    <children>
+                        <Label text="Inventory"/>
+                        <ListView fx:id="inventoryList" VBox.vgrow="ALWAYS"/>
+
+                        <Label text="Characters Here"/>
+                        <ListView fx:id="charactersList" VBox.vgrow="ALWAYS"/>
+                    </children>
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="5"/>
+                    </padding>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="6">
+            <children>
+                <Label text="Command:"/>
+                <HBox spacing="8">
+                    <children>
+                        <TextField fx:id="commandField"
+                                   onAction="#onExecuteCommand"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="Go" onAction="#onExecuteCommand"/>
+                    </children>
+                </HBox>
+
+                <HBox spacing="8">
+                    <children>
+                        <Button text="Look" onAction="#onLook"/>
+                        <Button text="Use" onAction="#onUse"/>
+                        <Button text="Talk" onAction="#onTalk"/>
+                        <Button text="Help" onAction="#onHelp"/>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets top="0" right="10" bottom="10" left="10"/>
+            </padding>
+        </VBox>
+    </bottom>
+</BorderPane>
