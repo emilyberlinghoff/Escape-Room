@@ -61,6 +61,7 @@ mvn clean javafx:run
 If everything is set up, the Escape Room UI will launch.
 
 # Project Structure
+```bash
 EscapeRoom/
 │   .idea/
 │   ├── .gitignore
@@ -115,6 +116,7 @@ EscapeRoom/
 ├── mvnw
 ├── pom.xml
 └── README.md
+```
 
 # Running a Scenario (Once Implemented)
 1. Click **New Game**
