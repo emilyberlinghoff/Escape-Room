@@ -1,0 +1,156 @@
+# Escape Room – Group 20
+A JavaFX-based point-and-click / text-driven Escape Room engine for CS2212.
+
+This project loads scenario data from JSON or XML and allows the player to:
+- Move between rooms
+- Interact with objects
+- Talk to characters
+- Use items with attributes (sharp, reflective, hot, etc.)
+- Solve puzzles and escape before the turn limit expires
+
+The system is data-driven and supports adding new Escape Room scenarios by simply swapping the data file.
+
+# How to Run the Project
+
+## Prerequisites
+Make sure you have:
+
+### Java 17 or higher
+Check with:
+```bash
+java -version
+```
+### Maven installed
+Check with:
+```bash
+mvn -v
+```
+### JavaFX dependencies
+These are automatically downloaded by Maven using the pom.xml included in the project.
+
+# Running the Game
+There are two ways to run the JavaFX app:
+1. Using IntelliJ (recommended) or
+2. Using Maven from the command line
+
+## 1️Run Using IntelliJ IDEA (Recommended)
+1. Open IntelliJ
+2. Click File → Open…
+2. Select the folder:
+```css
+group20-main/EscapeRoom
+```
+4. IntelliJ will detect this is a Maven project – accept the prompt.
+5. Wait for Maven to download JavaFX libraries (first run only).
+6. In the project tree, open:
+```bash
+src/main/java/gp2212/escaperoom/HelloApplication.java
+```
+7. Right-click → Run 'HelloApplication.main()'
+The game window should open.
+
+## Run from Command Line (Maven)
+1. Navigate into the project directory:
+```bash
+cd EscapeRoom
+```
+2. Run the JavaFX app:
+```bash
+mvn clean javafx:run
+```
+If everything is set up, the Escape Room UI will launch.
+
+# Project Structure
+EscapeRoom/
+│   .idea/
+│   ├── .gitignore
+│   ├── encodings.xml
+│   ├── misc.xml
+│   └── vcs.xml
+├── .mvn/
+│   └── wrapper/
+│       ├── maven-wrapper.jar
+│       └── maven-wrapper.properties
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── gp2212/
+│       │       └── escaperoom/
+│       │           ├── Character.java
+│       │           ├── Command.java
+│       │           ├── GameEngine.java
+│       │           ├── GameObject.java
+│       │           ├── GameUi.java
+│       │           ├── HelloApplication.java
+│       │           ├── HelloController.java
+│       │           ├── Launcher.java
+│       │           └── Player.java
+│       │       module-info.java
+│       └── resources/
+│           └── gp2212/
+│               ├── escaperoom/
+│               ├── game-view.fxml
+│               └── hello-view.fxml
+├── target/
+│   ├── classes/
+│   │   ├── gp2212/
+│   │   │   └── escaperoom/
+│   │   │       ├── Characer.class
+│   │   │       ├── Command.class
+│   │   │       ├── CommandResult.class
+│   │   │       ├── game-view.fxml
+│   │   │       ├── GameEngine.class
+│   │   │       ├── GameException.class
+│   │   │       ├── GameObject.class
+│   │   │       ├── GameUi.class
+│   │   │       ├── GameUi$DummyDataLoader.class
+│   │   │       ├── hell-view.fxml
+│   │   │       ├── HelloApplication.class
+│   │   │       ├── HelloController.class
+│   │   │       ├── Launcher.class
+│   │   │       └── layer.class
+│   │   └── module-info.class
+│   └── test-classes/
+├── .gitignore
+├── mvnw
+├── pom.xml
+└── README.md
+
+# Running a Scenario (Once Implemented)
+1. Click **New Game**
+2. Pick a .json or .xml scenario file (you will create these once the DataLoader is implemented)
+Game loads the first room and you can type commands like:
+```bash
+look
+go north
+take key
+use key on door
+talk guard
+```
+
+# Troubleshooting
+## JavaFX "ClassNotFoundException" errors
+Run using Maven (mvn javafx:run).
+This ensures JavaFX modules are provided correctly.
+
+## IntelliJ cannot find JavaFX
+- Ensure Project SDK = Java 17 (File → Project Structure → Project SDK)
+- Ensure Maven auto-import is ON (File → Settings → Build Tools → Maven → Importing)
+
+## White/empty window
+This usually means:
+- The FXML path is wrong
+- Controller package is wrong
+Make sure the file names match:
+```bash
+resources/gp2212/escaperoom/game-view.fxml
+java/gp2212/escaperoom/GameUi.java
+```
+
+# Authors (Group 20)
+- Emily Berlinghoff
+- Zachary Alexander Hettich
+- Ilia Mehdizadeh-Hakak
+- Tamanna Nair
+- Melvin Clemens Roger
+Western University – CS2212A Fall 2025
