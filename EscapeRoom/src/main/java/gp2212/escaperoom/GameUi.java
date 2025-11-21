@@ -1,4 +1,4 @@
-package EscapeRoom.src.main.java.gp2212.escaperoom;
+package gp2212.escaperoom;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
