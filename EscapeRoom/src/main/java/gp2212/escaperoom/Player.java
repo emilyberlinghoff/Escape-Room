@@ -31,6 +31,9 @@ public class Player {
     /** Number of turns taken so far. */
     private int turnCount;
 
+    /** Name of the player. */
+    private String name;
+
     /**
      * Constructs a new Player with an empty inventory and zero turns.
      *
@@ -63,6 +66,13 @@ public class Player {
     public void setCurrentLocation(Location newLocation) {
         this.currentLocation = newLocation;
     }
+
+    /**
+     * Gets the name of the player
+     *
+     * @return the name of the current player
+     */
+    public String getName() {return this.name;}
 
 
     /**
