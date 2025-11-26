@@ -1,119 +1,62 @@
-package game.core;
+package gp2212.escaperoom;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * Represents the player in the point-and-click adventure game.
+ * Represents the player in the Escape Room game.
  *
- * This class tracks all player-specific state, including:
- *     The player's current location in the game world.
- *     The player's inventory (objects they have picked up).
- *     The number of turns the player has taken.
- *
- * The Player does NOT directly handle command execution logic or UI updates.
- * Those are handled by the GameEngine and the GUI (JavaFX) layer.
- *
- * The Player class closely follows the requirements in the project
- * specification:
- *     Inventory must only contain objects that are marked as pick-up-able.
- *     Turns increment each time the user performs any command.
- *     Current location must be tracked so the engine can update the view.
+ * Tracks:
+ *  - current location
+ *  - inventory
+ *  - turn count
+ *  - player name
  */
 public class Player {
 
     /** The location the player is currently in. */
     private Location currentLocation;
 
-    /** List of objects currently in the player's inventory. */
-    private final List<GameObject> inventory;
+    /** Objects the player is carrying. */
+    private final List<GameObject> inventory = new ArrayList<>();
 
     /** Number of turns taken so far. */
     private int turnCount;
 
-    /** Name of the player. */
-    private String name;
+    /** Name of the player (for flavour). */
+    private String name = "Player";
 
     /**
-     * Constructs a new Player with an empty inventory and zero turns.
-     *
-     * @param startingLocation the initial location where the player begins
+     * Construct a new player starting at the given location.
      */
     public Player(Location startingLocation) {
-        this.currentLocation = startingLocation;
-        this.inventory = new ArrayList<>();
-        this.turnCount = 0;
+        this.currentLocation = Objects.requireNonNull(startingLocation);
     }
 
+    // ---------------- Location ----------------
 
-    /**
-     * Gets the current location of the player.
-     *
-     * @return the player's current Location
-     */
     public Location getCurrentLocation() {
         return currentLocation;
     }
 
-    /**
-     * Moves the player to a new location.
-     *
-     * This does NOT increment turn count; the GameEngine is responsible
-     * for incrementing turns whenever a command is executed.
-     *
-     * @param newLocation the destination location
-     */
-    public void setCurrentLocation(Location newLocation) {
-        this.currentLocation = newLocation;
+    public void setCurrentLocation(Location location) {
+        this.currentLocation = Objects.requireNonNull(location);
     }
 
-    /**
-     * Gets the name of the player
-     *
-     * @return the name of the current player
-     */
-    public String getName() {return this.name;}
-
+    // ---------------- Inventory ----------------
 
     /**
-     * Returns the player's inventory as an unmodifiable list.
-     *
-     * @return list of GameObject items in inventory
+     * @return an unmodifiable view of the player's inventory.
      */
     public List<GameObject> getInventory() {
         return List.copyOf(inventory);
     }
 
-    /**
-     * Adds an object to the player's inventory.
-     *
-     * This should only be called after verifying the object:
-     *
-     *     exists in the current location
-     *     is pick-up-able (not fixed)
-     *
-     * @param obj the GameObject to add
-     */
     public void addToInventory(GameObject obj) {
-        inventory.add(obj);
+        inventory.add(Objects.requireNonNull(obj));
     }
 
-    /**
-     * Removes an object from the player's inventory.
-     *
-     * @param obj the GameObject to remove
-     * @return true if the object was removed, false if it was not found
-     */
-    public boolean removeFromInventory(GameObject obj) {
-        return inventory.remove(obj);
-    }
-
-    /**
-     * Checks whether a specific object is in the player's inventory.
-     *
-     * @param name the unique name of the object
-     * @return true if the object is in inventory, false otherwise
-     */
     public boolean hasInInventory(String name) {
         for (GameObject obj : inventory) {
             if (obj.getName().equalsIgnoreCase(name)) {
@@ -123,12 +66,6 @@ public class Player {
         return false;
     }
 
-    /**
-     * Retrieves an object from inventory by name.
-     *
-     * @param name the object's unique name
-     * @return the matching GameObject, or null if not found
-     */
     public GameObject getInventoryObject(String name) {
         for (GameObject obj : inventory) {
             if (obj.getName().equalsIgnoreCase(name)) {
@@ -138,36 +75,34 @@ public class Player {
         return null;
     }
 
+    // ---------------- Turns ----------------
 
-    /**
-     * Increments the player's turn count by 1.
-     *
-     * <p>This is called by GameEngine after any command executes.</p>
-     */
-    public void incrementTurnCount() {
+    public void incrementTurn() {
         turnCount++;
     }
 
-    /**
-     * Gets the number of turns taken by the player.
-     *
-     * @return turn count
-     */
     public int getTurnCount() {
         return turnCount;
     }
 
+    // ---------------- Name ----------------
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = Objects.requireNonNull(name);
+    }
+
+    // ---------------- Reset ----------------
+
     /**
-     * Resets the player's state to begin a new game.
-     *
-     * <p>Inventory is cleared, turn count is set to zero,
-     * and the location is set to the specified starting location.</p>
-     *
-     * @param startingLocation the location the player should restart in
+     * Reset the player's state for a new game.
      */
     public void reset(Location startingLocation) {
         inventory.clear();
         turnCount = 0;
-        this.currentLocation = startingLocation;
+        this.currentLocation = Objects.requireNonNull(startingLocation);
     }
 }

@@ -56,7 +56,7 @@ cd EscapeRoom
 ```
 2. Run the JavaFX app:
 ```bash
-mvn clean javafx:run
+./mvnw clean javafx:run
 ```
 If everything is set up, the Escape Room UI will launch.
 
@@ -79,19 +79,32 @@ EscapeRoom/
 │       │       └── escaperoom/
 │       │           ├── Character.java
 │       │           ├── Command.java
+│       │           ├── Connection.java
+│       │           ├── DataLoader.java
+│       │           ├── GameData.java
 │       │           ├── GameEngine.java
 │       │           ├── GameObject.java
 │       │           ├── GameUi.java
 │       │           ├── HelloApplication.java
 │       │           ├── HelloController.java
 │       │           ├── Launcher.java
+│       │           ├── Location.java
 │       │           └── Player.java
 │       │       module-info.java
 │       └── resources/
 │           └── gp2212/
 │               ├── escaperoom/
 │               ├── game-view.fxml
-│               └── hello-view.fxml
+│               ├── hello-view.fxml
+│               ├── main-menu.fxml
+│               ├── MainMenuController.java
+│               ├── styles.css
+│               └── images/
+│                   ├── room1.png
+│                   ├── room2.png
+│                   ├── room3.png
+│                   ├── room4.png
+│                   └── room5.png
 ├── target/
 │   ├── classes/
 │   │   ├── gp2212/
@@ -155,4 +168,8 @@ java/gp2212/escaperoom/GameUi.java
 - Ilia Mehdizadeh-Hakak
 - Tamanna Nair
 - Melvin Clemens Roger
+
+# Resources
+- https://chatgpt.com/share/69273da4-3228-8000-abc5-354af59bedd6 to generate background images
+
 Western University – CS2212A Fall 2025

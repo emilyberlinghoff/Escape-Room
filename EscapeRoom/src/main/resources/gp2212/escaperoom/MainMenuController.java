@@ -1,0 +1,56 @@
+package gp2212.escaperoom;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.IOException;
+
+public class MainMenuController {
+
+    private Stage getStage() {
+        return (Stage) newGameBtn.getScene().getWindow();
+    }
+
+    @FXML
+    private javafx.scene.control.Button newGameBtn;
+
+    @FXML
+    protected void onNewGame(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("game-view.fxml"));
+            Scene gameScene = new Scene(loader.load(), 900, 600);
+            gameScene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+
+            Stage stage = getStage();
+            stage.setScene(gameScene);
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    protected void onLoadGame(ActionEvent event) {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Load Saved Game");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Save Files", "*.txt", "*.sav"));
+
+        File file = chooser.showOpenDialog(getStage());
+        if (file != null) {
+            System.out.println("Load game from: " + file.getAbsolutePath());
+            // TODO: integrate with your backend’s load system
+        }
+    }
+
+    @FXML
+    protected void onQuit(ActionEvent event) {
+        Stage stage = getStage();
+        stage.close();
+    }
+}

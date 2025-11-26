@@ -1,62 +1,31 @@
-package game.commands;
-
-import game.core.GameEngine;
+package gp2212.escaperoom;
 
 /**
- * Represents a command the player can execute.
+ * Minimal command abstraction for the Escape Room game.
  *
- * Each command has:
- * - A name (primary keyword)
- * - Zero or more aliases
- *
- * All command classes extend this abstract class and implement the perform method,
- * which defines how the command behaves when executed.
+ * For now, commands are not fully wired; this exists so the engine compiles.
+ * GameEngine.executeCommand(Command) calls Command.execute(GameEngine).
  */
 public abstract class Command {
 
-    /** Primary name of the command (example: "go"). */
     private final String name;
 
-    /** List of alternative names for the same command. */
-    private final String[] aliases;
-
-    /**
-     * Constructs a command with a primary name and optional aliases.
-     *
-     * @param name    the main command word
-     * @param aliases optional alternative names
-     */
-    public Command(String name, String... aliases) {
+    protected Command(String name) {
         this.name = name;
-        this.aliases = aliases != null ? aliases : new String[0];
     }
 
     /**
-     * Returns the main command name.
-     *
-     * @return the command name
+     * @return the primary command name (e.g., "look", "use").
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Returns all alias words for this command.
+     * Execute this command against the given engine.
      *
-     * @return array of aliases
+     * @param engine the game engine
+     * @return result to show in the UI
      */
-    public String[] getAliases() {
-        return aliases;
-    }
-
-    /**
-     * Executes the command's behavior.
-     *
-     * This is implemented in each individual command subclass.
-     *
-     * @param engine the GameEngine managing the game state
-     * @param args   any additional words the player typed after the command
-     * @return text describing the result of the action
-     */
-    public abstract String perform(GameEngine engine, String[] args);
+    public abstract CommandResult execute(GameEngine engine);
 }
