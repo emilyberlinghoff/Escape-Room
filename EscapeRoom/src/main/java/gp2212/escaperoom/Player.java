@@ -36,10 +36,16 @@ public class Player {
 
     // ---------------- Location ----------------
 
+    /**
+     * @return the location the player is currently in.
+     */
     public Location getCurrentLocation() {
         return currentLocation;
     }
 
+    /**
+     * Set the player's current location.
+     */
     public void setCurrentLocation(Location location) {
         this.currentLocation = Objects.requireNonNull(location);
     }
@@ -53,10 +59,16 @@ public class Player {
         return List.copyOf(inventory);
     }
 
+    /**
+     * Add an object to the player's inventory.
+     */
     public void addToInventory(GameObject obj) {
         inventory.add(Objects.requireNonNull(obj));
     }
 
+    /**
+     * Remove an object from the player's inventory.
+     */
     public boolean hasInInventory(String name) {
         for (GameObject obj : inventory) {
             if (obj.getName().equalsIgnoreCase(name)) {
@@ -66,6 +78,9 @@ public class Player {
         return false;
     }
 
+    /**
+     * Remove an object from the player's inventory.
+     */
     public GameObject getInventoryObject(String name) {
         for (GameObject obj : inventory) {
             if (obj.getName().equalsIgnoreCase(name)) {
@@ -77,20 +92,32 @@ public class Player {
 
     // ---------------- Turns ----------------
 
+    /**
+     * Increment the turn count by one.
+     */
     public void incrementTurn() {
         turnCount++;
     }
 
+    /**
+     * @return the number of turns taken so far.
+     */
     public int getTurnCount() {
         return turnCount;
     }
 
     // ---------------- Name ----------------
 
+    /**
+     * @return the player's name.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Set the player's name.
+     */
     public void setName(String name) {
         this.name = Objects.requireNonNull(name);
     }

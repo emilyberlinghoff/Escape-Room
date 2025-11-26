@@ -10,6 +10,11 @@ public abstract class Command {
 
     private final String name;
 
+    /**
+     * Construct a new command with the given name.
+     *
+     * @param name the primary command name (e.g., "look", "use")
+     */
     protected Command(String name) {
         this.name = name;
     }

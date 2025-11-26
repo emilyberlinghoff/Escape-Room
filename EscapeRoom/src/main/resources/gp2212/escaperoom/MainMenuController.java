@@ -10,16 +10,22 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Controller for the main menu UI.
+ */
 public class MainMenuController {
 
+    /** @return the current stage. */
     private Stage getStage() {
         return (Stage) newGameBtn.getScene().getWindow();
     }
 
     @FXML
+    /** New Game button. */
     private javafx.scene.control.Button newGameBtn;
 
     @FXML
+    /** Load Game button. */
     protected void onNewGame(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("game-view.fxml"));
@@ -36,6 +42,7 @@ public class MainMenuController {
     }
 
     @FXML
+    /** Load Game button. */
     protected void onLoadGame(ActionEvent event) {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Load Saved Game");
@@ -49,6 +56,7 @@ public class MainMenuController {
     }
 
     @FXML
+    /** Quit button. */
     protected void onQuit(ActionEvent event) {
         Stage stage = getStage();
         stage.close();

@@ -5,11 +5,16 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Minimal character (NPC) in the Escape Room game.
+ * Represents a character (NPC) in the adventure game.
  *
- * This is enough for the UI:
- *  - Characters have an id, name, description (via GameObject)
- *  - They can optionally have dialogue lines.
+ * Characters behave similarly to fixed GameObjects but have additional
+ * functionality:
+ *     They can be talked to, speaking phrases in a predetermined order.
+ *     They can be given objects by the player.
+ *     They may give items back to the player depending on GiveRules.
+ *
+ * Characters do NOT move, cannot be picked up, and typically have empty
+ * attribute lists. They reside inside a Location just like objects.
  */
 public class Character extends GameObject {
 
@@ -19,6 +24,9 @@ public class Character extends GameObject {
     /** Index of next phrase to speak. */
     private int dialogueIndex = 0;
 
+    /**
+     * Construct a new character with the given id, name, and description.
+     */
     public Character(String id, String name, String description) {
         super(id, name, description);
     }
