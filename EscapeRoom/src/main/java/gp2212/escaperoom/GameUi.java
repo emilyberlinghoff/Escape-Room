@@ -23,7 +23,7 @@ public class GameUi {
     @FXML private TextArea logArea;
     @FXML private ListView<String> inventoryList;
     @FXML private ListView<String> charactersList;
-    @FXML private TextField commandField;
+    @FXML private TextField codeField;
 
     private GameEngine gameEngine;
 

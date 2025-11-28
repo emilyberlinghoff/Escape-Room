@@ -61,4 +61,25 @@ public class MainMenuController {
         Stage stage = getStage();
         stage.close();
     }
+
+    @FXML
+    private void onScoreBoard(ActionEvent e) {
+        System.out.println("TODO: open score board");
+    }
+
+    @FXML
+    private void onSettings(ActionEvent e) {
+        System.out.println("TODO: open settings");
+    }
+
+    @FXML
+    private void onInstructions(ActionEvent e) {
+        System.out.println("TODO: open instructions");
+    }
+
+    @FXML
+    private void onCredits(ActionEvent e) {
+        System.out.println("TODO: open credits");
+    }
+
 }

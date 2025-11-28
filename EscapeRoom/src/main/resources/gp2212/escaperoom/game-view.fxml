@@ -1,39 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="gp2212.escaperoom.GameUi">
+            fx:controller="gp2212.escaperoom.GameUi"
+            stylesheets="@styles.css"
+            styleClass="play-root">
 
+    <!-- TOP: location + in-game new/load/save -->
     <top>
-        <HBox spacing="10">
-            <children>
-                <Label text="Location:"/>
-                <Label fx:id="locationNameLabel" style="-fx-font-weight: bold;"/>
-                <Pane HBox.hgrow="ALWAYS"/>
-                <Button text="New Game" onAction="#onNewGame"/>
-                <Button text="Load" onAction="#onLoadGame"/>
-                <Button text="Save" onAction="#onSaveGame"/>
-            </children>
+        <HBox spacing="10" alignment="CENTER_LEFT">
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
+            <children>
+                <Label text="Location:"/>
+                <Label fx:id="locationNameLabel" styleClass="label-location"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="New Game" onAction="#onNewGame"/>
+                <Button text="Load"     onAction="#onLoadGame"/>
+                <Button text="Save"     onAction="#onSaveGame"/>
+            </children>
         </HBox>
     </top>
 
+    <!-- CENTER: left column + main play area -->
     <center>
-        <SplitPane dividerPositions="0.7">
-            <items>
-                <VBox spacing="6">
+        <BorderPane>
+            <!-- LEFT COLUMN: Enter Code, Inventory, Characters/Clues -->
+            <left>
+                <VBox spacing="8" prefWidth="220">
+                    <padding>
+                        <Insets top="10" right="5" bottom="10" left="10"/>
+                    </padding>
+                    <children>
+                        <Label text="Enter Code:"/>
+                        <!-- purely visual for now; wire later if you want -->
+                        <TextField fx:id="codeField" promptText="Enter code..."/>
+
+                        <Separator/>
+
+                        <Label text="Inventory"/>
+                        <ListView fx:id="inventoryList" VBox.vgrow="ALWAYS"/>
+
+                        <Separator/>
+
+                        <Label text="Characters Here"/>
+                        <ListView fx:id="charactersList" VBox.vgrow="ALWAYS"/>
+                    </children>
+                </VBox>
+            </left>
+
+            <!-- MAIN AREA: Description + Game Log (big grey area) -->
+            <center>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="5"/>
+                    </padding>
                     <children>
                         <Label text="Description"/>
                         <TextArea fx:id="locationDescriptionArea"
                                   editable="false"
                                   wrapText="true"
-                                  prefRowCount="6"/>
+                                  prefRowCount="4"/>
 
                         <Label text="Game Log"/>
                         <TextArea fx:id="logArea"
@@ -41,52 +73,49 @@
                                   wrapText="true"
                                   VBox.vgrow="ALWAYS"/>
                     </children>
-                    <padding>
-                        <Insets top="10" right="5" bottom="10" left="10"/>
-                    </padding>
                 </VBox>
-
-                <VBox spacing="6">
-                    <children>
-                        <Label text="Inventory"/>
-                        <ListView fx:id="inventoryList" VBox.vgrow="ALWAYS"/>
-
-                        <Label text="Characters Here"/>
-                        <ListView fx:id="charactersList" VBox.vgrow="ALWAYS"/>
-                    </children>
-                    <padding>
-                        <Insets top="10" right="10" bottom="10" left="5"/>
-                    </padding>
-                </VBox>
-            </items>
-        </SplitPane>
+            </center>
+        </BorderPane>
     </center>
 
+    <!-- BOTTOM: command line + action buttons -->
     <bottom>
-        <VBox spacing="6">
+        <VBox spacing="8">
+            <padding>
+                <Insets top="4" right="10" bottom="10" left="10"/>
+            </padding>
             <children>
-                <Label text="Command:"/>
-                <HBox spacing="8">
+                <!-- Command field -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
                     <children>
+                        <Label text="Command:"/>
                         <TextField fx:id="commandField"
                                    onAction="#onExecuteCommand"
-                                   HBox.hgrow="ALWAYS"/>
+                                   HBox.hgrow="ALWAYS"
+                                   promptText="Type a command or use the buttons below"/>
                         <Button text="Go" onAction="#onExecuteCommand"/>
                     </children>
                 </HBox>
 
-                <HBox spacing="8">
+                <!-- Action bar: map to your mockup labels -->
+                <HBox spacing="8" alignment="CENTER">
                     <children>
-                        <Button text="Look" onAction="#onLook"/>
-                        <Button text="Use" onAction="#onUse"/>
-                        <Button text="Talk" onAction="#onTalk"/>
-                        <Button text="Help" onAction="#onHelp"/>
+                        <!-- existing handlers so GameUi still works -->
+                        <Button text="Look"  onAction="#onLook"/>
+                        <Button text="Use"   onAction="#onUse"/>
+                        <Button text="Talk"  onAction="#onTalk"/>
+                        <Button text="Help"  onAction="#onHelp"/>
+
+                        <!-- extra buttons; no handlers yet, so they are safe -->
+                        <Button text="Open/Close"/>
+                        <Button text="Examine"/>
+                        <Button text="Pick Up/Drop"/>
+                        <Button text="Give"/>
+                        <Button text="Clue"/>
+                        <Button text="Pause"/>
                     </children>
                 </HBox>
             </children>
-            <padding>
-                <Insets top="0" right="10" bottom="10" left="10"/>
-            </padding>
         </VBox>
     </bottom>
 </BorderPane>
