@@ -12,7 +12,7 @@ public class Location {
     private final String longDescription;
     private final boolean endingLocation;
 
-    // Characters currently in this location. 
+    // Characters currently in this location.
     private final List<Character> characters;
 
     // Objects currently in this location.
@@ -64,11 +64,26 @@ public class Location {
     // Map of all exits from this room
     public Map<String, Connection> getConnections() { return connections; }
 
-    // get a connection for a direction.
+    // Get a connection for a direction.
     public Connection getConnection(String direction) {
         if (direction == null || connections.isEmpty()) {
             return null;
         }
         return connections.get(direction.toLowerCase());
+    }
+
+    // Finds an object in this location by its name
+     
+    public GameObject getObjectByName(String name) {
+        if (name == null || objects.isEmpty()) {
+            return null;
+        }
+
+        for (GameObject obj : objects) {
+            if (obj != null && name.equalsIgnoreCase(obj.getName())) {
+                return obj;
+            }
+        }
+        return null;
     }
 }
