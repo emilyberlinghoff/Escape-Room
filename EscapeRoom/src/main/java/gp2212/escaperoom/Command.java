@@ -27,6 +27,17 @@ public abstract class Command {
     }
 
     /**
+     * Performs the command's action.
+     *
+     * Implemented by each subclass to define what the command does.
+     *
+     * @param engine the GameEngine managing the game's state
+     * @param args   additional words following the command
+     * @return result text describing the outcome
+     */
+    public abstract String perform(GameEngine engine, String[] args);
+
+    /**
      * Execute this command against the given engine.
      *
      * @param engine the game engine
