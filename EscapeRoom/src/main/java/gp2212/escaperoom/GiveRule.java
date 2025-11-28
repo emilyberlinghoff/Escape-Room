@@ -140,7 +140,7 @@ public class GiveRule {
         }
 
         if (requiredAttribute != null) {
-            return obj.getAttributes().contains(requiredAttribute);
+            return obj.getAttributes().containsKey(requiredAttribute);
         }
 
         return false;
