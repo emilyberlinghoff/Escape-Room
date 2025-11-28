@@ -2,12 +2,9 @@ package gp2212.escaperoom;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
-/**
- * Very small placeholder implementation of a Location.
- *
- * Exists so GameEngine + GameUi can compile.
- */
+// Represents a room/location in the escape room world.
 public class Location {
 
     private final String id;
@@ -15,11 +12,39 @@ public class Location {
     private final String longDescription;
     private final boolean endingLocation;
 
-    public Location(String id, String name, String longDescription, boolean endingLocation) {
+    // Characters currently in this location. 
+    private final List<Character> characters;
+
+    // Objects currently in this location.
+    private final List<GameObject> objects;
+
+    // Exits from this location, keyed by direction "north", "east"...
+    private final Map<String, Connection> connections;
+
+    public Location(String id,
+                    String name,
+                    String longDescription,
+                    boolean endingLocation,
+                    List<Character> characters,
+                    List<GameObject> objects,
+                    Map<String, Connection> connections) {
+
         this.id = id;
         this.name = name;
         this.longDescription = longDescription;
         this.endingLocation = endingLocation;
+
+        this.characters = characters == null
+                ? Collections.emptyList()
+                : List.copyOf(characters);
+
+        this.objects = objects == null
+                ? Collections.emptyList()
+                : List.copyOf(objects);
+
+        this.connections = connections == null
+                ? Collections.emptyMap()
+                : Map.copyOf(connections);
     }
 
     public String getId() { return id; }
@@ -30,13 +55,20 @@ public class Location {
 
     public boolean isEndingLocation() { return endingLocation; }
 
-    public Connection getConnection(String direction) {
-        // No real map yet; always "no connection".
-        return null;
-    }
+    // All characters here
+    public List<Character> getCharacters() { return characters; }
 
-    public List<Character> getCharacters() {
-        // No characters by default.
-        return Collections.emptyList();
+    // All objects here
+    public List<GameObject> getObjects() { return objects; }
+
+    // Map of all exits from this room
+    public Map<String, Connection> getConnections() { return connections; }
+
+    // get a connection for a direction.
+    public Connection getConnection(String direction) {
+        if (direction == null || connections.isEmpty()) {
+            return null;
+        }
+        return connections.get(direction.toLowerCase());
     }
 }
