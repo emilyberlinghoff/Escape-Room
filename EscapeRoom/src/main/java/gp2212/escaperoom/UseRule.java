@@ -182,7 +182,7 @@ public class UseRule {
             return primaryObjectName.equalsIgnoreCase(obj.getName());
         }
         if (primaryAttribute != null) {
-            return obj.getAttributes().contains(primaryAttribute);
+            return obj.getAttributes().containsKey(primaryAttribute);
         }
         return false;
     }
@@ -205,13 +205,13 @@ public class UseRule {
         if (primaryObjectName != null) {
             primaryMatches = primaryObjectName.equalsIgnoreCase(first.getName());
         } else if (primaryAttribute != null) {
-            primaryMatches = first.getAttributes().contains(primaryAttribute);
+            primaryMatches = first.getAttributes().containsKey(primaryAttribute);
         }
 
         if (secondaryObjectName != null) {
             secondaryMatches = secondaryObjectName.equalsIgnoreCase(second.getName());
         } else if (secondaryAttribute != null) {
-            secondaryMatches = second.getAttributes().contains(secondaryAttribute);
+            secondaryMatches = second.getAttributes().containsKey(secondaryAttribute);
         }
 
         return primaryMatches && secondaryMatches;
