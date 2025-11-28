@@ -1,34 +1,35 @@
 package gp2212.escaperoom;
 
-/**
- * Minimal placeholder for a connection between two locations.
- */
 public class Connection {
 
-    /** ID of the location this connection leads to. */
+    // command that activates this connection, e.g. "north".
+    private final String direction;
+
+    // ID of the location the connection leads to.
     private final String targetLocationId;
 
-    /** Whether this connection is locked. */
+    // Whether this connection is locked.
     private final boolean locked;
 
-    /**
-     * Construct a new connection.
-     *
-     * @param targetLocationId ID of the location this connection leads to
-     * @param locked whether this connection is locked
-     */
-    public Connection(String targetLocationId, boolean locked) {
+    public Connection(String direction, String targetLocationId, boolean locked) {
+        this.direction = direction;
         this.targetLocationId = targetLocationId;
         this.locked = locked;
     }
 
-    /** @return whether this connection is locked. */
+    //Direction text like "north", "south",...
+    public String getDirection() {
+        return direction;
+    }
+
+    // Whether this connection is locked.
     public boolean isLocked() {
         return locked;
     }
 
-    /** @return ID of the location this connection leads to. */
+    // ID of the location this connection leads to.
     public String getTargetLocationId() {
         return targetLocationId;
     }
 }
+
