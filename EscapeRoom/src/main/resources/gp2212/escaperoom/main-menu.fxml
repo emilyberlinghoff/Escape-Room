@@ -13,21 +13,44 @@
            styleClass="menu-root">
 
     <VBox fx:id="root"
-          spacing="10"
+          spacing="12"
           alignment="CENTER"
           styleClass="menu-panel">
         <padding>
             <Insets top="40" right="60" bottom="40" left="60"/>
         </padding>
 
+        <!-- Title -->
         <Label text="Main Menu" styleClass="label-title"/>
 
-        <Button text="Start Game"           onAction="#onNewGame"   styleClass="menu-button"/>
-        <Button text="Load Previous Game"   onAction="#onLoadGame"  styleClass="menu-button"/>
-        <Button text="Score Board"          onAction="#onScoreBoard" styleClass="menu-button"/>
-        <Button text="Settings"             onAction="#onSettings"  styleClass="menu-button"/>
-        <Button text="Instructions"         onAction="#onInstructions" styleClass="menu-button"/>
-        <Button text="Credits"              onAction="#onCredits"   styleClass="menu-button"/>
-        <Button text="Exit"                 onAction="#onQuit"      styleClass="menu-button"/>
+        <!-- Buttons -->
+        <Button text="Start Game"
+                onAction="#onNewGame"
+                styleClass="menu-button"/>
+
+        <Button text="Load Previous Game"
+                onAction="#onLoadGame"
+                styleClass="menu-button"/>
+
+        <Button text="Score Board"
+                onAction="#onScoreBoard"
+                styleClass="menu-button"/>
+
+        <Button text="Settings"
+                onAction="#onSettings"
+                styleClass="menu-button"/>
+
+        <Button text="Instructions"
+                onAction="#onInstructions"
+                styleClass="menu-button"/>
+
+        <Button text="Credits"
+                onAction="#onCredits"
+                styleClass="menu-button"/>
+
+        <Button text="Exit"
+                onAction="#onQuit"
+                styleClass="menu-button"/>
+
     </VBox>
 </StackPane>

@@ -7,6 +7,7 @@ import javafx.stage.Window;
 
 import java.io.File;
 import java.nio.file.Path;
+import javafx.scene.control.TextField;
 
 /**
  * JavaFX UI controller for the Escape Room game.
@@ -24,6 +25,7 @@ public class GameUi {
     @FXML private ListView<String> inventoryList;
     @FXML private ListView<String> charactersList;
     @FXML private TextField codeField;
+    @FXML private TextField commandField;
 
     private GameEngine gameEngine;
 
