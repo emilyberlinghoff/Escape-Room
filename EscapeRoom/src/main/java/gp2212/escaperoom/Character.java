@@ -28,7 +28,7 @@ public class Character extends GameObject {
      * Construct a new character with the given id, name, and description.
      */
     public Character(String id, String name, String description) {
-        super(id, name, description);
+        super(id, name, description, false);
     }
 
     /**

@@ -26,6 +26,7 @@ public abstract class GameObject {
     private final String id;            // Unique identifier
     private String name;                // Display name
     private String description;         // Long description
+    private boolean canBePicked;        // can be picked up or not
 
     // Arbitrary attributes like “sharp”, “hot”, “heavy”, “flammable”
     private final Map<String, Boolean> attributes = new HashMap<>();
@@ -35,11 +36,13 @@ public abstract class GameObject {
      * @param id unique stable ID
      * @param name display name
      * @param description long description
+     * @param canBePicked whether it can be picked up
      */
-    public GameObject(String id, String name, String description) {
+    public GameObject(String id, String name, String description, boolean canBePicked) {
         this.id = Objects.requireNonNull(id, "id must not be null");
         this.name = Objects.requireNonNull(name, "name must not be null");
         this.description = Objects.requireNonNull(description, "description must not be null");
+        this.canBePicked = canBePicked;
     }
 
     // -------------------------------------------------------------------------
@@ -68,6 +71,10 @@ public abstract class GameObject {
 
     public void setDescription(String description) {
         this.description = Objects.requireNonNull(description, "description must not be null");
+    }
+
+    public boolean canBePickedUp() {
+        return canBePicked;
     }
 
     // -------------------------------------------------------------------------

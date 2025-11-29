@@ -90,6 +90,13 @@ public class Player {
         return null;
     }
 
+    /**
+     * Remove an object from the player's inventory.
+     */
+    public void removeFromInventory(GameObject obj) {
+        inventory.remove(obj);
+    }
+
     // ---------------- Turns ----------------
 
     /**
