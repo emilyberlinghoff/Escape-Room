@@ -20,7 +20,6 @@
                 <Label text="Location:"/>
                 <Label fx:id="locationNameLabel" styleClass="label-location"/>
                 <Pane HBox.hgrow="ALWAYS"/>
-                <Button text="New Game" onAction="#onNewGame"/>
                 <Button text="Load"     onAction="#onLoadGame"/>
                 <Button text="Save"     onAction="#onSaveGame"/>
             </children>
