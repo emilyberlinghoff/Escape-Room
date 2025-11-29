@@ -1,9 +1,9 @@
 package gp2212.escaperoom;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.ArrayList;
 
 // Represents a room/location in the escape room world.
 public class Location {
@@ -16,7 +16,7 @@ public class Location {
     // Characters currently in this location.
     private final List<Character> characters;
 
-    // Objects currently in this location.
+    // Objects currently in this location (mutable list).
     private final List<GameObject> objects;
 
     // Exits from this location, keyed by direction "north", "east"...
@@ -37,11 +37,12 @@ public class Location {
 
         this.characters = characters == null
                 ? Collections.emptyList()
-                : List.copyOf(characters);
+                : new ArrayList<>(characters);
 
+        // make a mutable copy so we can add/remove items
         this.objects = objects == null
-                ? Collections.emptyList()
-                : List.copyOf(objects);
+                ? new ArrayList<>()
+                : new ArrayList<>(objects);
 
         this.connections = connections == null
                 ? Collections.emptyMap()
@@ -57,10 +58,10 @@ public class Location {
     public boolean isEndingLocation() { return endingLocation; }
 
     // All characters here
-    public List<Character> getCharacters() { return characters; }
+    public List<Character> getCharacters() { return Collections.unmodifiableList(characters); }
 
     // All objects here
-    public List<GameObject> getObjects() { return objects; }
+    public List<GameObject> getObjects() { return Collections.unmodifiableList(objects); }
 
     // Map of all exits from this room
     public Map<String, Connection> getConnections() { return connections; }
@@ -73,13 +74,11 @@ public class Location {
         return connections.get(direction.toLowerCase());
     }
 
-    //Finds an object in this location by its name (case-insensitive).
-    
+    // Finds an object in this location by its name.
     public GameObject getObjectByName(String name) {
         if (name == null || objects.isEmpty()) {
             return null;
         }
-
         for (GameObject obj : objects) {
             if (obj != null && name.equalsIgnoreCase(obj.getName())) {
                 return obj;
@@ -88,38 +87,24 @@ public class Location {
         return null;
     }
 
-
-     //Returns a new Location with the first object whose name matches
-    public Location withoutObjectNamed(String name) {
+    //Remove the first object whose name matches 
+    public boolean removeObjectByName(String name) {
         if (name == null || objects.isEmpty()) {
-            return this;
+            return false;
         }
-
-        ArrayList<GameObject> mutable = new ArrayList<>(objects);
-        GameObject toRemove = null;
-
-        for (GameObject obj : mutable) {
+        for (GameObject obj : objects) {
             if (obj != null && name.equalsIgnoreCase(obj.getName())) {
-                toRemove = obj;
-                break;
+                objects.remove(obj);
+                return true;
             }
         }
+        return false;
+    }
 
-        if (toRemove == null) {
-            // nothing to remove; return same instance
-            return this;
+    // Add an object into this location.
+    public void addObject(GameObject obj) {
+        if (obj != null) {
+            objects.add(obj);
         }
-
-        mutable.remove(toRemove);
-
-        return new Location(
-                this.id,
-                this.name,
-                this.longDescription,
-                this.endingLocation,
-                this.characters,
-                mutable,
-                this.connections
-        );
     }
 }
