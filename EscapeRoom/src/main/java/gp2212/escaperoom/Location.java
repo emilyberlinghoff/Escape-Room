@@ -3,6 +3,7 @@ package gp2212.escaperoom;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 // Represents a room/location in the escape room world.
 public class Location {
@@ -72,8 +73,8 @@ public class Location {
         return connections.get(direction.toLowerCase());
     }
 
-    // Finds an object in this location by its name
-     
+    //Finds an object in this location by its name (case-insensitive).
+    
     public GameObject getObjectByName(String name) {
         if (name == null || objects.isEmpty()) {
             return null;
@@ -85,5 +86,40 @@ public class Location {
             }
         }
         return null;
+    }
+
+
+     //Returns a new Location with the first object whose name matches
+    public Location withoutObjectNamed(String name) {
+        if (name == null || objects.isEmpty()) {
+            return this;
+        }
+
+        ArrayList<GameObject> mutable = new ArrayList<>(objects);
+        GameObject toRemove = null;
+
+        for (GameObject obj : mutable) {
+            if (obj != null && name.equalsIgnoreCase(obj.getName())) {
+                toRemove = obj;
+                break;
+            }
+        }
+
+        if (toRemove == null) {
+            // nothing to remove; return same instance
+            return this;
+        }
+
+        mutable.remove(toRemove);
+
+        return new Location(
+                this.id,
+                this.name,
+                this.longDescription,
+                this.endingLocation,
+                this.characters,
+                mutable,
+                this.connections
+        );
     }
 }
