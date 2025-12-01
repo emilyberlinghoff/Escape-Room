@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="812.0" prefWidth="973.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gp2212.escaperoom.GameUi1">
+
+    <children>
+
+        <!-- LOCATION LABEL -->
+        <Text fill="WHITE" layoutX="14.0" layoutY="30.0" text="Location:">
+            <font><Font size="18.0" /></font>
+        </Text>
+
+        <Label fx:id="locationLabel" layoutX="107.0" layoutY="11.0" prefHeight="24.0" prefWidth="547.0" textFill="WHITE" />
+
+        <!-- IMAGE AREA -->
+        <ImageView fx:id="imageView" fitHeight="481.0" fitWidth="934.0" layoutX="20.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" />
+
+        <!-- DESCRIPTION -->
+        <Text fill="WHITE" layoutX="14.0" layoutY="537.0" text="Description" />
+
+        <TextArea fx:id="descriptionArea" layoutX="14.0" layoutY="543.0" prefHeight="129.0" prefWidth="286.0" wrapText="true" />
+
+        <!-- INVENTORY -->
+        <Text fill="WHITE" layoutX="329.0" layoutY="537.0" text="Inventory" />
+
+        <ListView fx:id="inventoryList" layoutX="329.0" layoutY="543.0" prefHeight="129.0" prefWidth="262.0" />
+
+        <!-- GAME LOG -->
+        <Text fill="WHITE" layoutX="618.0" layoutY="537.0" text="Game Log" />
+
+        <TextArea fx:id="gameLogArea" layoutX="618.0" layoutY="543.0" prefHeight="129.0" prefWidth="341.0" wrapText="true" />
+
+        <!-- COMMAND BUTTONS -->
+        <Button fx:id="useButton" layoutX="14.0" layoutY="742.0" mnemonicParsing="false" onAction="#onUse" prefHeight="34.0" prefWidth="54.0" text="Use" />
+
+        <Button fx:id="pickUpButton" layoutX="74.0" layoutY="742.0" mnemonicParsing="false" onAction="#onPickUp" text="Pick Up" />
+
+        <Button fx:id="dropButton" layoutX="157.0" layoutY="742.0" mnemonicParsing="false" onAction="#onDrop" text="Drop" />
+
+        <Button fx:id="examineButton" layoutX="220.0" layoutY="742.0" mnemonicParsing="false" onAction="#onExamine" text="Examine" />
+
+        <Button fx:id="giveButton" layoutX="310.0" layoutY="742.0" mnemonicParsing="false" onAction="#onGive" text="Give" />
+
+        <Button fx:id="talkButton" layoutX="372.0" layoutY="742.0" mnemonicParsing="false" onAction="#onTalk" text="Talk" />
+
+        <Button fx:id="goButton" layoutX="431.0" layoutY="742.0" mnemonicParsing="false" onAction="#onGo" text="Go" />
+
+        <Button fx:id="saveExitButton" layoutX="844.0" layoutY="5.0" mnemonicParsing="false" onAction="#onSaveExit" text="Save and Exit" />
+      <TextField fx:id="commandTargetField" layoutX="14.0" layoutY="692.0" prefHeight="23.0" prefWidth="459.0" promptText="Type an item or action and click the button below" />
+
+    </children>
+</AnchorPane>
