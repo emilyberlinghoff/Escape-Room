@@ -35,7 +35,7 @@ public class GameUi {
 
         // TODO: Replace DummyDataLoader with your real DataLoader implementation.
         // For now, this is just to show where the engine is created.
-        this.gameEngine = new GameEngine(new DummyDataLoader());
+        this.gameEngine = new GameEngine(new JDataLoader());
     }
 
     // -------------------------------------------------------------------------
@@ -226,24 +226,4 @@ public class GameUi {
         return locationNameLabel.getScene().getWindow();
     }
 
-    // -------------------------------------------------------------------------
-    // Temporary stub so this compiles once you create DataLoader & GameData.
-    // You can delete this later when you have a real DataLoader implementation.
-    // -------------------------------------------------------------------------
-    private static class DummyDataLoader implements DataLoader {
-        @Override
-        public GameData loadScenario(Path scenarioFile) {
-            throw new UnsupportedOperationException("Data loading not implemented yet.");
-        }
-
-        @Override
-        public GameData loadSave(Path saveFile) {
-            throw new UnsupportedOperationException("Save loading not implemented yet.");
-        }
-
-        @Override
-        public void save(GameData data, Path saveFile) {
-            throw new UnsupportedOperationException("Saving not implemented yet.");
-        }
-    }
 }

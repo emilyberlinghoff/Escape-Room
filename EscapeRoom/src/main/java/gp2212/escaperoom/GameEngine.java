@@ -19,7 +19,7 @@ import java.util.Objects;
  */
 public class GameEngine {
 
-    private final DataLoader dataLoader;
+    private final JDataLoader dataLoader;
 
     // Core game state
     private Map<String, Location> locations = new HashMap<>();
@@ -39,7 +39,7 @@ public class GameEngine {
      *
      * @param dataLoader component responsible for loading/saving game data
      */
-    public GameEngine(DataLoader dataLoader) {
+    public GameEngine(JDataLoader dataLoader) {
         this.dataLoader = Objects.requireNonNull(dataLoader, "dataLoader must not be null");
     }
 
