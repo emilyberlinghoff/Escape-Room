@@ -1,21 +1,23 @@
 package gp2212.escaperoom;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.File;
 import java.nio.file.Path;
-import javafx.scene.control.TextField;
 
 /**
  * JavaFX UI controller for the Escape Room game.
  *
- * Responsibilities:
- *  - Connects buttons, text fields, and lists to the GameEngine.
- *  - Renders current location, inventory, and characters.
- *  - Sends player commands to the engine and prints results in the log.
+ * Connects the FXML widgets to the GameEngine.
  */
 public class GameUi {
 
@@ -23,65 +25,40 @@ public class GameUi {
     @FXML private TextArea locationDescriptionArea;
     @FXML private TextArea logArea;
     @FXML private ListView<String> inventoryList;
-    @FXML private ListView<String> charactersList;
-    @FXML private TextField codeField;
+    @FXML private ListView<String> charactersList; // can be hidden in FXML
+    @FXML private TextField codeField;             // can be hidden in FXML
     @FXML private TextField commandField;
 
     private GameEngine gameEngine;
 
     @FXML
     private void initialize() {
-        appendLog("Welcome to Escape Room! Start a new game or load a save.");
+        appendLog("Welcome to the Escape Room! Load or start a new game to begin.");
+    }
 
-        // TODO: Replace DummyDataLoader with your real DataLoader implementation.
-        // For now, this is just to show where the engine is created.
-        this.gameEngine = new GameEngine(new JDataLoader());
+    public void setGameEngine(GameEngine engine) {
+        this.gameEngine = engine;
+        refreshAll();
     }
 
     // -------------------------------------------------------------------------
-    // Menu / top-bar actions
+    // File / save actions
     // -------------------------------------------------------------------------
-
-    @FXML
-    private void onNewGame() {
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle("Open Scenario File");
-        chooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Scenario Files", "*.json", "*.xml"),
-                new FileChooser.ExtensionFilter("All Files", "*.*")
-        );
-
-        File file = chooser.showOpenDialog(getWindow());
-        if (file == null) {
-            return;
-        }
-
-        try {
-            gameEngine.startNewGame(Path.of(file.toURI()));
-            refreshAll();
-            appendLog("New game started from: " + file.getName());
-        } catch (GameException e) {
-            showError("Could not start game", e.getMessage());
-        }
-    }
 
     @FXML
     private void onLoadGame() {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Load Saved Game");
         chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Save Files", "*.save", "*.*")
+                new FileChooser.ExtensionFilter("Save Files", "*.save", "*.json")
         );
-
         File file = chooser.showOpenDialog(getWindow());
-        if (file == null) {
-            return;
-        }
+        if (file == null) return;
 
         try {
-            gameEngine.loadGame(Path.of(file.toURI()));
+            gameEngine.loadGame(file.toPath());
+            appendLog("Loaded saved game from " + file.getName());
             refreshAll();
-            appendLog("Loaded saved game: " + file.getName());
         } catch (GameException e) {
             showError("Could not load game", e.getMessage());
         }
@@ -92,37 +69,43 @@ public class GameUi {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Save Game");
         chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Save Files", "*.save", "*.*")
+                new FileChooser.ExtensionFilter("Save Files", "*.save")
         );
-
         File file = chooser.showSaveDialog(getWindow());
-        if (file == null) {
-            return;
-        }
+        if (file == null) return;
 
         try {
-            gameEngine.saveGame(Path.of(file.toURI()));
-            appendLog("Game saved to: " + file.getName());
+            Path savePath = file.toPath();
+            gameEngine.saveGame(savePath);
+            appendLog("Game saved to " + savePath.getFileName());
         } catch (GameException e) {
             showError("Could not save game", e.getMessage());
         }
     }
 
+    @FXML
+    private void onSaveExit() {
+        // save first
+        onSaveGame();
+        // then close the window
+        Window window = locationNameLabel.getScene().getWindow();
+        if (window instanceof Stage stage) {
+            stage.close();
+        }
+    }
+
     // -------------------------------------------------------------------------
-    // Command handling
+    // Command & code handling
     // -------------------------------------------------------------------------
 
     @FXML
     private void onExecuteCommand() {
         String text = commandField.getText().trim();
-        if (text.isEmpty()) {
-            return;
-        }
+        if (text.isEmpty() || gameEngine == null) return;
 
         appendLog("> " + text);
 
-        // For now this uses the raw-input helper.
-        // Later you can have a CommandParser that returns a Command.
+        // currently just uses the stub parser in GameEngine
         CommandResult result = gameEngine.handlePlayerInput(text);
         appendLog(result.getMessage());
 
@@ -134,6 +117,30 @@ public class GameUi {
             appendLog(gameEngine.getEndingMessage());
         }
     }
+
+    @FXML
+    private void onEnterCode() {
+        if (gameEngine == null) {
+            appendLog("Start a new game first.");
+            return;
+        }
+        String code = codeField.getText().trim();
+        if (code.isEmpty()) return;
+
+        appendLog("> entered code: " + code);
+        CommandResult result = gameEngine.handleCodeEntry(code);
+        appendLog(result.getMessage());
+
+        refreshAll();
+        codeField.clear();
+
+        if (gameEngine.isGameOver()) {
+            appendLog("*** Game Over ***");
+            appendLog(gameEngine.getEndingMessage());
+        }
+    }
+
+    // convenience button handlers
 
     @FXML
     private void onLook() {
@@ -167,15 +174,41 @@ public class GameUi {
 
     @FXML
     private void onHelp() {
-        appendLog("Try commands like: 'look', 'go north', 'take key', 'use key on door', 'talk guard'.");
+        appendLog("Try commands like: 'look', 'go north', 'take bowl', 'use bowl', 'talk guard'.");
+    }
+
+    @FXML
+    private void onGive() {
+        // pre-fill a "give" command using the selected inventory item / character, if any
+        String item = inventoryList.getSelectionModel().getSelectedItem();
+        String target = charactersList.getSelectionModel().getSelectedItem();
+
+        if (item != null && target != null) {
+            commandField.setText("give " + item + " to " + target);
+        } else if (item != null) {
+            commandField.setText("give " + item + " to ");
+        } else {
+            commandField.setText("give ");
+        }
+
+        commandField.positionCaret(commandField.getText().length());
+        commandField.requestFocus();
+    }
+
+    @FXML
+    private void onPickUp() {
+        // Let the player type which object
+        commandField.setText("pick up ");
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
     }
 
     // -------------------------------------------------------------------------
-    // Rendering helpers
+    // Refresh / rendering helpers
     // -------------------------------------------------------------------------
 
     private void refreshAll() {
-        if (gameEngine.getCurrentLocation() == null) {
+        if (gameEngine == null || gameEngine.getCurrentLocation() == null) {
             locationNameLabel.setText("(no location)");
             locationDescriptionArea.clear();
             inventoryList.getItems().clear();
@@ -183,19 +216,15 @@ public class GameUi {
             return;
         }
 
-        // TODO: implement these in your model:
-        //   - Location.getName()
-        //   - Location.getLongDescription()
-        //   - Player.getInventory()
-        //   - Location.getCharacters()
-
         Location loc = gameEngine.getCurrentLocation();
         locationNameLabel.setText(loc.getName());
         locationDescriptionArea.setText(loc.getLongDescription());
 
         inventoryList.getItems().clear();
-        for (GameObject obj : gameEngine.getPlayer().getInventory()) {
-            inventoryList.getItems().add(obj.getName());
+        if (gameEngine.getPlayer() != null) {
+            for (GameObject obj : gameEngine.getPlayer().getInventory()) {
+                inventoryList.getItems().add(obj.getName());
+            }
         }
 
         charactersList.getItems().clear();
@@ -225,5 +254,4 @@ public class GameUi {
     private Window getWindow() {
         return locationNameLabel.getScene().getWindow();
     }
-
 }

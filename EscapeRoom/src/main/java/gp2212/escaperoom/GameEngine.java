@@ -19,6 +19,11 @@ import java.util.Objects;
  */
 public class GameEngine {
 
+    // Room 1 → Room 2 code puzzle
+    private static final String ROOM1_EXIT_CODE = "3142";
+    private static final String ROOM1_ID = "dungeon_cell";
+    private static final String ROOM2_ID = "corridor";
+
     private final JDataLoader dataLoader;
 
     // Core game state
@@ -158,6 +163,35 @@ public class GameEngine {
         return result;
     }
 
+    public CommandResult handleCodeEntry(String code) {
+        if (currentLocation == null) {
+            return CommandResult.ofMessage("You are nowhere. Start a new game first.");
+        }
+
+        String trimmed = code.trim();
+
+        // (Optional) Only allow this puzzle in the first room:
+        // if (!ROOM1_ID.equals(currentLocation.getId())) {
+        //     return CommandResult.ofMessage("There is nothing here that reacts to a code.");
+        // }
+
+        if (ROOM1_EXIT_CODE.equals(trimmed)) {
+            Location destination = locations.get(ROOM2_ID);
+            if (destination == null) {
+                return CommandResult.ofMessage("You hear a click, but the door seems broken (scenario misconfigured).");
+            }
+
+            this.currentLocation = destination;
+            // we can count this as a turn if you want; for now, we don't:
+            return CommandResult.ofMessage(
+                    "You hear a sharp click. A hidden panel slides open, revealing a passage. " +
+                    "You step into the next room."
+            );
+        } else {
+            return CommandResult.ofMessage("Nothing happens. Maybe that's not the right code.");
+        }
+    }
+
     /**
      * Convenience method if you later want to parse raw player input here
      * instead of in the UI.
@@ -165,8 +199,50 @@ public class GameEngine {
      * For now it's just a stub to show where that logic would live.
      */
     public CommandResult handlePlayerInput(String rawInput) {
-        // TODO: inject/use a CommandParser here to turn rawInput into a Command
-        return CommandResult.ofMessage("Command parsing not implemented yet.");
+        if (rawInput == null || rawInput.isBlank()) {
+            return CommandResult.ofMessage("Enter a command.");
+        }
+
+        String trimmed = rawInput.trim();
+        String[] parts = trimmed.toLowerCase().split("\\s+");
+
+        // "pick up bowl"
+        if (parts.length >= 2 && parts[0].equals("pick") && parts[1].equals("up")) {
+            if (parts.length >= 3) {
+                String objectName = parts[2];
+                return executeCommand(new PickUpCommand(objectName));
+            } else {
+                return CommandResult.ofMessage("Pick up what?");
+            }
+        }
+
+        // "take bowl" as an alias
+        if (parts[0].equals("take") && parts.length >= 2) {
+            return executeCommand(new PickUpCommand(parts[1]));
+        }
+
+        // simple "look" command (if you have a LookCommand, otherwise leave as message)
+        if (parts[0].equals("look")) {
+            // if you already have a LookCommand class:
+            // return executeCommand(new LookCommand());
+            return CommandResult.ofMessage(
+                    getCurrentLocation() != null
+                            ? getCurrentLocation().getLongDescription()
+                            : "There is nothing to see here."
+            );
+        }
+
+        // ENTER CODE: "3142" or "enter 3142"
+        if (parts[0].equals("enter") && parts.length == 2) {
+            return handleCodeEntry(parts[1]);
+        }
+
+        // If the player types ONLY the numbers (e.g., "3142")
+        if (rawInput.trim().matches("\\d{4}")) {
+            return handleCodeEntry(rawInput.trim());
+        }
+
+        return CommandResult.ofMessage("I don't understand that command.");
     }
 
     private void checkGlobalEndConditions() {

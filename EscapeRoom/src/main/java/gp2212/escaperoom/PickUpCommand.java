@@ -4,60 +4,77 @@ package gp2212.escaperoom;
  * Command that allows the player to pick up an object from the current location.
  *
  * Usage:
- *   pickup key
- *   pickup small coin
- *
- * The command attempts to find an object with the given name in the current
- * location. If the object exists and can be picked up, it is added to the
- * player's inventory and removed from the location.
+ *   pick up bowl
+ *   take bowl
  */
 public class PickUpCommand extends Command {
 
-    /**
-     * Constructs the pickup command.
-     */
-    public PickUpCommand() {
+    private final String objectName;
+
+    public PickUpCommand(String objectName) {
         super("pickup");
+        this.objectName = objectName;
     }
 
     /**
-     * Performs the pickup action.
-     *
-     * @param engine the GameEngine managing the game state
-     * @param args   the words following the command
-     * @return text describing the result of the action
+     * Legacy-style command interface – not used by the GUI right now.
+     * We just delegate to execute(...) so it still does the same thing.
      */
     @Override
     public String perform(GameEngine engine, String[] args) {
-        if (args.length == 0) {
-            return "Pick up what?";
-        }
-
-        String targetName = String.join(" ", args).toLowerCase();
-
-        Location location = engine.getCurrentLocation();
-        GameObject obj = location.getObjectByName(targetName);
-
-        if (obj == null) {
-            return "There is no '" + targetName + "' here.";
-        }
-
-        if (!obj.canBePickedUp()) {
-            return "You cannot pick up the " + obj.getName() + ".";
-        }
-
-        // Move object to inventory
-        engine.getPlayer().addToInventory(obj);
-        boolean remove = location.removeObjectByName(obj.getName());
-        if(remove) {
-            return "You pick up the " + obj.getName() + ".";
-        }
-        return "error picking up " + obj.getName() + ".";
-
+        CommandResult result = execute(engine);
+        return result.getMessage();
     }
 
     @Override
     public CommandResult execute(GameEngine engine) {
-        return null;
+        Location location = engine.getCurrentLocation();
+        if (location == null) {
+            return CommandResult.ofMessage("You are nowhere. You cannot pick anything up.");
+        }
+
+        if (objectName == null || objectName.isBlank()) {
+            return CommandResult.ofMessage("Pick up what?");
+        }
+
+        // 1) Try by object *name* (what Location already supports)
+        GameObject obj = location.getObjectByName(objectName);
+
+        // 2) If that fails, try matching by object *id* instead
+        if (obj == null) {
+            for (GameObject candidate : location.getObjects()) {
+                if (candidate != null &&
+                    objectName.equalsIgnoreCase(candidate.getId())) {
+                    obj = candidate;
+                    break;
+                }
+            }
+        }
+
+        if (obj == null) {
+            return CommandResult.ofMessage("There is no " + objectName + " here.");
+        }
+
+        if (!obj.canBePickedUp()) {
+            return CommandResult.ofMessage("You cannot pick up the " + obj.getName() + ".");
+        }
+
+        // Move object from room to inventory
+        engine.getPlayer().addToInventory(obj);
+        boolean removed = location.removeObjectByName(obj.getName());
+
+        String message = "You pick up the " + obj.getName() + ".";
+        // SPECIAL: bowl reveals the code
+        if ("bowl".equalsIgnoreCase(obj.getId()) ||
+            "Red Bowl".equalsIgnoreCase(obj.getName()) ||
+            "Ceramic Bowl".equalsIgnoreCase(obj.getName())) {
+            message += " Underneath it, a number is scratched into the wood: 3142.";
+        }
+
+        if (!removed) {
+            message += " (But something feels off; it still seems to be here.)";
+        }
+
+        return CommandResult.ofMessage(message);
     }
 }

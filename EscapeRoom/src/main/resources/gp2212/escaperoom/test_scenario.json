@@ -3,90 +3,41 @@
   "maxTurns": 50,
   "objects": [
     {
-      "id": "rusty_key",
-      "name": "Rusty Key",
-      "description": "An old rusty key with intricate patterns. It looks like it might fit an ancient lock.",
-      "canBePicked": true,
-      "attributes": {
-        "metal": true,
-        "sharp": false,
-        "rusty": true
-      }
-    },
-    {
-      "id": "torch",
-      "name": "Torch",
-      "description": "A wooden torch with flickering flames. It provides light in the darkness.",
-      "canBePicked": true,
-      "attributes": {
-        "light_source": true,
-        "hot": true,
-        "flammable": true
-      }
-    },
-    {
-      "id": "mirror_shard",
-      "name": "Mirror Shard",
-      "description": "A broken piece of mirror. It's sharp and reflective.",
-      "canBePicked": true,
-      "attributes": {
-        "sharp": true,
-        "reflective": true,
-        "fragile": true
-      }
-    },
-    {
-      "id": "rope",
-      "name": "Coiled Rope",
-      "description": "A sturdy rope about 20 feet long. Could be useful for climbing or tying things.",
-      "canBePicked": true,
-      "attributes": {
-        "flexible": true,
-        "strong": true
-      }
-    },
-    {
-      "id": "wooden_crate",
-      "name": "Wooden Crate",
-      "description": "A large wooden crate. It's too heavy to carry but you could examine it.",
-      "canBePicked": false,
-      "attributes": {
-        "heavy": true,
-        "container": true
-      }
-    },
-    {
-      "id": "gold_coin",
-      "name": "Gold Coin",
-      "description": "A shiny gold coin with a strange symbol on it.",
-      "canBePicked": true,
-      "attributes": {
-        "valuable": true,
-        "metal": true,
-        "shiny": true
-      }
-    },
-    {
-      "id": "ancient_book",
-      "name": "Ancient Book",
-      "description": "A dusty tome filled with arcane symbols and mysterious writings.",
-      "canBePicked": true,
-      "attributes": {
-        "readable": true,
-        "old": true
-      }
-    },
-    {
-      "id": "iron_door",
-      "name": "Iron Door",
-      "description": "A massive iron door blocking the exit. It has a keyhole in the center.",
-      "canBePicked": false,
-      "attributes": {
-        "heavy": true,
-        "metal": true,
-        "locked": true
-      }
+    "id": "table",
+    "name": "Wooden Table",
+    "description": "A simple wooden table in the center of the room. A ceramic bowl sits on top.",
+    "canBePicked": false,
+    "attributes": {
+      "imagePath": "images/table.png"
     }
+  },
+  {
+    "id": "bowl",
+    "name": "Red Bowl",
+    "description": "A glossy red ceramic bowl. It looks ordinary, but you have a feeling it's important.",
+    "canBePicked": true,
+    "attributes": {
+      "imagePath": "images/bowl.png"
+    }
+  },
+  {
+    "id": "picture_frame",
+    "name": "Gold Picture Frame",
+    "description": "An ornate golden frame hanging slightly crooked on the wall.",
+    "canBePicked": false,
+    "attributes": {
+      "imagePath": "images/frame.png"
+    }
+  },
+  {
+    "id": "three_legged_chair",
+    "name": "Three-Legged Chair",
+    "description": "A wobbly three-legged stool that looks like it would collapse if you sat on it.",
+    "canBePicked": false,
+    "attributes": {
+      "imagePath": "images/stool.png"
+    }
+  }
   ],
   "characters": [
     {
@@ -129,48 +80,21 @@
   "locations": [
     {
       "id": "dungeon_cell",
-      "name": "Dark Dungeon Cell",
-      "longDescription": "You awaken in a cold, damp cell. Stone walls surround you on all sides. A small barred window high above provides the only light. The air smells of mold and despair. There's a wooden crate in the corner and what looks like a rusty key on the ground.",
+      "name": "First Room",
+      "longDescription": "You wake up in a small room. In the middle stands a wooden table with a ceramic bowl on it. A crooked picture frame hangs on one wall, and a three-legged chair leans in the corner.",
       "endingLocation": false,
-      "objectIds": ["rusty_key", "wooden_crate"],
-      "characterIds": ["old_prisoner"],
-      "connections": [
-        {
-          "direction": "north",
-          "targetLocationId": "corridor",
-          "locked": false
-        }
-      ]
+      "objectIds": ["table", "bowl", "picture_frame", "three_legged_chair"],
+      "characterIds": [],
+      "connections": []
     },
     {
       "id": "corridor",
-      "name": "Torch-lit Corridor",
-      "longDescription": "A long stone corridor stretches before you. Torches mounted on the walls cast dancing shadows. To the west, you hear the sound of dripping water. To the east, you see a faint glow. The corridor continues north toward what looks like a guard post.",
+      "name": "Second Room",
+      "longDescription": "You step into a narrow stone corridor lit by a single flickering torch.",
       "endingLocation": false,
-      "objectIds": ["torch"],
+      "objectIds": [],
       "characterIds": [],
-      "connections": [
-        {
-          "direction": "south",
-          "targetLocationId": "dungeon_cell",
-          "locked": false
-        },
-        {
-          "direction": "north",
-          "targetLocationId": "guard_room",
-          "locked": false
-        },
-        {
-          "direction": "west",
-          "targetLocationId": "treasury",
-          "locked": false
-        },
-        {
-          "direction": "east",
-          "targetLocationId": "wizard_chamber",
-          "locked": false
-        }
-      ]
+      "connections": []
     },
     {
       "id": "guard_room",

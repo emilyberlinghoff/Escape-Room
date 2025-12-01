@@ -28,31 +28,31 @@ public class MainMenuController {
         try {
             // 1. Create game engine
             GameEngine engine = new GameEngine(new JDataLoader());
-            engine.startNewGame(Path.of("src/main/resources/gp2212/escaperoom/test_scenario.json"));  // example file
+            engine.startNewGame(Path.of("src/main/resources/gp2212/escaperoom/test_scenario.json"));
 
-            // 2. Load the Game UI FXML
+            // 2. Load the new Game UI FXML
             FXMLLoader loader = new FXMLLoader(
-                    HelloApplication.class.getResource("game-view1.fxml")
+                    HelloApplication.class.getResource("game-view.fxml")
             );
-            Scene gameScene = new Scene(loader.load(), 1000, 890);
+            Scene scene = new Scene(loader.load(), 900, 600);
 
-            // 3. Get controller & pass game engine
-            GameUi1 controller = loader.getController();
-            controller.init(engine);
+            // 3. Hook up the controller to the engine
+            GameUi controller = loader.getController();
+            controller.setGameEngine(engine);
 
-            // 4. Swap scene
+            // 4. Show the window
             Stage stage = getStage();
-            stage.setScene(gameScene);
-            stage.setTitle("Escape Room");
+            scene.getStylesheets().add(
+                    HelloApplication.class.getResource("styles.css").toExternalForm()
+            );
+            stage.setScene(scene);
             stage.show();
 
         } catch (Exception e) {
             e.printStackTrace();
-            showInfo("Error", "Could not start new game.");
+            showInfo("Error", "Could not start new game: " + e.getMessage());
         }
     }
-
-
 
     @FXML
     private void onLoadGame(ActionEvent event) {
