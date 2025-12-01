@@ -55,7 +55,7 @@ The game window should open.
 2. A test_scenario.json and the test cases were put in the resources tab.
 3. Google gson was used, so the pom.xml file was edited to include com.google.gson group id
 4. While running JDataLoader you need to add the info to module-info.java, if you hover over the error sign in intellij you can 
-ask the system to do add it by itself. 
+ask the system to add it by independently. 
 
 ## Run from Command Line (Maven)
 1. Navigate into the project directory:
