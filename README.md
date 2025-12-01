@@ -51,10 +51,10 @@ The game window should open.
 
 
 ## How to run Jdataloader
-JDataLoader implements Dataloader interface 
-A test_scenario.json and the test cases were put in the resources tab 
-Google gson was used, so the pom.xml file was edited to include com.google.gson group id
-While running JDataLoader you need to add the info to module-info.java, if you hover over the error sign in intellij you can 
+1. JDataLoader implements Dataloader interface.
+2. A test_scenario.json and the test cases were put in the resources tab.
+3. Google gson was used, so the pom.xml file was edited to include com.google.gson group id
+4. While running JDataLoader you need to add the info to module-info.java, if you hover over the error sign in intellij you can 
 ask the system to do add it by itself. 
 
 ## Run from Command Line (Maven)
