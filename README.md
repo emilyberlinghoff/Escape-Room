@@ -50,7 +50,7 @@ src/main/java/gp2212/escaperoom/HelloApplication.java
 The game window should open.
 
 
-##How to run Jdataloader
+## How to run Jdataloader
 JDataLoader implements Dataloader interface 
 A test_scenario.json and the test cases were put in the resources tab 
 Google gson was used, so the pom.xml file was edited to include com.google.gson group id
