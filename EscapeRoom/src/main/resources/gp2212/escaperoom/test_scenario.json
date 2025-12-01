@@ -1,0 +1,236 @@
+{
+  "startingLocationId": "dungeon_cell",
+  "maxTurns": 50,
+  "objects": [
+    {
+      "id": "rusty_key",
+      "name": "Rusty Key",
+      "description": "An old rusty key with intricate patterns. It looks like it might fit an ancient lock.",
+      "canBePicked": true,
+      "attributes": {
+        "metal": true,
+        "sharp": false,
+        "rusty": true
+      }
+    },
+    {
+      "id": "torch",
+      "name": "Torch",
+      "description": "A wooden torch with flickering flames. It provides light in the darkness.",
+      "canBePicked": true,
+      "attributes": {
+        "light_source": true,
+        "hot": true,
+        "flammable": true
+      }
+    },
+    {
+      "id": "mirror_shard",
+      "name": "Mirror Shard",
+      "description": "A broken piece of mirror. It's sharp and reflective.",
+      "canBePicked": true,
+      "attributes": {
+        "sharp": true,
+        "reflective": true,
+        "fragile": true
+      }
+    },
+    {
+      "id": "rope",
+      "name": "Coiled Rope",
+      "description": "A sturdy rope about 20 feet long. Could be useful for climbing or tying things.",
+      "canBePicked": true,
+      "attributes": {
+        "flexible": true,
+        "strong": true
+      }
+    },
+    {
+      "id": "wooden_crate",
+      "name": "Wooden Crate",
+      "description": "A large wooden crate. It's too heavy to carry but you could examine it.",
+      "canBePicked": false,
+      "attributes": {
+        "heavy": true,
+        "container": true
+      }
+    },
+    {
+      "id": "gold_coin",
+      "name": "Gold Coin",
+      "description": "A shiny gold coin with a strange symbol on it.",
+      "canBePicked": true,
+      "attributes": {
+        "valuable": true,
+        "metal": true,
+        "shiny": true
+      }
+    },
+    {
+      "id": "ancient_book",
+      "name": "Ancient Book",
+      "description": "A dusty tome filled with arcane symbols and mysterious writings.",
+      "canBePicked": true,
+      "attributes": {
+        "readable": true,
+        "old": true
+      }
+    },
+    {
+      "id": "iron_door",
+      "name": "Iron Door",
+      "description": "A massive iron door blocking the exit. It has a keyhole in the center.",
+      "canBePicked": false,
+      "attributes": {
+        "heavy": true,
+        "metal": true,
+        "locked": true
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "old_prisoner",
+      "name": "Old Prisoner",
+      "description": "A frail old man sitting in the corner. His eyes hold wisdom and sadness.",
+      "dialogue": [
+        "Please... help me escape from this place.",
+        "I've been here for so long... too long.",
+        "The guard has the key to the exit. But he won't give it up easily.",
+        "Perhaps if you had something valuable to trade...",
+        "I have nothing left to say. Good luck, friend."
+      ]
+    },
+    {
+      "id": "dungeon_guard",
+      "name": "Dungeon Guard",
+      "description": "A burly guard in dark armor. He watches you suspiciously.",
+      "dialogue": [
+        "You're not going anywhere, prisoner!",
+        "The only way out is through that iron door, and I have the only key.",
+        "Unless... you have something valuable to offer?",
+        "A gold coin, perhaps? I could be persuaded...",
+        "Fine! Take the key and get out of my sight!"
+      ]
+    },
+    {
+      "id": "mysterious_wizard",
+      "name": "Mysterious Wizard",
+      "description": "A robed figure emanating an otherworldly aura. Their face is hidden in shadow.",
+      "dialogue": [
+        "Ah, another soul seeking freedom...",
+        "Magic is the answer to many problems, young one.",
+        "The mirror shows truth, the torch brings light, and knowledge... knowledge is power.",
+        "Combine your resources wisely and you may yet escape.",
+        "I have told you all I can. The rest is up to you."
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "dungeon_cell",
+      "name": "Dark Dungeon Cell",
+      "longDescription": "You awaken in a cold, damp cell. Stone walls surround you on all sides. A small barred window high above provides the only light. The air smells of mold and despair. There's a wooden crate in the corner and what looks like a rusty key on the ground.",
+      "endingLocation": false,
+      "objectIds": ["rusty_key", "wooden_crate"],
+      "characterIds": ["old_prisoner"],
+      "connections": [
+        {
+          "direction": "north",
+          "targetLocationId": "corridor",
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "Torch-lit Corridor",
+      "longDescription": "A long stone corridor stretches before you. Torches mounted on the walls cast dancing shadows. To the west, you hear the sound of dripping water. To the east, you see a faint glow. The corridor continues north toward what looks like a guard post.",
+      "endingLocation": false,
+      "objectIds": ["torch"],
+      "characterIds": [],
+      "connections": [
+        {
+          "direction": "south",
+          "targetLocationId": "dungeon_cell",
+          "locked": false
+        },
+        {
+          "direction": "north",
+          "targetLocationId": "guard_room",
+          "locked": false
+        },
+        {
+          "direction": "west",
+          "targetLocationId": "treasury",
+          "locked": false
+        },
+        {
+          "direction": "east",
+          "targetLocationId": "wizard_chamber",
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "guard_room",
+      "name": "Guard Room",
+      "longDescription": "A small room with a table and chair. Maps and weapons hang on the walls. A large iron door dominates the north wall - this must be the exit! A stern-looking guard stands watch.",
+      "endingLocation": false,
+      "objectIds": ["iron_door", "rope"],
+      "characterIds": ["dungeon_guard"],
+      "connections": [
+        {
+          "direction": "south",
+          "targetLocationId": "corridor",
+          "locked": false
+        },
+        {
+          "direction": "north",
+          "targetLocationId": "freedom",
+          "locked": true
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "name": "Forgotten Treasury",
+      "longDescription": "What was once a grand treasury is now mostly empty. Broken chests and scattered debris cover the floor. However, something glints in the corner - a gold coin that was overlooked!",
+      "endingLocation": false,
+      "objectIds": ["gold_coin"],
+      "characterIds": [],
+      "connections": [
+        {
+          "direction": "east",
+          "targetLocationId": "corridor",
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "wizard_chamber",
+      "name": "Wizard's Chamber",
+      "longDescription": "A circular room filled with mystical artifacts and strange symbols etched into the walls. Glowing crystals provide illumination. A wizard stands in the center, studying an ancient book. A broken mirror lies on a pedestal.",
+      "endingLocation": false,
+      "objectIds": ["mirror_shard", "ancient_book"],
+      "characterIds": ["mysterious_wizard"],
+      "connections": [
+        {
+          "direction": "west",
+          "targetLocationId": "corridor",
+          "locked": false
+        }
+      ]
+    },
+    {
+      "id": "freedom",
+      "name": "Outside - Freedom!",
+      "longDescription": "Fresh air fills your lungs as you step outside! The sun is setting on the horizon, painting the sky in brilliant oranges and purples. You've escaped the dungeon! You are finally free!",
+      "endingLocation": true,
+      "objectIds": [],
+      "characterIds": [],
+      "connections": []
+    }
+  ],
+  "playerInventory": []
+}
