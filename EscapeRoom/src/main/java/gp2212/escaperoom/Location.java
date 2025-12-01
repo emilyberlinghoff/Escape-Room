@@ -12,6 +12,8 @@ public class Location {
     private final String name;
     private final String longDescription;
     private final boolean endingLocation;
+   // private final String locationImagePath;
+
 
     // Characters currently in this location.
     private final List<Character> characters;
@@ -35,6 +37,7 @@ public class Location {
         this.longDescription = longDescription;
         this.endingLocation = endingLocation;
 
+
         this.characters = characters == null
                 ? Collections.emptyList()
                 : new ArrayList<>(characters);
@@ -47,6 +50,7 @@ public class Location {
         this.connections = connections == null
                 ? Collections.emptyMap()
                 : Map.copyOf(connections);
+
     }
 
     public String getId() { return id; }
@@ -73,6 +77,8 @@ public class Location {
         }
         return connections.get(direction.toLowerCase());
     }
+
+   // public String getLocationImagePath() { return locationImagePath; }
 
     // Finds an object in this location by its name.
     public GameObject getObjectByName(String name) {
