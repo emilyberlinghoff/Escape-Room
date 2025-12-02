@@ -12,7 +12,7 @@ public class Location {
     private final String name;
     private final String longDescription;
     private final boolean endingLocation;
-   // private final String locationImagePath;
+    // private final String locationImagePath;
 
 
     // Characters currently in this location.
@@ -59,6 +59,45 @@ public class Location {
 
     public String getLongDescription() { return longDescription; }
 
+    /**
+     * Get a dynamic description of the room that includes all currently present objects and characters.
+     * This updates as objects are added/removed from the room.
+     */
+    public String getCurrentDescription() {
+        StringBuilder description = new StringBuilder();
+        description.append(longDescription);
+
+        // List objects in the room
+        if (!objects.isEmpty()) {
+            description.append("\n\nYou can see:");
+            for (GameObject obj : objects) {
+                if (obj != null) {
+                    description.append("\n  - ").append(obj.getName());
+                }
+            }
+        }
+
+        // List characters in the room
+        if (!characters.isEmpty()) {
+            description.append("\n\nAlso here:");
+            for (Character character : characters) {
+                if (character != null) {
+                    description.append("\n  - ").append(character.getName());
+                }
+            }
+        }
+
+        // List exits
+        if (!connections.isEmpty()) {
+            description.append("\n\nExits:");
+            for (String direction : connections.keySet()) {
+                description.append("\n  - ").append(direction);
+            }
+        }
+
+        return description.toString();
+    }
+
     public boolean isEndingLocation() { return endingLocation; }
 
     // All characters here
@@ -91,7 +130,7 @@ public class Location {
         return connections.get(direction.toLowerCase());
     }
 
-   // public String getLocationImagePath() { return locationImagePath; }
+    // public String getLocationImagePath() { return locationImagePath; }
 
     // Finds an object in this location by its name.
     public GameObject getObjectByName(String name) {
@@ -118,6 +157,14 @@ public class Location {
             }
         }
         return false;
+    }
+
+    // Remove a specific object instance from the location
+    public boolean removeObject(GameObject obj) {
+        if (obj == null) {
+            return false;
+        }
+        return objects.remove(obj);
     }
 
     // Add an object into this location.
