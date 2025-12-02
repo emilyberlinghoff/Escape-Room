@@ -1,43 +1,187 @@
 {
-  "startingLocationId": "dungeon_cell",
+  "startingLocationId": "cell",
   "maxTurns": 50,
   "objects": [
     {
-    "id": "table",
-    "name": "Wooden Table",
-    "description": "A simple wooden table in the center of the room. A ceramic bowl sits on top.",
-    "canBePicked": false,
-    "attributes": {
-      "imagePath": "images/table.png"
+      "id": "wooden_table",
+      "name": "Wooden Table",
+      "description": "A sturdy wooden table in the center of the room.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "red_bowl",
+      "name": "Red Bowl",
+      "description": "A glossy red ceramic bowl. Underneath it, there appears to be something...",
+      "canBePicked": true,
+      "attributes": {},
+      "containedObjects": ["hidden_note"]
+    },
+    {
+      "id": "hidden_note",
+      "name": "Crumpled Note",
+      "description": "A small note with faded writing: 'The code is 3142. Use it wisely.'",
+      "canBePicked": true,
+      "attributes": {}
+    },
+    {
+      "id": "picture_frame",
+      "name": "Gold Picture Frame",
+      "description": "An ornate golden frame hanging on the wall. Behind it, there's a small brass key hidden!",
+      "canBePicked": false,
+      "attributes": {},
+      "containedObjects": ["brass_key"]
+    },
+    {
+      "id": "brass_key",
+      "name": "Brass Key",
+      "description": "A small brass key, slightly tarnished with age.",
+      "canBePicked": true,
+      "attributes": {
+        "sharp": false,
+        "metal": true
+      }
+    },
+    {
+      "id": "three_legged_stool",
+      "name": "Three-Legged Stool",
+      "description": "A wobbly three-legged stool.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "locked_door",
+      "name": "Locked Iron Door",
+      "description": "A heavy iron door with a brass keyhole.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "north_passage",
+      "name": "Open Passage North",
+      "description": "An open passage leading north.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "torch",
+      "name": "Flickering Torch",
+      "description": "A torch mounted on the wall, still burning.",
+      "canBePicked": true,
+      "attributes": {
+        "hot": true,
+        "light": true
+      }
+    },
+    {
+      "id": "iron_chest",
+      "name": "Locked Iron Chest",
+      "description": "A heavy iron chest with a sturdy lock.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "opened_chest",
+      "name": "Open Iron Chest",
+      "description": "An iron chest standing open. Inside you can see a gold coin!",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "gold_coin",
+      "name": "Gold Coin",
+      "description": "A shiny gold coin that might be valuable to someone.",
+      "canBePicked": true,
+      "attributes": {
+        "valuable": true
+      }
+    },
+    {
+      "id": "rusty_knife",
+      "name": "Rusty Knife",
+      "description": "An old rusty knife, but still sharp enough to cut.",
+      "canBePicked": true,
+      "attributes": {
+        "sharp": true,
+        "metal": true
+      }
+    },
+    {
+      "id": "rope",
+      "name": "Coiled Rope",
+      "description": "A length of sturdy rope.",
+      "canBePicked": true,
+      "attributes": {
+        "long": true
+      }
+    },
+    {
+      "id": "vine",
+      "name": "Thick Vine",
+      "description": "A thick vine hanging from a crack in the ceiling.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "cut_rope",
+      "name": "Length of Rope",
+      "description": "A useful length of rope, cut from the vine.",
+      "canBePicked": true,
+      "attributes": {
+        "long": true
+      }
+    },
+    {
+      "id": "guard_door",
+      "name": "Heavy Exit Door",
+      "description": "A massive door leading to freedom. The guard holds the key.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "exit_key",
+      "name": "Exit Key",
+      "description": "The key to the exit door! Freedom awaits!",
+      "canBePicked": true,
+      "attributes": {}
+    },
+    {
+      "id": "freedom_passage",
+      "name": "Open Exit",
+      "description": "The exit stands open before you!",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "wooden_stick",
+      "name": "Wooden Stick",
+      "description": "A sturdy wooden stick.",
+      "canBePicked": true,
+      "attributes": {
+        "long": true,
+        "wood": true
+      }
+    },
+    {
+      "id": "ancient_book",
+      "name": "Ancient Spell Book",
+      "description": "An ancient book filled with mysterious spells and knowledge.",
+      "canBePicked": true,
+      "attributes": {
+        "valuable": true,
+        "knowledge": true
+      }
+    },
+    {
+      "id": "mirror_shard",
+      "name": "Broken Mirror Shard",
+      "description": "A sharp piece of broken mirror.",
+      "canBePicked": true,
+      "attributes": {
+        "sharp": true,
+        "reflective": true
+      }
     }
-  },
-  {
-    "id": "bowl",
-    "name": "Red Bowl",
-    "description": "A glossy red ceramic bowl. It looks ordinary, but you have a feeling it's important.",
-    "canBePicked": true,
-    "attributes": {
-      "imagePath": "images/bowl.png"
-    }
-  },
-  {
-    "id": "picture_frame",
-    "name": "Gold Picture Frame",
-    "description": "An ornate golden frame hanging slightly crooked on the wall.",
-    "canBePicked": false,
-    "attributes": {
-      "imagePath": "images/frame.png"
-    }
-  },
-  {
-    "id": "three_legged_chair",
-    "name": "Three-Legged Chair",
-    "description": "A wobbly three-legged stool that looks like it would collapse if you sat on it.",
-    "canBePicked": false,
-    "attributes": {
-      "imagePath": "images/stool.png"
-    }
-  }
   ],
   "characters": [
     {
@@ -46,10 +190,10 @@
       "description": "A frail old man sitting in the corner. His eyes hold wisdom and sadness.",
       "dialogue": [
         "Please... help me escape from this place.",
-        "I've been here for so long... too long.",
-        "The guard has the key to the exit. But he won't give it up easily.",
-        "Perhaps if you had something valuable to trade...",
-        "I have nothing left to say. Good luck, friend."
+        "I've been here for so long... I've lost track of time.",
+        "The guard in the next room has the key to the exit.",
+        "He's greedy though. Perhaps something valuable would interest him.",
+        "I have nothing left to say. May you find your way out."
       ]
     },
     {
@@ -61,67 +205,68 @@
         "The only way out is through that iron door, and I have the only key.",
         "Unless... you have something valuable to offer?",
         "A gold coin, perhaps? I could be persuaded...",
-        "Fine! Take the key and get out of my sight!"
+        "We have nothing more to discuss."
       ]
     },
     {
       "id": "mysterious_wizard",
       "name": "Mysterious Wizard",
-      "description": "A robed figure emanating an otherworldly aura. Their face is hidden in shadow.",
+      "description": "A robed figure emanating an otherworldly aura.",
       "dialogue": [
-        "Ah, another soul seeking freedom...",
+        "Ah, another soul seeking knowledge and freedom...",
         "Magic is the answer to many problems, young one.",
-        "The mirror shows truth, the torch brings light, and knowledge... knowledge is power.",
         "Combine your resources wisely and you may yet escape.",
+        "The guards value gold, but I value knowledge above all.",
         "I have told you all I can. The rest is up to you."
       ]
     }
   ],
   "locations": [
     {
-      "id": "dungeon_cell",
-      "name": "First Room",
-      "longDescription": "You wake up in a small room. In the middle stands a wooden table with a ceramic bowl on it. A crooked picture frame hangs on one wall, and a three-legged chair leans in the corner.",
+      "id": "cell",
+      "name": "Prison Cell",
+      "longDescription": "You wake up in a dimly lit prison cell. Stone walls surround you. In the middle stands a wooden table with a red bowl on it. A crooked picture frame hangs on one wall, and a three-legged stool sits in the corner. An old prisoner huddles in the shadows. There's a locked iron door to the north.",
       "endingLocation": false,
-      "objectIds": ["table", "bowl", "picture_frame", "three_legged_chair"],
-      "characterIds": [],
+      "objectIds": ["wooden_table", "red_bowl", "picture_frame", "three_legged_stool", "old_prisoner", "locked_door"],
+      "characterIds": ["old_prisoner"],
       "connections": []
     },
     {
       "id": "corridor",
-      "name": "Second Room",
-      "longDescription": "You step into a narrow stone corridor lit by a single flickering torch.",
+      "name": "Dark Corridor",
+      "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. The passage splits here - you can go west to a storage room, east to a mysterious chamber, or south back to your cell.",
       "endingLocation": false,
-      "objectIds": [],
+      "objectIds": ["torch"],
       "characterIds": [],
-      "connections": []
-    },
-    {
-      "id": "guard_room",
-      "name": "Guard Room",
-      "longDescription": "A small room with a table and chair. Maps and weapons hang on the walls. A large iron door dominates the north wall - this must be the exit! A stern-looking guard stands watch.",
-      "endingLocation": false,
-      "objectIds": ["iron_door", "rope"],
-      "characterIds": ["dungeon_guard"],
       "connections": [
         {
           "direction": "south",
-          "targetLocationId": "corridor",
+          "targetLocationId": "cell",
+          "locked": false
+        },
+        {
+          "direction": "west",
+          "targetLocationId": "storage",
+          "locked": false
+        },
+        {
+          "direction": "east",
+          "targetLocationId": "wizard_chamber",
           "locked": false
         },
         {
           "direction": "north",
-          "targetLocationId": "freedom",
-          "locked": true
+          "targetLocationId": "guard_room",
+          "locked": false
         }
       ]
     },
     {
-      "id": "treasury",
-      "name": "Forgotten Treasury",
-      "longDescription": "What was once a grand treasury is now mostly empty. Broken chests and scattered debris cover the floor. However, something glints in the corner - a gold coin that was overlooked!",
+      "id": "storage",
+      "name": "Storage Room",
+      "longDescription": "A dusty storage room filled with old supplies. A thick vine hangs from a crack in the ceiling. An iron chest sits against the far wall. A wooden stick leans in the corner.",
       "endingLocation": false,
-      "objectIds": ["gold_coin"],
+      "objectIds": ["vine", "iron_chest", "wooden_stick"],
       "characterIds": [],
       "connections": [
         {
@@ -134,9 +279,9 @@
     {
       "id": "wizard_chamber",
       "name": "Wizard's Chamber",
-      "longDescription": "A circular room filled with mystical artifacts and strange symbols etched into the walls. Glowing crystals provide illumination. A wizard stands in the center, studying an ancient book. A broken mirror lies on a pedestal.",
+      "longDescription": "A circular room filled with mystical artifacts and glowing crystals. A wizard stands in the center, studying scrolls. An ancient spell book rests on a pedestal, and shards of a broken mirror lie scattered on the floor.",
       "endingLocation": false,
-      "objectIds": ["mirror_shard", "ancient_book"],
+      "objectIds": ["ancient_book", "mirror_shard"],
       "characterIds": ["mysterious_wizard"],
       "connections": [
         {
@@ -147,14 +292,76 @@
       ]
     },
     {
+      "id": "guard_room",
+      "name": "Guard Room",
+      "longDescription": "A large room with weapons hanging on the walls. A stern guard stands watch. A massive iron door dominates the north wall - it must be the exit! A coiled rope sits on a nearby bench.",
+      "endingLocation": false,
+      "objectIds": ["guard_door", "rope"],
+      "characterIds": ["dungeon_guard"],
+      "connections": [
+        {
+          "direction": "south",
+          "targetLocationId": "corridor",
+          "locked": false
+        }
+      ]
+    },
+    {
       "id": "freedom",
-      "name": "Outside - Freedom!",
-      "longDescription": "Fresh air fills your lungs as you step outside! The sun is setting on the horizon, painting the sky in brilliant oranges and purples. You've escaped the dungeon! You are finally free!",
+      "name": "Freedom!",
+      "longDescription": "Fresh air fills your lungs as you step outside! The sun shines brightly overhead. You've escaped the dungeon! You are finally free!",
       "endingLocation": true,
       "objectIds": [],
       "characterIds": [],
       "connections": []
     }
   ],
-  "playerInventory": []
+  "playerInventory": [],
+  "useRules": [
+    {
+      "primaryObject": "brass_key",
+      "secondaryObject": "locked_door",
+      "resultText": "The brass key turns in the lock with a satisfying click. The heavy door swings open, revealing a dark corridor to the north.",
+      "resultingObjects": ["north_passage"]
+    },
+    {
+      "primaryAttribute": "sharp",
+      "secondaryObject": "vine",
+      "resultText": "You use the sharp implement to cut through the thick vine. It falls to the ground, giving you a useful length of rope.",
+      "resultingObjects": ["cut_rope"]
+    },
+    {
+      "primaryObject": "brass_key",
+      "secondaryObject": "iron_chest",
+      "resultText": "The brass key fits! You unlock the chest and open it, revealing a shiny gold coin inside.",
+      "resultingObjects": ["opened_chest", "gold_coin"]
+    },
+    {
+      "primaryObject": "exit_key",
+      "secondaryObject": "guard_door",
+      "resultText": "The exit key turns smoothly in the lock. The massive door swings open, revealing the path to freedom!",
+      "resultingObjects": ["freedom_passage"]
+    },
+    {
+      "primaryObject": "picture_frame",
+      "resultText": "You examine the picture frame more closely and lift it from the wall. Behind it, you find a small brass key that was hidden there!",
+      "resultingObjects": ["brass_key"]
+    }
+  ],
+  "giveRules": [
+    {
+      "characterName": "Dungeon Guard",
+      "requiredAttribute": "valuable",
+      "responseText": "The guard's eyes light up at the sight of the gold coin. 'Well, well! Perhaps you're not so bad after all. Here, take this key to the exit door. Now get out of here before I change my mind!'",
+      "rewardObjects": ["exit_key"],
+      "endsGame": false
+    },
+    {
+      "characterName": "Mysterious Wizard",
+      "requiredAttribute": "knowledge",
+      "responseText": "The wizard's face brightens. 'Ah, the ancient spell book! You have done well to bring this to me. In return, I shall grant you passage to freedom through my portal!' The wizard waves his staff and reality shimmers around you...",
+      "rewardObjects": [],
+      "endsGame": true
+    }
+  ]
 }
