@@ -122,7 +122,7 @@ public class UseRule {
      * @param secondaryAttribute required attribute on the second object
      * @param resultText descriptive text
      * @param resultingObjects new objects created
-     * @param attributeRuleFlag dummy flag to distinguish constructor
+     * @param attributeRuleFlag1 dummy flag to distinguish constructor
      */
     public UseRule(String primaryAttribute, String secondaryAttribute, String resultText, List<String> resultingObjects, boolean attributeRuleFlag1, boolean attributeRuleFlag2) {
 
@@ -179,7 +179,9 @@ public class UseRule {
             return false;
         }
         if (primaryObjectName != null) {
-            return primaryObjectName.equalsIgnoreCase(obj.getName());
+            // Check both ID and name (case-insensitive)
+            return primaryObjectName.equalsIgnoreCase(obj.getName())
+                    || primaryObjectName.equalsIgnoreCase(obj.getId());
         }
         if (primaryAttribute != null) {
             return obj.getAttributes().containsKey(primaryAttribute);
@@ -203,13 +205,17 @@ public class UseRule {
         boolean secondaryMatches = false;
 
         if (primaryObjectName != null) {
-            primaryMatches = primaryObjectName.equalsIgnoreCase(first.getName());
+            // Check both ID and name (case-insensitive)
+            primaryMatches = primaryObjectName.equalsIgnoreCase(first.getName())
+                    || primaryObjectName.equalsIgnoreCase(first.getId());
         } else if (primaryAttribute != null) {
             primaryMatches = first.getAttributes().containsKey(primaryAttribute);
         }
 
         if (secondaryObjectName != null) {
-            secondaryMatches = secondaryObjectName.equalsIgnoreCase(second.getName());
+            // Check both ID and name (case-insensitive)
+            secondaryMatches = secondaryObjectName.equalsIgnoreCase(second.getName())
+                    || secondaryObjectName.equalsIgnoreCase(second.getId());
         } else if (secondaryAttribute != null) {
             secondaryMatches = second.getAttributes().containsKey(secondaryAttribute);
         }
