@@ -65,7 +65,7 @@ public class MainMenuController {
         File file = chooser.showOpenDialog(getStage());
         if (file != null) {
             System.out.println("Load game from: " + file.getAbsolutePath());
-            try{
+            try {
                 GameEngine engine = new GameEngine(new JDataLoader());
                 engine.startNewGame(Path.of(file.getAbsolutePath()));
 
@@ -90,8 +90,7 @@ public class MainMenuController {
                 e.printStackTrace();
                 showInfo("Error", "Could not start new game: " + e.getMessage());
             }
-        }
-        else{
+        } else {
             System.out.println("No saved game file selected");
         }
     }
@@ -107,8 +106,28 @@ public class MainMenuController {
     }
 
     @FXML
-    private void onInstructions(ActionEvent e) {
-        showInfo("Instructions", "Not implemented yet.");
+    private void onInstructions(ActionEvent e) throws IOException {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    HelloApplication.class.getResource("instruction-view.fxml")
+            );
+
+            Scene scene = new Scene(loader.load(), 900, 800);
+
+            InstructionController controller = loader.getController();
+
+            Stage stage = getStage();
+            scene.getStylesheets().add(
+                    HelloApplication.class.getResource("styles.css").toExternalForm()
+            );
+            stage.setScene(scene);
+            stage.show();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            showInfo("Error", "Could not load instructions: " + ex.getMessage());
+        }
+
+
     }
 
     @FXML

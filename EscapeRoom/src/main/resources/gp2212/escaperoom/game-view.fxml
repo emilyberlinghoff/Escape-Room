@@ -151,7 +151,7 @@
                             layoutY="0"
                             pickOnBounds="true">
                         <image>
-                            <Image url="@images/thickvine.png" />
+                            <Image url="@images/thickvines.png" />
                         </image>
                     </ImageView>
 
