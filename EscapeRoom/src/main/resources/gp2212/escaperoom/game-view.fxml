@@ -33,92 +33,69 @@
                 <Insets top="10" right="10" bottom="20" left="10"/>
             </padding>
 
-            <!-- Room area: dynamic background + objects + girl + spider -->
-            <StackPane prefHeight="300" prefWidth="600">
+            <!-- Room image with objects overlaid -->
+            <AnchorPane prefHeight="300" prefWidth="600">
+                <children>
+                    <!-- Background room image -->
+                    <ImageView fx:id="roomImageView"
+                            fitHeight="300"
+                            preserveRatio="true"
+                            AnchorPane.topAnchor="0.0"
+                            AnchorPane.leftAnchor="0.0">
+                        <image>
+                            <Image url="@images/room1.png" />
+                        </image>
+                    </ImageView>
 
-                <!-- Dynamic background image (room1, room2, etc.) -->
-                <ImageView fx:id="roomBackground"
-                        fitHeight="300"
-                        fitWidth="600"
-                        preserveRatio="true"
-                        pickOnBounds="true" />
+                    <!-- Table (center floor) -->
+                    <ImageView fx:id="tableImageView"
+                            fitWidth="150"
+                            preserveRatio="true"
+                            layoutX="165"
+                            layoutY="190"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/table.png" />
+                        </image>
+                    </ImageView>
 
-                <!-- Foreground objects (room 1 furniture etc.) -->
-                <AnchorPane pickOnBounds="false">
-                    <children>
-                        <!-- Table (center floor) -->
-                        <ImageView fx:id="tableImageView"
-                                fitWidth="150"
-                                preserveRatio="true"
-                                layoutX="265"
-                                layoutY="190"
-                                pickOnBounds="true"
-                                onMouseClicked="#onTableClicked">
-                            <image>
-                                <Image url="@images/table.png" />
-                            </image>
-                        </ImageView>
+                    <!-- Bowl (on top of table) -->
+                    <ImageView fx:id="bowlImageView"
+                            fitWidth="25"
+                            preserveRatio="true"
+                            layoutX="250"
+                            layoutY="180"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/bowl.png" />
+                        </image>
+                    </ImageView>
 
-                        <!-- Bowl (on top of table) -->
-                        <ImageView fx:id="bowlImageView"
-                                fitWidth="25"
-                                preserveRatio="true"
-                                layoutX="350"
-                                layoutY="180"
-                                pickOnBounds="true"
-                                onMouseClicked="#onBowlClicked">
-                            <image>
-                                <Image url="@images/bowl.png" />
-                            </image>
-                        </ImageView>
+                    <!-- Picture Frame (right wall, centered vertically) -->
+                    <ImageView fx:id="frameImageView"
+                            fitWidth="75"
+                            preserveRatio="true"
+                            layoutX="250"
+                            layoutY="70"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/frame.png" />
+                        </image>
+                    </ImageView>
 
-                        <!-- Picture Frame (right wall, centered vertically) -->
-                        <ImageView fx:id="frameImageView"
-                                fitWidth="75"
-                                preserveRatio="true"
-                                layoutX="400"
-                                layoutY="70"
-                                pickOnBounds="true"
-                                onMouseClicked="#onFrameClicked">
-                            <image>
-                                <Image url="@images/frame.png" />
-                            </image>
-                        </ImageView>
-
-                        <!-- Stool (bottom right) -->
-                        <ImageView fx:id="stoolImageView"
-                                fitWidth="80"
-                                preserveRatio="true"
-                                layoutX="450"
-                                layoutY="205"
-                                pickOnBounds="true"
-                                onMouseClicked="#onStoolClicked">
-                            <image>
-                                <Image url="@images/stool.png" />
-                            </image>
-                        </ImageView>
-                    </children>
-                </AnchorPane>
-
-                <!-- Girl: only visible in Room 2 -->
-                <ImageView fx:id="girlImageView"
-                        fitWidth="50"
-                        preserveRatio="true"
-                        visible="false"
-                        pickOnBounds="true"
-                        translateX="100"
-                        translateY="25" />
-
-                <!-- Spider: only visible in Room 2 -->
-                <ImageView fx:id="spiderImageView"
-                        fitWidth="25"
-                        preserveRatio="true"
-                        visible="false"
-                        pickOnBounds="true"
-                        translateX="-50"
-                        translateY="80" />
-
-            </StackPane>
+                    <!-- Stool (bottom right) -->
+                    <ImageView fx:id="stoolImageView"
+                            fitWidth="80"
+                            preserveRatio="true"
+                            layoutX="50"
+                            layoutY="205"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/stool.png" />
+                        </image>
+                    </ImageView>
+                </children>
+            </AnchorPane>
 
             <!-- Bottom 3-panels row -->
             <HBox spacing="10" VBox.vgrow="ALWAYS">
@@ -127,10 +104,10 @@
                     <children>
                         <Label text="Description"/>
                         <TextArea fx:id="locationDescriptionArea"
-                                editable="false"
-                                wrapText="true"
-                                prefRowCount="6"
-                                VBox.vgrow="ALWAYS"/>
+                                  editable="false"
+                                  wrapText="true"
+                                  prefRowCount="6"
+                                  VBox.vgrow="ALWAYS"/>
                     </children>
                 </VBox>
 
@@ -147,9 +124,9 @@
                     <children>
                         <Label text="Game Log"/>
                         <TextArea fx:id="logArea"
-                                editable="false"
-                                wrapText="true"
-                                VBox.vgrow="ALWAYS"/>
+                                  editable="false"
+                                  wrapText="true"
+                                  VBox.vgrow="ALWAYS"/>
                     </children>
                 </VBox>
             </HBox>
@@ -176,23 +153,23 @@
                     <children>
                         <Label text="Command:"/>
                         <TextField fx:id="commandField"
-                                onAction="#onExecuteCommand"
-                                HBox.hgrow="ALWAYS"
-                                promptText="Type an item or action and click the button below"/>
-                        <!-- ONLY this Go actually runs the command -->
-                        <Button text="Go" onAction="#onExecuteCommand"/>
+                                   onAction="#getInput"
+                                   HBox.hgrow="ALWAYS"
+                                   promptText="Type an item or action and click the button below"/>
+                        <Button text="Go" onAction="#onGo"/>
                     </children>
                 </HBox>
 
-                <!-- Command buttons (prefill only, DO NOT EXECUTE) -->
+                <!-- Command buttons (Use / Pick Up / Drop / Examine / Give / Talk / Go) -->
                 <HBox spacing="8" alignment="CENTER">
                     <children>
                         <Button text="Use"      onAction="#onUse"/>
                         <Button text="Pick Up"  onAction="#onPickUp"/>
-                        <Button text="Drop"     onAction="#onDrop"/>
-                        <Button text="Examine"  onAction="#onExamine"/>
-                        <Button text="Give"     onAction="#onGive"/>
+                        <Button text="Drop"     onAction="#onDrop"/>       <!-- placeholder -->
+                        <Button text="Examine"  onAction="#onExamine"/>      <!-- placeholder -->
+                        <Button text="Give"     onAction="#onGive"/>      <!-- add onGive in GameUi if you implement it -->
                         <Button text="Talk"     onAction="#onTalk"/>
+                        <Button text="Go"       onAction="#onGo"/>
                     </children>
                 </HBox>
             </children>
