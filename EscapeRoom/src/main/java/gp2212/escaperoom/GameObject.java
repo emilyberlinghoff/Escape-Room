@@ -1,8 +1,6 @@
 package gp2212.escaperoom;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Base class for all entities that exist in the game world:
@@ -21,7 +19,7 @@ import java.util.Objects;
  *     if (item.hasAttribute("sharp")) allow "cut"
  *     if (item.hasAttribute("reflective")) allow "reflect light"
  */
-public abstract class GameObject {
+public class GameObject {
 
     private final String id;            // Unique identifier
     private String name;                // Display name
@@ -30,6 +28,7 @@ public abstract class GameObject {
 
     // Arbitrary attributes like “sharp”, “hot”, “heavy”, “flammable”
     private final Map<String, Boolean> attributes = new HashMap<>();
+
 
     /**
      * Constructor.
@@ -103,6 +102,7 @@ public abstract class GameObject {
     public Map<String, Boolean> getAttributes() {
         return attributes;
     }
+
 
     /**
      * Utility for debugging or UI purposes.

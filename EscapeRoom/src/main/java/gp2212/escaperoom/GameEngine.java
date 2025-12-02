@@ -203,45 +203,120 @@ public class GameEngine {
             return CommandResult.ofMessage("Enter a command.");
         }
 
-        String trimmed = rawInput.trim();
-        String[] parts = trimmed.toLowerCase().split("\\s+");
+        String input = rawInput.trim().toLowerCase();
+        String[] parts = input.split("\\s+");
 
-        // "pick up bowl"
-        if (parts.length >= 2 && parts[0].equals("pick") && parts[1].equals("up")) {
-            if (parts.length >= 3) {
-                String objectName = parts[2];
-                return executeCommand(new PickUpCommand(objectName));
-            } else {
-                return CommandResult.ofMessage("Pick up what?");
+        // ------------------------------------------------------------
+        // 4-digit code entered directly (e.g., "3142")
+        // ------------------------------------------------------------
+        if (input.matches("\\d{4}")) {
+            return handleCodeEntry(input);
+        }
+
+        // ------------------------------------------------------------
+        // GO / MOVEMENT
+        // ------------------------------------------------------------
+        if (parts[0].equals("go") && parts.length >= 2) {
+            String direction = String.join(" ", java.util.Arrays.copyOfRange(parts, 1, parts.length));
+            return movePlayer(direction);
+        }
+
+        // Allow typing only "north", "south", etc.
+        if (currentLocation.getConnection(parts[0]) != null) {
+            return movePlayer(parts[0]);
+        }
+
+        // ------------------------------------------------------------
+        // EXAMINE  (replaces your look command)
+        // ------------------------------------------------------------
+        /*if (parts[0].equals("examine") || parts[0].equals("look")) {
+            if (parts.length == 1) {
+                // examine room
+                if (currentLocation == null) {
+                    return CommandResult.ofMessage("There is nothing to see here.");
+                }
+                return CommandResult.ofMessage(currentLocation.getLongDescription(), false);
+            }
+
+            String target = input.substring(parts[0].length()).trim();
+            return executeCommand(new ExamineCommand(target));
+        }*/
+
+        // ------------------------------------------------------------
+        // PICK UP
+        // supports: "pick up cup" OR "take cup"
+        // ------------------------------------------------------------
+        if ((parts[0].equals("pick") && parts.length >= 2 && parts[1].equals("up"))
+                || parts[0].equals("take")) {
+
+            if (parts[0].equals("pick")) {
+                if (parts.length < 3)
+                    return CommandResult.ofMessage("Pick up what?");
+                String item = String.join(" ", java.util.Arrays.copyOfRange(parts, 2, parts.length));
+                return executeCommand(new PickUpCommand(item));
+            } else { // take
+                if (parts.length < 2)
+                    return CommandResult.ofMessage("Take what?");
+                String item = String.join(" ", java.util.Arrays.copyOfRange(parts, 1, parts.length));
+                return executeCommand(new PickUpCommand(item));
             }
         }
 
-        // "take bowl" as an alias
-        if (parts[0].equals("take") && parts.length >= 2) {
-            return executeCommand(new PickUpCommand(parts[1]));
+        // ------------------------------------------------------------
+        // DROP
+        // ------------------------------------------------------------
+        if (parts[0].equals("drop")) {
+            if (parts.length < 2) return CommandResult.ofMessage("Drop what?");
+            String item = input.substring("drop".length()).trim();
+            return executeCommand(new DropCommand(item));
         }
 
-        // simple "look" command (if you have a LookCommand, otherwise leave as message)
-        if (parts[0].equals("look")) {
-            // if you already have a LookCommand class:
-            // return executeCommand(new LookCommand());
-            return CommandResult.ofMessage(
-                    getCurrentLocation() != null
-                            ? getCurrentLocation().getLongDescription()
-                            : "There is nothing to see here."
-            );
+        // ------------------------------------------------------------
+        // USE
+        // ------------------------------------------------------------
+        /*if (parts[0].equals("use")) {
+            if (parts.length < 2) return CommandResult.ofMessage("Use what?");
+            String item = input.substring("use".length()).trim();
+            return executeCommand(new UseCommand(item));
+        }*/
+
+        // ------------------------------------------------------------
+        // TALK
+        // ------------------------------------------------------------
+        if (parts[0].equals("talk")) {
+            if (parts.length < 2) return CommandResult.ofMessage("Talk to whom?");
+            String who = input.substring("talk".length()).trim();
+            return executeCommand(new TalkCommand(who));
         }
 
-        // ENTER CODE: "3142" or "enter 3142"
-        if (parts[0].equals("enter") && parts.length == 2) {
-            return handleCodeEntry(parts[1]);
+        // ------------------------------------------------------------
+        // GIVE
+        // Format: "give apple to bob"
+        // ------------------------------------------------------------
+       /* if (parts[0].equals("give")) {
+            if (!input.contains(" to ")) {
+                return CommandResult.ofMessage("Format: give <item> to <character>");
+            }
+            String[] pieces = input.substring("give".length()).trim().split(" to ");
+            if (pieces.length != 2) {
+                return CommandResult.ofMessage("Format: give <item> to <character>");
+            }
+            String item = pieces[0].trim();
+            String target = pieces[1].trim();
+            return executeCommand(new GiveCommand(item, target));
+        }*/
+
+        // ------------------------------------------------------------
+        // ENTER CODE command ("enter 3142")
+        // ------------------------------------------------------------
+        if (parts[0].equals("enter") && parts.length >= 2) {
+            String code = parts[1];
+            return handleCodeEntry(code);
         }
 
-        // If the player types ONLY the numbers (e.g., "3142")
-        if (rawInput.trim().matches("\\d{4}")) {
-            return handleCodeEntry(rawInput.trim());
-        }
-
+        // ------------------------------------------------------------
+        // Unknown command
+        // ------------------------------------------------------------
         return CommandResult.ofMessage("I don't understand that command.");
     }
 

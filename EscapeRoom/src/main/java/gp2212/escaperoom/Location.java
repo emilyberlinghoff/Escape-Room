@@ -64,6 +64,19 @@ public class Location {
     // All characters here
     public List<Character> getCharacters() { return Collections.unmodifiableList(characters); }
 
+    // Finds a character in this location by name.
+    public Character getCharacterByName(String name) {
+        if (name == null || characters.isEmpty()) {
+            return null;
+        }
+        for (Character c : characters) {
+            if (c != null && name.equalsIgnoreCase(c.getName())) {
+                return c;
+            }
+        }
+        return null;
+    }
+
     // All objects here
     public List<GameObject> getObjects() { return Collections.unmodifiableList(objects); }
 

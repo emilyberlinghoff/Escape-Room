@@ -38,7 +38,7 @@ public class MainMenuController {
 
             // 3. Hook up the controller to the engine
             GameUi controller = loader.getController();
-            controller.setGameEngine(engine);
+            controller.init(engine);
 
             // 4. Show the window
             Stage stage = getStage();

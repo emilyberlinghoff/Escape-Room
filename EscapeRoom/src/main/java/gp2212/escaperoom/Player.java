@@ -93,8 +93,13 @@ public class Player {
     /**
      * Remove an object from the player's inventory.
      */
-    public void removeFromInventory(GameObject obj) {
-        inventory.remove(obj);
+    public boolean removeFromInventory(GameObject obj) {
+        try{
+            inventory.remove(obj);
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
     }
 
     // ---------------- Turns ----------------

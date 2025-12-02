@@ -153,10 +153,10 @@
                     <children>
                         <Label text="Command:"/>
                         <TextField fx:id="commandField"
-                                   onAction="#onExecuteCommand"
+                                   onAction="#getInput"
                                    HBox.hgrow="ALWAYS"
                                    promptText="Type an item or action and click the button below"/>
-                        <Button text="Go" onAction="#onExecuteCommand"/>
+                        <Button text="Go" onAction="#onGo"/>
                     </children>
                 </HBox>
 
@@ -165,11 +165,11 @@
                     <children>
                         <Button text="Use"      onAction="#onUse"/>
                         <Button text="Pick Up"  onAction="#onPickUp"/>
-                        <Button text="Drop"     onAction="#onUse"/>       <!-- placeholder -->
-                        <Button text="Examine"  onAction="#onLook"/>      <!-- placeholder -->
+                        <Button text="Drop"     onAction="#onDrop"/>       <!-- placeholder -->
+                        <Button text="Examine"  onAction="#onExamine"/>      <!-- placeholder -->
                         <Button text="Give"     onAction="#onGive"/>      <!-- add onGive in GameUi if you implement it -->
                         <Button text="Talk"     onAction="#onTalk"/>
-                        <Button text="Go"       onAction="#onExecuteCommand"/>
+                        <Button text="Go"       onAction="#onGo"/>
                     </children>
                 </HBox>
             </children>
