@@ -219,6 +219,7 @@ public class GameEngine {
         }
 
         String[] parts = trimmed.toLowerCase().split("\\s+");
+        String verb = parts[0];
 
         // PICK UP: "pick up bowl"
         if (parts.length >= 2 && parts[0].equals("pick") && parts[1].equals("up")) {
@@ -232,7 +233,7 @@ public class GameEngine {
         }
 
         // TAKE as alias: "take bowl"
-        if (parts[0].equals("take")) {
+        if (verb.equals("take")) {
             if (parts.length >= 2) {
                 String objectName = String.join(" ", java.util.Arrays.copyOfRange(parts, 1, parts.length));
                 return executeCommand(new PickUpCommand(objectName));
@@ -242,7 +243,7 @@ public class GameEngine {
         }
 
         // LOOK
-        if (parts[0].equals("look")) {
+        if (verb.equals("look")) {
             Location loc = getCurrentLocation();
             if (loc == null) {
                 return CommandResult.ofMessage("There is nothing to see here.");
@@ -251,13 +252,81 @@ public class GameEngine {
         }
 
         // ENTER CODE: "enter 3142"
-        if (parts[0].equals("enter") && parts.length == 2) {
+        if (verb.equals("enter") && parts.length == 2) {
             return handleCodeEntry(parts[1]);
         }
 
         // ENTER JUST THE NUMBERS: "3142"
         if (trimmed.matches("\\d{4}")) {
             return handleCodeEntry(trimmed);
+        }
+
+        // ------------------------------------------------------------
+        // USE
+        // supports:
+        //   - use bowl
+        //   - use bowl spider
+        //   - use bowl on spider
+        //   - use bowl with spider
+        // ------------------------------------------------------------
+        if (verb.equals("use")) {
+            if (parts.length < 2) {
+                return CommandResult.ofMessage("Use what?");
+            }
+
+            // Everything after the word "use" from the ORIGINAL input
+            String rest = rawInput.substring("use".length()).trim();  // e.g. "bowl spider", "bowl on spider"
+
+            String primary;
+            String secondary = null;
+
+            String lowerRest = rest.toLowerCase();
+
+            // Look for " with " or " on " as separators
+            int withIdx = lowerRest.indexOf(" with ");
+            int onIdx   = lowerRest.indexOf(" on ");
+
+            int sepIdx = -1;
+            int sepLen = 0;
+
+            if (withIdx >= 0) {
+                sepIdx = withIdx;
+                sepLen = " with ".length();
+            } else if (onIdx >= 0) {
+                sepIdx = onIdx;
+                sepLen = " on ".length();
+            }
+
+            if (sepIdx >= 0) {
+                // Formats like:
+                //   "bowl with spider"
+                //   "bowl on spider"
+                primary   = rest.substring(0, sepIdx).trim();
+                secondary = rest.substring(sepIdx + sepLen).trim();
+            } else {
+                // No "with"/"on"
+                // Handle:
+                //   "bowl spider"  -> primary="bowl", secondary="spider"
+                //   "bowl"         -> primary="bowl", secondary=null
+                String[] restParts = rest.split("\\s+", 2);
+                primary = restParts[0].trim();
+                if (restParts.length == 2) {
+                    secondary = restParts[1].trim();
+                }
+            }
+
+            if (primary.isEmpty()) {
+                return CommandResult.ofMessage("Use what?");
+            }
+
+            // Decide single vs two-object use
+            if (secondary == null || secondary.isEmpty()) {
+                // Single-object use, e.g. "use torch"
+                return executeCommand(new UseCommand(primary));
+            } else {
+                // Two-object use, e.g. "use bowl spider" or "use bowl on spider"
+                return executeCommand(new UseCommand(primary, secondary));
+            }
         }
 
         return CommandResult.ofMessage("I don't understand that command.");
@@ -326,6 +395,40 @@ public class GameEngine {
         checkGlobalEndConditions();
 
         return CommandResult.ofMessage("You move to " + destination.getName() + ".\n\n" + destination.getCurrentDescription());
+    }
+
+    private GameObject resolveObjectByToken(String token) {
+        if (token == null || token.isEmpty()) return null;
+
+        String t = token.toLowerCase();
+
+        // 1) look in current location
+        if (currentLocation != null) {
+            for (GameObject obj : currentLocation.getObjects()) {
+                if (matchesToken(obj, t)) {
+                    return obj;
+                }
+            }
+        }
+
+        // 2) look in player inventory
+        if (player != null) {
+            for (GameObject obj : player.getInventory()) {
+                if (matchesToken(obj, t)) {
+                    return obj;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private boolean matchesToken(GameObject obj, String tokenLower) {
+        String idLower = obj.getId().toLowerCase();
+        String nameLower = obj.getName().toLowerCase();
+
+        // "spider" matches id="giant_spider" or name="Giant Spider"
+        return idLower.contains(tokenLower) || nameLower.contains(tokenLower);
     }
 
     public Location getCurrentLocation() {

@@ -33,6 +33,20 @@
       "containedObjects": ["brass_key"]
     },
     {
+      "id": "spider",
+      "name": "Spider",
+      "description": "A huge, hairy spider clings to the wall, its many eyes watching you. It seems to be blocking the way further north.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "caught_spider",
+      "name": "Spider in Bowl",
+      "description": "The giant spider is now trapped under the bowl. It squirms angrily but can’t escape.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
       "id": "key",
       "name": "Brass Key",
       "description": "A small brass key, slightly tarnished with age.",
@@ -185,6 +199,18 @@
   ],
   "characters": [
     {
+      "id": "terrified_girl",
+      "name": "Terrified Girl",
+      "description": "A young girl huddles against the wall, eyes locked on the giant spider.",
+      "dialogue": [
+        "P-please... that spider is huge!",
+        "It crawled out of the shadows and now it won't move away from the passage.",
+        "You need to trap it with something... maybe use something from your inventory.",
+        "Thank you for helping me. I think the way north is safe now.",
+        "I don't know what else to say. Please, just get us out of here."
+      ]
+    },
+    {
       "id": "old_prisoner",
       "name": "Old Prisoner",
       "description": "A frail old man sitting in the corner. His eyes hold wisdom and sadness.",
@@ -240,10 +266,10 @@
     {
       "id": "corridor",
       "name": "Dark Corridor",
-      "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. The passage splits here - you can go west to a storage room, east to a mysterious chamber, or south back to your cell.",
+      "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. A terrified girl huddles near the wall, staring at a massive spider that seems to block the way north. The passage splits here - you can go west to a storage room, east to a mysterious chamber, or south back to your cell.",
       "endingLocation": false,
-      "objectIds": ["torch"],
-      "characterIds": [],
+      "objectIds": ["torch", "spider"],
+      "characterIds": ["terrified_girl"],
       "connections": [
         {
           "direction": "south",
@@ -325,6 +351,12 @@
   "playerInventory": [],
   "useRules": [
     {
+      "primaryObject": "bowl",
+      "secondaryObject": "spider",
+      "resultText": "You quickly flip the bowl over the giant spider! It screeches and thrashes but remains trapped inside. The path to the north is now clear.\n\nThe terrified girl steps forward, tears in her eyes. \"Thank you... thank you so much! I thought I was going to die. Here—take this code. I overheard the guard say it unlocks the next door: 8291. Please... get us out of here.\"",
+      "resultingObjects": ["caught_spider"]
+    },
+    {
       "primaryObject": "brass_key",
       "secondaryObject": "locked_door",
       "resultText": "The brass key turns in the lock with a satisfying click. The heavy door swings open, revealing a dark corridor to the north.",
@@ -352,6 +384,12 @@
       "primaryObject": "picture_frame",
       "resultText": "You examine the picture frame more closely and lift it from the wall. Behind it, you find a small brass key that was hidden there!",
       "resultingObjects": ["brass_key"]
+    },
+    {
+      "primaryObject": "torch",
+      "secondaryObject": "giant_spider",
+      "resultText": "You brandish the flaming torch at the giant spider. It lets out a horrible screech and scuttles into a crack in the ceiling, disappearing into the darkness. The path to the north feels much safer now.",
+      "resultingObjects": []
     }
   ],
   "giveRules": [
