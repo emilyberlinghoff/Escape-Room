@@ -62,6 +62,52 @@ ask the system to add it by independently.
 2. For example: "Brass Key with Locked Iron Door" 
 3. The useRules are based off the id on the JSON file, if you go to the objects portion you can see everything
 
+## Full Story GamePlay Loop
+
+## MAIN STORY LOOP:
+1. Examine gold picture frame
+2. Pickup brass key
+3. examine red bowl
+4. pick up crumpled message
+5. Use command : "Brass Key with Locked Iron Door"
+6. go north
+7. go west 
+8. Use command : "Crumpled Note with sealed door"
+9. pickup wooden stick 
+10. go north
+11. Use command: "Wooden Stick with display case"
+12. go south 
+13. Give command: "Ancient book to mysterious wizard"
+14. Use command: "Silver key with iron chest"
+15. Pick up gold coin
+16. Go east
+17. Go north
+18. Give command: "Gold coin with dungeon guard"
+19. Use command "Exit key with exit door"
+20. go north
+21. end of the game
+
+## secret story Loop
+1. Examine gold picture frame
+2. Pickup brass key 
+3. Use command : "Brass Key with Locked Iron Door"
+4. go north
+5. go west 
+6. pick up rusty key
+7. go east
+8. go south
+9. Give command : "rusty key to old prisoner"
+10. get "concealed weapon"
+11. go north
+12. go north
+13. use concealed weapon on dungeon guard
+14. examine dead guard
+15. pickup exit key
+16. use command: exit key with exit door
+17. go north and finish the game
+
+
+
 ## Run from Command Line (Maven)
 1. Navigate into the project directory:
 ```bash
