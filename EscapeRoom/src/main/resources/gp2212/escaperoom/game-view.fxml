@@ -53,7 +53,8 @@
                             preserveRatio="true"
                             layoutX="165"
                             layoutY="190"
-                            pickOnBounds="true">
+                            pickOnBounds="true"
+                            onMouseClicked="#onTableClicked">
                         <image>
                             <Image url="@images/table.png" />
                         </image>
@@ -65,7 +66,8 @@
                             preserveRatio="true"
                             layoutX="250"
                             layoutY="180"
-                            pickOnBounds="true">
+                            pickOnBounds="true"
+                            onMouseClicked="#onBowlClicked">
                         <image>
                             <Image url="@images/bowl.png" />
                         </image>
@@ -77,7 +79,8 @@
                             preserveRatio="true"
                             layoutX="250"
                             layoutY="70"
-                            pickOnBounds="true">
+                            pickOnBounds="true"
+                            onMouseClicked="#onFrameClicked">
                         <image>
                             <Image url="@images/frame.png" />
                         </image>
@@ -89,7 +92,8 @@
                             preserveRatio="true"
                             layoutX="50"
                             layoutY="205"
-                            pickOnBounds="true">
+                            pickOnBounds="true"
+                            onMouseClicked="#onStoolClicked">
                         <image>
                             <Image url="@images/stool.png" />
                         </image>
@@ -153,23 +157,23 @@
                     <children>
                         <Label text="Command:"/>
                         <TextField fx:id="commandField"
-                                   onAction="#getInput"
-                                   HBox.hgrow="ALWAYS"
-                                   promptText="Type an item or action and click the button below"/>
-                        <Button text="Go" onAction="#onGo"/>
+                                onAction="#onExecuteCommand"
+                                HBox.hgrow="ALWAYS"
+                                promptText="Type an item or action and click the button below"/>
+                        <!-- ONLY this Go actually runs the command -->
+                        <Button text="Go" onAction="#onExecuteCommand"/>
                     </children>
                 </HBox>
 
-                <!-- Command buttons (Use / Pick Up / Drop / Examine / Give / Talk / Go) -->
+                <!-- Command buttons (prefill only, DO NOT EXECUTE) -->
                 <HBox spacing="8" alignment="CENTER">
                     <children>
                         <Button text="Use"      onAction="#onUse"/>
                         <Button text="Pick Up"  onAction="#onPickUp"/>
-                        <Button text="Drop"     onAction="#onDrop"/>       <!-- placeholder -->
-                        <Button text="Examine"  onAction="#onExamine"/>      <!-- placeholder -->
-                        <Button text="Give"     onAction="#onGive"/>      <!-- add onGive in GameUi if you implement it -->
+                        <Button text="Drop"     onAction="#onDrop"/>
+                        <Button text="Examine"  onAction="#onExamine"/>
+                        <Button text="Give"     onAction="#onGive"/>
                         <Button text="Talk"     onAction="#onTalk"/>
-                        <Button text="Go"       onAction="#onGo"/>
                     </children>
                 </HBox>
             </children>

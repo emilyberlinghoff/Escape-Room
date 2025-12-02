@@ -3,14 +3,14 @@
   "maxTurns": 50,
   "objects": [
     {
-      "id": "wooden_table",
+      "id": "table",
       "name": "Wooden Table",
       "description": "A sturdy wooden table in the center of the room.",
       "canBePicked": false,
       "attributes": {}
     },
     {
-      "id": "red_bowl",
+      "id": "bowl",
       "name": "Red Bowl",
       "description": "A glossy red ceramic bowl. Underneath it, there appears to be something...",
       "canBePicked": true,
@@ -25,7 +25,7 @@
       "attributes": {}
     },
     {
-      "id": "picture_frame",
+      "id": "frame",
       "name": "Gold Picture Frame",
       "description": "An ornate golden frame hanging on the wall. Behind it, there's a small brass key hidden!",
       "canBePicked": false,
@@ -33,7 +33,7 @@
       "containedObjects": ["brass_key"]
     },
     {
-      "id": "brass_key",
+      "id": "key",
       "name": "Brass Key",
       "description": "A small brass key, slightly tarnished with age.",
       "canBePicked": true,
@@ -43,14 +43,14 @@
       }
     },
     {
-      "id": "three_legged_stool",
+      "id": "tool",
       "name": "Three-Legged Stool",
-      "description": "A wobbly three-legged stool.",
+      "description": "A wobbly stool.",
       "canBePicked": false,
       "attributes": {}
     },
     {
-      "id": "locked_door",
+      "id": "door",
       "name": "Locked Iron Door",
       "description": "A heavy iron door with a brass keyhole.",
       "canBePicked": false,
@@ -227,7 +227,7 @@
       "name": "Prison Cell",
       "longDescription": "You wake up in a dimly lit prison cell. Stone walls surround you. In the middle stands a wooden table with a red bowl on it. A crooked picture frame hangs on one wall, and a three-legged stool sits in the corner. An old prisoner huddles in the shadows. There's a locked iron door to the north.",
       "endingLocation": false,
-      "objectIds": ["wooden_table", "red_bowl", "picture_frame", "three_legged_stool", "old_prisoner", "locked_door"],
+      "objectIds": ["table", "bowl", "frame", "stool", "door"],
       "characterIds": ["old_prisoner"],
       "connections": [
         {

@@ -1,7 +1,12 @@
 package gp2212.escaperoom;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -9,158 +14,84 @@ import javafx.stage.Window;
 import java.io.File;
 import java.nio.file.Path;
 
+/**
+ * JavaFX UI controller for the Escape Room game.
+ *
+ * Connects the FXML widgets to the GameEngine.
+ */
 public class GameUi {
 
     @FXML private Label locationNameLabel;
     @FXML private TextArea locationDescriptionArea;
     @FXML private TextArea logArea;
     @FXML private ListView<String> inventoryList;
-    @FXML private ListView<String> charactersList;
-    @FXML private TextField codeField;
+    @FXML private ListView<String> charactersList; // can be hidden in FXML
+    @FXML private TextField codeField;             // can be hidden in FXML
     @FXML private TextField commandField;
+
+    @FXML private ImageView roomImageView;
+    @FXML private ImageView tableImageView;
+    @FXML private ImageView bowlImageView;
+    @FXML private ImageView frameImageView;
+    @FXML private ImageView stoolImageView;
 
     private GameEngine gameEngine;
 
     @FXML
-    public void init(GameEngine gameEngine) {
-        this.gameEngine = gameEngine;
+    private void initialize() {
+        appendLog("Welcome to the Escape Room! Load or start a new game to begin.");
+
+        // Make sure background doesn't swallow events
+        if (roomImageView != null) {
+            roomImageView.setMouseTransparent(true);
+        }
+
+        // Wire object clicks
+        if (bowlImageView != null) {
+            bowlImageView.setOnMouseClicked(e -> onBowlClicked());
+        }
+        if (tableImageView != null) {
+            tableImageView.setOnMouseClicked(e -> onTableClicked());
+        }
+        if (frameImageView != null) {
+            frameImageView.setOnMouseClicked(e -> onFrameClicked());
+        }
+        if (stoolImageView != null) {
+            stoolImageView.setOnMouseClicked(e -> onStoolClicked());
+        }
+    }
+
+    public void setGameEngine(GameEngine engine) {
+        this.gameEngine = engine;
         refreshAll();
     }
 
-    // ============================================================
-    // ===============  COMMAND EXECUTION HELPERS  =================
-    // ============================================================
-
-    /** Executes a command string (e.g. "examine cup") */
-    private void execute(String command) {
-        if (command.trim().isEmpty()) return;
-        appendLog("> " + command);
-
-        CommandResult result = gameEngine.handlePlayerInput(command);
-        appendLog(result.getMessage());
-        refreshAll();
-
-        if (gameEngine.isGameOver()) {
-            appendLog("*** Game Over ***");
-            appendLog(gameEngine.getEndingMessage());
-        }
+    public void init(GameEngine engine) {
+        setGameEngine(engine);
     }
 
-    /** Returns text the player typed ("cup", "crate", "north", etc.) */
-    @FXML
-    private String getInput() {
-        return commandField.getText().trim();
-    }
-
-    // ============================================================
-    // ===================== ACTION BUTTONS ========================
-    // ============================================================
+    // -------------------------------------------------------------------------
+    // File / save actions
+    // -------------------------------------------------------------------------
 
     @FXML
-    private void onExamine() {
-        String noun = getInput();
-        if (!noun.isEmpty()) {
-            execute("examine " + noun);
-        } else {
-            execute("examine");
-        }
-        commandField.clear();
-    }
+    private void onLoadGame() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Load Saved Game");
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Save Files", "*.save", "*.json")
+        );
+        File file = chooser.showOpenDialog(getWindow());
+        if (file == null) return;
 
-    @FXML
-    private void onPickUp() {
-        String noun = getInput();
-        if (!noun.isEmpty()) {
-            execute("pick up " + noun);
-        } else {
-            execute("pick up");
-        }
-        commandField.clear();
-    }
-
-    @FXML
-    private void onDrop() {
-        String noun = getInput();
-        if (!noun.isEmpty()) {
-            execute("drop " + noun);
-        } else {
-            execute("drop");
-        }
-        commandField.clear();
-    }
-
-    @FXML
-    private void onUse() {
-        String noun = getInput();
-        if (!noun.isEmpty()) {
-            execute("use " + noun);
-        } else {
-            execute("use");
-        }
-        commandField.clear();
-    }
-
-    @FXML
-    private void onTalk() {
-        String noun = getInput();
-        if (!noun.isEmpty()) {
-            execute("talk " + noun);
-        } else {
-            execute("talk");
-        }
-        commandField.clear();
-    }
-
-    @FXML
-    private void onGive() {
-        // expects user to type something like: "apple to npc"
-        String raw = getInput();
-        if (!raw.isEmpty()) {
-            execute("give " + raw);
-        } else {
-            execute("give");
-        }
-        commandField.clear();
-    }
-
-    @FXML
-    private void onGo() {
-        String direction = getInput();
-        if (!direction.isEmpty()) {
-            execute("go " + direction);
-        } else {
-            execute("go");
-        }
-        commandField.clear();
-    }
-
-    // ============================================================
-    // ============== "LOOK" and CODE ENTERING ====================
-    // ============================================================
-
-
-    @FXML
-    private void onEnterCode() {
-        String code = codeField.getText().trim();
-        if (code.isEmpty()) return;
-
-        appendLog("> entered code: " + code);
-        CommandResult result = gameEngine.handleCodeEntry(code);
-        appendLog(result.getMessage());
-
-        refreshAll();
-        codeField.clear();
-
-        if (gameEngine.isGameOver()) {
-            appendLog("*** Game Over ***");
-            appendLog(gameEngine.getEndingMessage());
+        try {
+            gameEngine.loadGame(file.toPath());
+            appendLog("Loaded saved game from " + file.getName());
+            refreshAll();
+        } catch (GameException e) {
+            showError("Could not load game", e.getMessage());
         }
     }
-
-    // ============================================================
-    // ==================== SAVE FUNCTIONS ========================
-    // (LEAVE THESE UNCHANGED)
-    // ============================================================
 
     @FXML
     private void onSaveGame() {
@@ -190,9 +121,168 @@ public class GameUi {
         }
     }
 
-    // ============================================================
-    // ====================== REFRESH UI ===========================
-    // ============================================================
+    // -------------------------------------------------------------------------
+    // Command & code handling
+    // -------------------------------------------------------------------------
+
+    @FXML
+    private void onExecuteCommand() {
+        String text = commandField.getText().trim();
+        if (text.isEmpty()) return;
+
+        appendLog("> " + text);
+        runEngineCommand(text);
+        commandField.clear();
+    }
+
+    private void runEngineCommand(String text) {
+        if (gameEngine == null) {
+            appendLog("Start a new game first.");
+            return;
+        }
+        CommandResult result = gameEngine.handlePlayerInput(text);
+        appendLog(result.getMessage());
+        refreshAll();
+        if (gameEngine.isGameOver()) {
+            appendLog("*** Game Over ***");
+            appendLog(gameEngine.getEndingMessage());
+        }
+    }
+
+    @FXML
+    private void onEnterCode() {
+        if (gameEngine == null) {
+            appendLog("Start a new game first.");
+            return;
+        }
+        String code = codeField.getText().trim();
+        if (code.isEmpty()) return;
+
+        appendLog("> entered code: " + code);
+        CommandResult result = gameEngine.handleCodeEntry(code);
+        appendLog(result.getMessage());
+
+        refreshAll();
+        codeField.clear();
+
+        if (gameEngine.isGameOver()) {
+            appendLog("*** Game Over ***");
+            appendLog(gameEngine.getEndingMessage());
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Bottom buttons: PREFILL ONLY, do NOT execute
+    // -------------------------------------------------------------------------
+
+    @FXML
+    private void onLook() {
+        commandField.setText("look ");
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onUse() {
+        String selected = inventoryList.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            commandField.setText("use " + selected);
+        } else {
+            commandField.setText("use ");
+        }
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onPickUp() {
+        commandField.setText("pick up ");
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onDrop() {
+        String selected = inventoryList.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            commandField.setText("drop " + selected);
+        } else {
+            commandField.setText("drop ");
+        }
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onExamine() {
+        commandField.setText("examine ");
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onTalk() {
+        String selected = charactersList.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            commandField.setText("talk " + selected);
+        } else {
+            commandField.setText("talk ");
+        }
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onGive() {
+        String item = inventoryList.getSelectionModel().getSelectedItem();
+        String target = charactersList.getSelectionModel().getSelectedItem();
+
+        if (item != null && target != null) {
+            commandField.setText("give " + item + " to " + target);
+        } else if (item != null) {
+            commandField.setText("give " + item + " to ");
+        } else {
+            commandField.setText("give ");
+        }
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    @FXML
+    private void onGoDirection() {
+        commandField.setText("go ");
+        commandField.requestFocus();
+        commandField.positionCaret(commandField.getText().length());
+    }
+
+    // -------------------------------------------------------------------------
+    // Clickable room objects
+    // -------------------------------------------------------------------------
+
+    @FXML
+    private void onBowlClicked() {
+        appendLog("> pick up bowl");
+        runEngineCommand("pick up bowl");
+    }
+
+    @FXML
+    private void onTableClicked() {
+        appendLog("It's a plain wooden table. The bowl was sitting on it.");
+    }
+
+    @FXML
+    private void onFrameClicked() {
+        appendLog("The golden frame hangs slightly crooked. The inside is empty... for now.");
+    }
+
+    @FXML
+    private void onStoolClicked() {
+        appendLog("A wobbly three-legged stool. It doesn't look safe to sit on.");
+    }
+
+    // -------------------------------------------------------------------------
+    // Refresh / rendering helpers
+    // -------------------------------------------------------------------------
 
     private void refreshAll() {
         if (gameEngine == null || gameEngine.getCurrentLocation() == null) {
@@ -205,11 +295,13 @@ public class GameUi {
 
         Location loc = gameEngine.getCurrentLocation();
         locationNameLabel.setText(loc.getName());
-        locationDescriptionArea.setText(loc.getCurrentDescription());
+        locationDescriptionArea.setText(loc.getLongDescription());
 
         inventoryList.getItems().clear();
-        for (GameObject obj : gameEngine.getPlayer().getInventory()) {
-            inventoryList.getItems().add(obj.getName());
+        if (gameEngine.getPlayer() != null) {
+            for (GameObject obj : gameEngine.getPlayer().getInventory()) {
+                inventoryList.getItems().add(obj.getName());
+            }
         }
 
         charactersList.getItems().clear();
@@ -219,10 +311,6 @@ public class GameUi {
             }
         }
     }
-
-    // ============================================================
-    // ===================== UTILITY HELPERS ======================
-    // ============================================================
 
     private void appendLog(String text) {
         if (logArea.getText().isEmpty()) {
