@@ -145,7 +145,7 @@ public class Location {
         return null;
     }
 
-    //Remove the first object whose name matches 
+    //Remove the first object whose name matches
     public boolean removeObjectByName(String name) {
         if (name == null || objects.isEmpty()) {
             return false;
@@ -172,5 +172,13 @@ public class Location {
         if (obj != null) {
             objects.add(obj);
         }
+    }
+
+    // Remove a character from this location (used when character dies)
+    public boolean removeCharacter(Character character) {
+        if (character == null) {
+            return false;
+        }
+        return characters.remove(character);
     }
 }
