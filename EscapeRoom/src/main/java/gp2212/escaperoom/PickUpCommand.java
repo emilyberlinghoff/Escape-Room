@@ -16,6 +16,10 @@ public class PickUpCommand extends Command {
         this.objectName = objectName;
     }
 
+    /**
+     * Legacy-style command interface – not used by the GUI right now.
+     * We just delegate to execute(...) so it still does the same thing.
+     */
     @Override
     public String perform(GameEngine engine, String[] args) {
         CommandResult result = execute(engine);
@@ -33,47 +37,41 @@ public class PickUpCommand extends Command {
             return CommandResult.ofMessage("Pick up what?");
         }
 
-        // ---- Find the object in this location by id OR name (case-insensitive) ----
-        GameObject found = null;
-        for (GameObject obj : location.getObjects()) {   // if your method is different, adapt this line
-            if (obj == null) continue;
+        // 1) Try by object *name* (what Location already supports)
+        GameObject obj = location.getObjectByName(objectName);
 
-            String id = obj.getId();
-            String name = obj.getName();
-
-            if (id != null && id.equalsIgnoreCase(objectName)) {
-                found = obj;
-                break;
-            }
-            if (name != null && name.equalsIgnoreCase(objectName)) {
-                found = obj;
-                break;
+        // 2) If that fails, try matching by object *id* instead
+        if (obj == null) {
+            for (GameObject candidate : location.getObjects()) {
+                if (candidate != null &&
+                    objectName.equalsIgnoreCase(candidate.getId())) {
+                    obj = candidate;
+                    break;
+                }
             }
         }
 
-        if (found == null) {
+        if (obj == null) {
             return CommandResult.ofMessage("There is no " + objectName + " here.");
         }
 
-        if (!found.canBePickedUp()) {
-            return CommandResult.ofMessage("You cannot pick up the " + found.getName() + ".");
+        if (!obj.canBePickedUp()) {
+            return CommandResult.ofMessage("You cannot pick up the " + obj.getName() + ".");
         }
 
-        // ---- Move object from room to inventory ----
-        engine.getPlayer().addToInventory(found);
+        // Move object from room to inventory
+        engine.getPlayer().addToInventory(obj);
+        boolean removed = location.removeObjectByName(obj.getName());
 
-        // Remove from the location – adjust to your Location API
-        // If you have removeObject(GameObject):
-        location.removeObject(found);
-        // or if you have removeObjectByName:
-        // location.removeObjectByName(found.getName());
+        String message = "You pick up the " + obj.getName() + ".";
+        // SPECIAL: bowl reveals the code
 
-        // ---- Special bowl behavior ----
-        String message = "You pick up the " + found.getName() + ".";
-        if ("bowl".equalsIgnoreCase(found.getId())) {
-            message += " Underneath it, a number is scratched into the wood: 3142.";
+
+        if (!removed) {
+            message += " (But something feels off; it still seems to be here.)";
         }
 
         return CommandResult.ofMessage(message);
     }
 }
+
