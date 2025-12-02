@@ -64,12 +64,6 @@ public class PickUpCommand extends Command {
         boolean removed = location.removeObjectByName(obj.getName());
 
         String message = "You pick up the " + obj.getName() + ".";
-        // SPECIAL: bowl reveals the code
-        if ("bowl".equalsIgnoreCase(obj.getId()) ||
-            "Red Bowl".equalsIgnoreCase(obj.getName()) ||
-            "Ceramic Bowl".equalsIgnoreCase(obj.getName())) {
-            message += " Underneath it, a number is scratched into the wood: 3142.";
-        }
 
         if (!removed) {
             message += " (But something feels off; it still seems to be here.)";

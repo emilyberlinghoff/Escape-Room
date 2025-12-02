@@ -9,11 +9,15 @@ public class Connection {
     private final String targetLocationId;
 
     // Whether this connection is locked.
-    private final boolean locked;
+    private boolean locked;
 
     public Connection(String direction, String targetLocationId, boolean locked) {
         this.direction = direction;
         this.targetLocationId = targetLocationId;
+        this.locked = locked;
+    }
+
+    public void setLocked(boolean locked) {
         this.locked = locked;
     }
 

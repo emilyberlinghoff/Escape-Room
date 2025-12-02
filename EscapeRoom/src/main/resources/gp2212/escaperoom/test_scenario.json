@@ -229,7 +229,13 @@
       "endingLocation": false,
       "objectIds": ["wooden_table", "red_bowl", "picture_frame", "three_legged_stool", "old_prisoner", "locked_door"],
       "characterIds": ["old_prisoner"],
-      "connections": []
+      "connections": [
+        {
+          "direction": "north",
+          "targetLocationId": "corridor",
+          "locked": true
+        }
+      ]
     },
     {
       "id": "corridor",
