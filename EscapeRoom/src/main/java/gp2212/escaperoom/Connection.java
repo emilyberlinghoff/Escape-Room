@@ -17,10 +17,6 @@ public class Connection {
         this.locked = locked;
     }
 
-    public void setLocked(boolean locked) {
-        this.locked = locked;
-    }
-
     //Direction text like "north", "south",...
     public String getDirection() {
         return direction;
@@ -29,6 +25,20 @@ public class Connection {
     // Whether this connection is locked.
     public boolean isLocked() {
         return locked;
+    }
+
+    /**
+     * Unlock this connection (allows passage).
+     */
+    public void unlock() {
+        this.locked = false;
+    }
+
+    /**
+     * Lock this connection (blocks passage).
+     */
+    public void lock() {
+        this.locked = true;
     }
 
     // ID of the location this connection leads to.
