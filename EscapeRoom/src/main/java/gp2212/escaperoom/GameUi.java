@@ -26,6 +26,14 @@ public class GameUi {
     @FXML private TextField commandField;
     @FXML private ImageView roomImageView;
 
+    // Room 1
+    @FXML private ImageView tableImageView;
+    @FXML private ImageView bowlImageView;
+    @FXML private ImageView frameImageView;
+    @FXML private ImageView stoolImageView;
+    @FXML private ImageView doorImageView;
+    @FXML private ImageView prisonerImageView;
+
     private GameEngine gameEngine;
 
     @FXML
@@ -231,6 +239,44 @@ public class GameUi {
                 roomImageView.setImage(null);
             }
         }
+
+            // ===== Foreground objects for Room 1 =====
+            if (tableImageView != null) {
+                boolean hasTable = (loc.getObjectByName("Wooden Table") != null);
+                tableImageView.setVisible(hasTable);
+                tableImageView.setManaged(hasTable);
+            }
+
+            if (bowlImageView != null) {
+                boolean hasBowl = (loc.getObjectByName("Red Bowl") != null);
+                bowlImageView.setVisible(hasBowl);
+                bowlImageView.setManaged(hasBowl);
+            }
+
+            if (frameImageView != null) {
+                boolean hasFrame = (loc.getObjectByName("Gold Picture Frame") != null);
+                frameImageView.setVisible(hasFrame);
+                frameImageView.setManaged(hasFrame);
+            }
+
+            if (stoolImageView != null) {
+                boolean hasStool = (loc.getObjectByName("Three-Legged Stool") != null);
+                stoolImageView.setVisible(hasStool);
+                stoolImageView.setManaged(hasStool);
+            }
+
+            if (doorImageView != null) {
+                boolean hasDoor = (loc.getObjectByName("Locked Iron Door") != null);
+                doorImageView.setVisible(hasDoor);
+                doorImageView.setManaged(hasDoor);
+            }
+
+            if (prisonerImageView != null) {
+                // assuming Old Prisoner is a Character, not an object
+                boolean hasPrisoner = (loc.getCharacterByName("Old Prisoner") != null);
+                prisonerImageView.setVisible(hasPrisoner);
+                prisonerImageView.setManaged(hasPrisoner);
+            }
 
         inventoryList.getItems().clear();
         for (GameObject obj : gameEngine.getPlayer().getInventory()) {

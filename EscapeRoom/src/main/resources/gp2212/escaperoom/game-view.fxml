@@ -94,6 +94,30 @@
                             <Image url="@images/stool.png" />
                         </image>
                     </ImageView>
+
+                    <!-- Door (north wall) -->
+                    <ImageView fx:id="doorImageView"
+                            fitWidth="120"
+                            preserveRatio="true"
+                            layoutX="400"
+                            layoutY="90"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/irondoor.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Old Prisoner (in the corner) -->
+                    <ImageView fx:id="prisonerImageView"
+                            fitWidth="80"
+                            preserveRatio="true"
+                            layoutX="80"
+                            layoutY="150"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/oldprisoner.png" />
+                        </image>
+                    </ImageView>
                 </children>
             </AnchorPane>
 
