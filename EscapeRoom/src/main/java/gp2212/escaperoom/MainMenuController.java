@@ -96,16 +96,6 @@ public class MainMenuController {
     }
 
     @FXML
-    private void onScoreBoard(ActionEvent e) {
-        showInfo("Score Board", "Not implemented yet.");
-    }
-
-    @FXML
-    private void onSettings(ActionEvent e) {
-        showInfo("Settings", "Not implemented yet.");
-    }
-
-    @FXML
     private void onInstructions(ActionEvent e) throws IOException {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -130,10 +120,6 @@ public class MainMenuController {
 
     }
 
-    @FXML
-    private void onCredits(ActionEvent e) {
-        showInfo("Credits", "Not implemented yet.");
-    }
 
     @FXML
     private void onQuit(ActionEvent event) {

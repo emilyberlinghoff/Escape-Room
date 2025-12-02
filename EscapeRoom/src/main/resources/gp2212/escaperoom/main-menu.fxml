@@ -32,20 +32,8 @@
                 onAction="#onLoadGame"
                 styleClass="menu-button"/>
 
-        <Button text="Score Board"
-                onAction="#onScoreBoard"
-                styleClass="menu-button"/>
-
-        <Button text="Settings"
-                onAction="#onSettings"
-                styleClass="menu-button"/>
-
         <Button text="Instructions"
                 onAction="#onInstructions"
-                styleClass="menu-button"/>
-
-        <Button text="Credits"
-                onAction="#onCredits"
                 styleClass="menu-button"/>
 
         <Button text="Exit"
