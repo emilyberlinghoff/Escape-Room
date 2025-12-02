@@ -205,7 +205,7 @@ public class GameUi {
 
         Location loc = gameEngine.getCurrentLocation();
         locationNameLabel.setText(loc.getName());
-        locationDescriptionArea.setText(loc.getLongDescription());
+        locationDescriptionArea.setText(loc.getCurrentDescription());
 
         inventoryList.getItems().clear();
         for (GameObject obj : gameEngine.getPlayer().getInventory()) {
