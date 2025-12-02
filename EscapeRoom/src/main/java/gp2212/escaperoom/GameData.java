@@ -1,5 +1,6 @@
 package gp2212.escaperoom;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -22,6 +23,9 @@ public class GameData {
     private final boolean gameOver;
     private final String endingMessage;
 
+    private final List<UseRule> useRules;
+    private final List<GiveRule> giveRules;
+
     /** Constructor used by GameEngine when taking a save-game snapshot. */
     public GameData(Map<String, Location> locations,
                     Map<String, GameObject> objects,
@@ -36,7 +40,8 @@ public class GameData {
         this(locations, objects, characters, player,
                 currentLocationId, // treat current as starting for now
                 currentLocationId,
-                turnCount, maxTurns, gameOver, endingMessage);
+                turnCount, maxTurns, gameOver, endingMessage,
+                List.of(), List.of());
     }
 
     /** Full constructor (use this from a real DataLoader later). */
@@ -49,7 +54,9 @@ public class GameData {
                     int turnCount,
                     int maxTurns,
                     boolean gameOver,
-                    String endingMessage) {
+                    String endingMessage,
+                    List<UseRule> useRules,
+                    List<GiveRule> giveRules) {
 
         this.locations = Objects.requireNonNull(locations);
         this.objects = Objects.requireNonNull(objects);
@@ -61,6 +68,8 @@ public class GameData {
         this.maxTurns = maxTurns;
         this.gameOver = gameOver;
         this.endingMessage = endingMessage;
+        this.useRules = useRules != null ? List.copyOf(useRules) : List.of();
+        this.giveRules = giveRules != null ? List.copyOf(giveRules) : List.of();
     }
 
     public Map<String, Location> getLocations() { return locations; }
@@ -75,4 +84,6 @@ public class GameData {
     public int getMaxTurns() { return maxTurns; }
     public boolean isGameOver() { return gameOver; }
     public String getEndingMessage() { return endingMessage; }
+    public List<UseRule> getUseRules() { return useRules; }
+    public List<GiveRule> getGiveRules() { return giveRules; }
 }
