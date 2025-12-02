@@ -125,6 +125,7 @@ public class GiveRule {
      * Determines whether this rule matches the given object.
      * The rule matches if:
      * - The object's name equals requiredObjectName, or
+     * - The object's ID equals requiredObjectName, or
      * - The object contains requiredAttribute
      *
      * @param obj the object the player is giving
@@ -136,7 +137,9 @@ public class GiveRule {
         }
 
         if (requiredObjectName != null) {
-            return requiredObjectName.equalsIgnoreCase(obj.getName());
+            // Check both ID and name (case-insensitive)
+            return requiredObjectName.equalsIgnoreCase(obj.getName())
+                    || requiredObjectName.equalsIgnoreCase(obj.getId());
         }
 
         if (requiredAttribute != null) {
