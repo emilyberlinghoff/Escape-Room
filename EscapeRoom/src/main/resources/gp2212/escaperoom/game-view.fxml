@@ -171,8 +171,8 @@
                     <ImageView fx:id="knifeImageView"
                             fitWidth="60"
                             preserveRatio="true"
-                            layoutX="320"
-                            layoutY="180"
+                            layoutX="250"
+                            layoutY="190"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/rustyknife.png" />
@@ -183,8 +183,8 @@
                     <ImageView fx:id="wizardImageView"
                             fitHeight="140"
                             preserveRatio="true"
-                            layoutX="190"
-                            layoutY="130"
+                            layoutX="60"
+                            layoutY="155"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/mysteriouswizard.png" />
@@ -195,8 +195,8 @@
                     <ImageView fx:id="displayCaseImageView"
                             fitWidth="100"
                             preserveRatio="true"
-                            layoutX="450"
-                            layoutY="200"
+                            layoutX="230"
+                            layoutY="175"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/glassdisplaycase.png" />
@@ -207,8 +207,8 @@
                     <ImageView fx:id="pedestalImageView"
                             fitWidth="60"
                             preserveRatio="true"
-                            layoutX="500"
-                            layoutY="150"
+                            layoutX="160"
+                            layoutY="200"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/stonepedestal.png" />
@@ -219,7 +219,7 @@
                     <ImageView fx:id="mirrorShardImageView"
                             fitWidth="40"
                             preserveRatio="true"
-                            layoutX="520"
+                            layoutX="160"
                             layoutY="220"
                             pickOnBounds="true">
                         <image>
