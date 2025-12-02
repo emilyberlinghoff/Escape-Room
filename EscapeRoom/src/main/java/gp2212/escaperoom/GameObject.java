@@ -14,7 +14,7 @@ import java.util.*;
  *  - a description
  *  - attributes (e.g., sharp, hot, reflective)
  *
- * Attributes are stored as a map of key → boolean flags,
+ * Attributes are stored as a map of key â†’ boolean flags,
  * allowing flexible rule-based puzzles such as:
  *     if (item.hasAttribute("sharp")) allow "cut"
  *     if (item.hasAttribute("reflective")) allow "reflect light"
@@ -26,9 +26,14 @@ public class GameObject {
     private String description;         // Long description
     private boolean canBePicked;        // can be picked up or not
 
-    // Arbitrary attributes like “sharp”, “hot”, “heavy”, “flammable”
+    // Arbitrary attributes like â€œsharpâ€, â€œhotâ€, â€œheavyâ€, â€œflammableâ€
     private final Map<String, Boolean> attributes = new HashMap<>();
 
+    // Objects contained within this object (for containers like chests, boxes, etc.)
+    private final List<GameObject> containedObjects = new ArrayList<>();
+
+    // Flag to track if this container has been opened/examined
+    private boolean hasBeenExamined = false;
 
     /**
      * Constructor.
@@ -101,6 +106,58 @@ public class GameObject {
      */
     public Map<String, Boolean> getAttributes() {
         return attributes;
+    }
+
+    // -------------------------------------------------------------------------
+    // Container functionality
+    // -------------------------------------------------------------------------
+
+    /**
+     * Add an object to be contained within this object.
+     * Used for containers like chests, boxes, picture frames, etc.
+     */
+    public void addContainedObject(GameObject obj) {
+        if (obj != null) {
+            containedObjects.add(obj);
+        }
+    }
+
+    /**
+     * Returns all objects contained within this object.
+     */
+    public List<GameObject> getContainedObjects() {
+        return new ArrayList<>(containedObjects);
+    }
+
+    /**
+     * Removes and returns all contained objects.
+     * Used when examining a container to reveal hidden items.
+     */
+    public List<GameObject> removeAllContainedObjects() {
+        List<GameObject> items = new ArrayList<>(containedObjects);
+        containedObjects.clear();
+        return items;
+    }
+
+    /**
+     * Check if this object has been examined/opened.
+     */
+    public boolean hasBeenExamined() {
+        return hasBeenExamined;
+    }
+
+    /**
+     * Mark this object as having been examined/opened.
+     */
+    public void markAsExamined() {
+        this.hasBeenExamined = true;
+    }
+
+    /**
+     * Check if this object contains other objects.
+     */
+    public boolean isContainer() {
+        return !containedObjects.isEmpty();
     }
 
 
