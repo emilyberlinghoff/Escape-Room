@@ -330,6 +330,11 @@ public class JDataLoader implements DataLoader {
                     ? locJson.get("endingLocation").getAsBoolean()
                     : false;
 
+            // room image path
+            String imagePath = locJson.has("image")
+                    ? locJson.get("image").getAsString()
+                    : null;
+
             // Parse objects in this location
             List<GameObject> locationObjects = new ArrayList<>();
             if (locJson.has("objectIds")) {
@@ -385,6 +390,9 @@ public class JDataLoader implements DataLoader {
                     locationObjects,
                     connections
             );
+
+            // Set image path (may be null if not present)
+            location.setImagePath(imagePath);
 
             locations.put(id, location);
         }

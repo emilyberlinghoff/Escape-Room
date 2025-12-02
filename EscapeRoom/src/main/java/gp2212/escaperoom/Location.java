@@ -12,7 +12,7 @@ public class Location {
     private final String name;
     private final String longDescription;
     private final boolean endingLocation;
-    // private final String locationImagePath;
+    private String imagePath;
 
 
     // Characters currently in this location.
@@ -180,5 +180,13 @@ public class Location {
             return false;
         }
         return characters.remove(character);
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 }

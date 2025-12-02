@@ -1,7 +1,13 @@
 package gp2212.escaperoom;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -18,6 +24,7 @@ public class GameUi {
     @FXML private ListView<String> charactersList;
     @FXML private TextField codeField;
     @FXML private TextField commandField;
+    @FXML private ImageView roomImageView;
 
     private GameEngine gameEngine;
 
@@ -206,6 +213,24 @@ public class GameUi {
         Location loc = gameEngine.getCurrentLocation();
         locationNameLabel.setText(loc.getName());
         locationDescriptionArea.setText(loc.getCurrentDescription());
+
+        // update room image
+        if (roomImageView != null) {
+            String imgPath = loc.getImagePath();  // assumes you added this getter
+
+            if (imgPath != null && !imgPath.isEmpty()) {
+                try {
+                    // images/xxx.png should be in src/main/resources/images/...
+                    Image img = new Image(getClass().getResourceAsStream(imgPath));
+                    roomImageView.setImage(img);
+                } catch (Exception e) {
+                    roomImageView.setImage(null);
+                    appendLog("Could not load image for location: " + imgPath);
+                }
+            } else {
+                roomImageView.setImage(null);
+            }
+        }
 
         inventoryList.getItems().clear();
         for (GameObject obj : gameEngine.getPlayer().getInventory()) {
