@@ -3,16 +3,16 @@
   "maxTurns": 50,
   "objects": [
     {
-      "id": "table",
+      "id": "wooden_table",
       "name": "Wooden Table",
       "description": "A sturdy wooden table in the center of the room.",
       "canBePicked": false,
       "attributes": {}
     },
     {
-      "id": "bowl",
+      "id": "red_bowl",
       "name": "Red Bowl",
-      "description": "A glossy red ceramic bowl. Underneath it, there appears to be something...",
+      "description": "A glossy red ceramic bowl sitting on the table. Something appears to be underneath it...",
       "canBePicked": true,
       "attributes": {},
       "containedObjects": ["hidden_note"]
@@ -20,12 +20,15 @@
     {
       "id": "hidden_note",
       "name": "Crumpled Note",
-      "description": "A small note with faded writing: 'The code is 3142. Use it wisely.'",
+      "description": "A small note with faded writing: 'The wizard's code is 7531. Use it on the chamber door.'",
       "canBePicked": true,
-      "attributes": {}
+      "attributes": {
+        "paper": true,
+        "code": true
+      }
     },
     {
-      "id": "frame",
+      "id": "picture_frame",
       "name": "Gold Picture Frame",
       "description": "An ornate golden frame hanging on the wall. Behind it, there's a small brass key hidden!",
       "canBePicked": false,
@@ -33,47 +36,68 @@
       "containedObjects": ["brass_key"]
     },
     {
-      "id": "spider",
-      "name": "Spider",
-      "description": "A huge, hairy spider clings to the wall, its many eyes watching you. It seems to be blocking the way further north.",
-      "canBePicked": false,
-      "attributes": {}
-    },
-    {
-      "id": "caught_spider",
-      "name": "Spider in Bowl",
-      "description": "The giant spider is now trapped under the bowl. It squirms angrily but can’t escape.",
-      "canBePicked": false,
-      "attributes": {}
-    },
-    {
-      "id": "key",
+      "id": "brass_key",
       "name": "Brass Key",
       "description": "A small brass key, slightly tarnished with age.",
       "canBePicked": true,
       "attributes": {
-        "sharp": false,
-        "metal": true
+        "metal": true,
+        "key": true
       }
     },
     {
-      "id": "tool",
+      "id": "silver_key",
+      "name": "Silver Key",
+      "description": "A shiny silver key that looks newer than the brass one.",
+      "canBePicked": true,
+      "attributes": {
+        "metal": true,
+        "key": true
+      }
+    },
+    {
+      "id": "concealed_weapon",
+      "name": "Concealed Weapon",
+      "description": "A deadly weapon forged by the old prisoner. Sharp and lethal.",
+      "canBePicked": true,
+      "attributes": {
+        "sharp": true,
+        "deadly": true,
+        "weapon": true
+      }
+    },
+    {
+      "id": "three_legged_stool",
       "name": "Three-Legged Stool",
-      "description": "A wobbly stool.",
+      "description": "A wobbly three-legged stool in the corner.",
       "canBePicked": false,
       "attributes": {}
     },
     {
-      "id": "door",
+      "id": "locked_door",
       "name": "Locked Iron Door",
-      "description": "A heavy iron door with a brass keyhole.",
+      "description": "A heavy iron door with a brass keyhole. This is the way out of the cell.",
       "canBePicked": false,
       "attributes": {}
     },
     {
       "id": "north_passage",
       "name": "Open Passage North",
-      "description": "An open passage leading north.",
+      "description": "An open passage leading north to the dark corridor.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "wizard_chamber_door",
+      "name": "Sealed Chamber Door",
+      "description": "A mysterious door with ancient symbols. It requires a code to unlock.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "open_chamber_door",
+      "name": "Open Chamber Door",
+      "description": "The chamber door stands open, revealing magical secrets within.",
       "canBePicked": false,
       "attributes": {}
     },
@@ -90,14 +114,14 @@
     {
       "id": "iron_chest",
       "name": "Locked Iron Chest",
-      "description": "A heavy iron chest with a sturdy lock.",
+      "description": "A heavy iron chest with a sturdy lock. What treasures might be inside?",
       "canBePicked": false,
       "attributes": {}
     },
     {
       "id": "opened_chest",
       "name": "Open Iron Chest",
-      "description": "An iron chest standing open. Inside you can see a gold coin!",
+      "description": "An iron chest standing open. Empty now.",
       "canBePicked": false,
       "attributes": {}
     },
@@ -107,17 +131,20 @@
       "description": "A shiny gold coin that might be valuable to someone.",
       "canBePicked": true,
       "attributes": {
-        "valuable": true
+        "valuable": true,
+        "metal": true,
+        "gold": true
       }
     },
     {
       "id": "rusty_knife",
       "name": "Rusty Knife",
-      "description": "An old rusty knife, but still sharp enough to cut.",
+      "description": "An old rusty knife, but still sharp enough to cut. Maybe someone could forge it into something better?",
       "canBePicked": true,
       "attributes": {
         "sharp": true,
-        "metal": true
+        "metal": true,
+        "weapon": true
       }
     },
     {
@@ -157,7 +184,9 @@
       "name": "Exit Key",
       "description": "The key to the exit door! Freedom awaits!",
       "canBePicked": true,
-      "attributes": {}
+      "attributes": {
+        "key": true
+      }
     },
     {
       "id": "freedom_passage",
@@ -173,7 +202,9 @@
       "canBePicked": true,
       "attributes": {
         "long": true,
-        "wood": true
+        "wood": true,
+        "heavy": true,
+        "weapon": true
       }
     },
     {
@@ -183,7 +214,8 @@
       "canBePicked": true,
       "attributes": {
         "valuable": true,
-        "knowledge": true
+        "knowledge": true,
+        "heavy": true
       }
     },
     {
@@ -193,57 +225,87 @@
       "canBePicked": true,
       "attributes": {
         "sharp": true,
-        "reflective": true
+        "reflective": true,
+        "weapon": true
       }
+    },
+    {
+      "id": "glass_case",
+      "name": "Glass Display Case",
+      "description": "A sealed glass case protecting the ancient spell book. It needs to be broken.",
+      "canBePicked": false,
+      "attributes": {
+        "fragile": true
+      }
+    },
+    {
+      "id": "broken_case",
+      "name": "Broken Glass Case",
+      "description": "Shattered glass lies on the floor. The spell book is now accessible.",
+      "canBePicked": false,
+      "attributes": {}
+    },
+    {
+      "id": "pedestal",
+      "name": "Stone Pedestal",
+      "description": "A stone pedestal that once held the glass case.",
+      "canBePicked": false,
+      "attributes": {
+        "heavy": true,
+        "stone": true
+      }
+    },
+    {
+      "id": "dead_guard",
+      "name": "Dead Guard",
+      "description": "The guard lies motionless on the ground, killed by your weapon. You can search his body for the exit key.",
+      "canBePicked": false,
+      "attributes": {},
+      "containedObjects": ["exit_key"]
     }
   ],
   "characters": [
     {
-      "id": "terrified_girl",
-      "name": "Terrified Girl",
-      "description": "A young girl huddles against the wall, eyes locked on the giant spider.",
-      "dialogue": [
-        "P-please... that spider is huge!",
-        "It crawled out of the shadows and now it won't move away from the passage.",
-        "You need to trap it with something... maybe use something from your inventory.",
-        "Thank you for helping me. I think the way north is safe now.",
-        "I don't know what else to say. Please, just get us out of here."
-      ]
-    },
-    {
       "id": "old_prisoner",
       "name": "Old Prisoner",
-      "description": "A frail old man sitting in the corner. His eyes hold wisdom and sadness.",
+      "description": "A frail old man sitting in the corner. His weathered hands show the signs of a former blacksmith.",
       "dialogue": [
         "Please... help me escape from this place.",
-        "I've been here for so long... I've lost track of time.",
-        "The guard in the next room has the key to the exit.",
-        "He's greedy though. Perhaps something valuable would interest him.",
+        "I was once a blacksmith, you know. Before they threw me in here.",
+        "My hands still remember the craft... if only I had some metal to work with.",
+        "A rusty knife, a shard of metal... anything I could forge into something useful.",
+        "These old hands still have some skill left in them.",
         "I have nothing left to say. May you find your way out."
       ]
     },
     {
       "id": "dungeon_guard",
       "name": "Dungeon Guard",
-      "description": "A burly guard in dark armor. He watches you suspiciously.",
+      "description": "A burly guard in dark armor. He watches you suspiciously with his hand on his weapon. He looks dangerous and short-tempered.",
       "dialogue": [
         "You're not going anywhere, prisoner!",
         "The only way out is through that iron door, and I have the only key.",
         "Unless... you have something valuable to offer?",
         "A gold coin, perhaps? I could be persuaded...",
-        "We have nothing more to discuss."
+        "Fine! Take the key and get out! But leave the coin!",
+        "I have nothing else to say. Go back to your cell if you know what's good for you.",
+        "I'M WARNING YOU! Get out of my face!",
+        "FINAL WARNING! Leave NOW or face the consequences!",
+        "That's it! You've annoyed me for the last time! *The guard draws his weapon and strikes you down*"
       ]
     },
     {
       "id": "mysterious_wizard",
       "name": "Mysterious Wizard",
-      "description": "A robed figure emanating an otherworldly aura.",
+      "description": "A robed figure with glowing eyes. He paces anxiously in front of the sealed chamber door. Ancient magic radiates from him.",
       "dialogue": [
-        "Ah, another soul seeking knowledge and freedom...",
-        "Magic is the answer to many problems, young one.",
-        "Combine your resources wisely and you may yet escape.",
-        "The guards value gold, but I value knowledge above all.",
-        "I have told you all I can. The rest is up to you."
+        "Ah, another soul seeking freedom... but I have my own goals.",
+        "This sealed chamber contains an ancient spell book I desperately need!",
+        "But I cannot open this door! It requires a code I don't possess.",
+        "If you can help me get that book, I'll reward you handsomely.",
+        "The book is protected by glass inside. You'll need something to break it.",
+        "Excellent! The ancient spell book! You have my gratitude.",
+        "Here, take this silver key. It will help you on your journey to freedom."
       ]
     }
   ],
@@ -251,9 +313,9 @@
     {
       "id": "cell",
       "name": "Prison Cell",
-      "longDescription": "You wake up in a dimly lit prison cell. Stone walls surround you. In the middle stands a wooden table with a red bowl on it. A crooked picture frame hangs on one wall, and a three-legged stool sits in the corner. An old prisoner huddles in the shadows. There's a locked iron door to the north.",
+      "longDescription": "You wake up in a dimly lit prison cell. Stone walls surround you. In the middle stands a wooden table with a red bowl on it. A crooked picture frame hangs on one wall, and a three-legged stool sits in the corner. An old prisoner with weathered, blacksmith's hands huddles in the shadows. There's a locked iron door to the north.",
       "endingLocation": false,
-      "objectIds": ["table", "bowl", "frame", "stool", "door"],
+      "objectIds": ["wooden_table", "red_bowl", "picture_frame", "three_legged_stool", "locked_door"],
       "characterIds": ["old_prisoner"],
       "connections": [
         {
@@ -266,10 +328,10 @@
     {
       "id": "corridor",
       "name": "Dark Corridor",
-      "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. A terrified girl huddles near the wall, staring at a massive spider that seems to block the way north. The passage splits here - you can go west to a storage room, east to a mysterious chamber, or south back to your cell.",
+      "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. You can go west to a storage room, north to the guard room, or south back to your cell.",
       "endingLocation": false,
-      "objectIds": ["torch", "spider"],
-      "characterIds": ["terrified_girl"],
+      "objectIds": ["torch"],
+      "characterIds": [],
       "connections": [
         {
           "direction": "south",
@@ -282,11 +344,6 @@
           "locked": false
         },
         {
-          "direction": "east",
-          "targetLocationId": "wizard_chamber",
-          "locked": false
-        },
-        {
           "direction": "north",
           "targetLocationId": "guard_room",
           "locked": false
@@ -296,29 +353,34 @@
     {
       "id": "storage",
       "name": "Storage Room",
-      "longDescription": "A dusty storage room filled with old supplies. A thick vine hangs from a crack in the ceiling. An iron chest sits against the far wall. A wooden stick leans in the corner.",
+      "longDescription": "A dusty storage room filled with old supplies. A mysterious wizard in dark robes stands in front of a sealed chamber door, muttering about codes and ancient knowledge. A thick vine hangs from a crack in the ceiling. An iron chest sits against the far wall. A wooden stick leans in the corner. A rusty knife lies on a shelf.",
       "endingLocation": false,
-      "objectIds": ["vine", "iron_chest", "wooden_stick"],
-      "characterIds": [],
+      "objectIds": ["vine", "iron_chest", "wooden_stick", "rusty_knife", "wizard_chamber_door"],
+      "characterIds": ["mysterious_wizard"],
       "connections": [
         {
           "direction": "east",
           "targetLocationId": "corridor",
           "locked": false
+        },
+        {
+          "direction": "north",
+          "targetLocationId": "wizard_chamber",
+          "locked": true
         }
       ]
     },
     {
       "id": "wizard_chamber",
       "name": "Wizard's Chamber",
-      "longDescription": "A circular room filled with mystical artifacts and glowing crystals. A wizard stands in the center, studying scrolls. An ancient spell book rests on a pedestal, and shards of a broken mirror lie scattered on the floor.",
+      "longDescription": "A circular room filled with mystical artifacts and glowing crystals. This must be the wizard's secret chamber! A glass display case sits on a stone pedestal, protecting an ancient spell book. Shards of a broken mirror lie scattered on the floor.",
       "endingLocation": false,
-      "objectIds": ["ancient_book", "mirror_shard"],
-      "characterIds": ["mysterious_wizard"],
+      "objectIds": ["glass_case", "pedestal", "mirror_shard"],
+      "characterIds": [],
       "connections": [
         {
-          "direction": "west",
-          "targetLocationId": "corridor",
+          "direction": "south",
+          "targetLocationId": "storage",
           "locked": false
         }
       ]
@@ -326,7 +388,7 @@
     {
       "id": "guard_room",
       "name": "Guard Room",
-      "longDescription": "A large room with weapons hanging on the walls. A stern guard stands watch. A massive iron door dominates the north wall - it must be the exit! A coiled rope sits on a nearby bench.",
+      "longDescription": "A large room with weapons hanging on the walls. A stern guard stands watch, his hand never far from his weapon. A massive iron door dominates the north wall - it must be the exit! A coiled rope sits on a nearby bench.",
       "endingLocation": false,
       "objectIds": ["guard_door", "rope"],
       "characterIds": ["dungeon_guard"],
@@ -335,6 +397,11 @@
           "direction": "south",
           "targetLocationId": "corridor",
           "locked": false
+        },
+        {
+          "direction": "north",
+          "targetLocationId": "freedom",
+          "locked": true
         }
       ]
     },
@@ -346,21 +413,30 @@
       "objectIds": [],
       "characterIds": [],
       "connections": []
+    },
+    {
+      "id": "death",
+      "name": "GAME OVER",
+      "longDescription": "You have died. Your escape attempt has failed.",
+      "endingLocation": true,
+      "objectIds": [],
+      "characterIds": [],
+      "connections": []
     }
   ],
   "playerInventory": [],
   "useRules": [
     {
-      "primaryObject": "bowl",
-      "secondaryObject": "spider",
-      "resultText": "You quickly flip the bowl over the giant spider! It screeches and thrashes but remains trapped inside. The path to the north is now clear.\n\nThe terrified girl steps forward, tears in her eyes. \"Thank you... thank you so much! I thought I was going to die. Here—take this code. I overheard the guard say it unlocks the next door: 8291. Please... get us out of here.\"",
-      "resultingObjects": ["caught_spider"]
-    },
-    {
       "primaryObject": "brass_key",
       "secondaryObject": "locked_door",
       "resultText": "The brass key turns in the lock with a satisfying click. The heavy door swings open, revealing a dark corridor to the north.",
       "resultingObjects": ["north_passage"]
+    },
+    {
+      "primaryObject": "hidden_note",
+      "secondaryObject": "wizard_chamber_door",
+      "resultText": "You read the code from the note: 7531. You enter it into the mechanism on the chamber door. With a deep rumble, the door unlocks and swings open!",
+      "resultingObjects": ["open_chamber_door"]
     },
     {
       "primaryAttribute": "sharp",
@@ -369,9 +445,9 @@
       "resultingObjects": ["cut_rope"]
     },
     {
-      "primaryObject": "brass_key",
+      "primaryObject": "silver_key",
       "secondaryObject": "iron_chest",
-      "resultText": "The brass key fits! You unlock the chest and open it, revealing a shiny gold coin inside.",
+      "resultText": "The silver key fits! You unlock the chest and open it, revealing a shiny gold coin inside.",
       "resultingObjects": ["opened_chest", "gold_coin"]
     },
     {
@@ -386,10 +462,44 @@
       "resultingObjects": ["brass_key"]
     },
     {
-      "primaryObject": "torch",
-      "secondaryObject": "giant_spider",
-      "resultText": "You brandish the flaming torch at the giant spider. It lets out a horrible screech and scuttles into a crack in the ceiling, disappearing into the darkness. The path to the north feels much safer now.",
-      "resultingObjects": []
+      "primaryAttribute": "heavy",
+      "secondaryObject": "glass_case",
+      "resultText": "You swing the heavy object at the glass case. CRASH! The glass shatters, and the ancient spell book is now accessible!",
+      "resultingObjects": ["broken_case", "ancient_book"]
+    },
+    {
+      "primaryAttribute": "sharp",
+      "secondaryObject": "glass_case",
+      "resultText": "You use the sharp object to carefully cut around the glass seal. With a satisfying crack, the case breaks open, revealing the ancient spell book!",
+      "resultingObjects": ["broken_case", "ancient_book"]
+    },
+    {
+      "primaryObject": "concealed_weapon",
+      "secondaryObject": "dungeon_guard",
+      "resultText": "You lunge at the guard with the concealed weapon! After a desperate struggle, you manage to strike him down. The guard collapses to the ground. You can search his body for the exit key.",
+      "resultingObjects": ["dead_guard"],
+      "removesCharacter": "dungeon_guard"
+    },
+    {
+      "primaryObject": "concealed_weapon",
+      "secondaryObject": "mysterious_wizard",
+      "resultText": "You attempt to attack the wizard with your weapon, but before you can strike, his eyes glow with terrible power. 'Fool!' he shouts. A bolt of arcane energy strikes you down instantly. You have died.",
+      "resultingObjects": [],
+      "deathTrigger": true
+    },
+    {
+      "primaryAttribute": "weapon",
+      "secondaryObject": "dungeon_guard",
+      "resultText": "You foolishly attack the heavily armored guard with an improvised weapon! The guard easily disarms you and runs you through with his sword. 'Should have known better, prisoner,' he says as you collapse. You have died.",
+      "resultingObjects": [],
+      "deathTrigger": true
+    },
+    {
+      "primaryAttribute": "weapon",
+      "secondaryObject": "mysterious_wizard",
+      "resultText": "You attack the wizard, but his magical shield deflects your pathetic weapon. 'How dare you!' he roars. With a gesture, he incinerates you with a blast of flame. You have died.",
+      "resultingObjects": [],
+      "deathTrigger": true
     }
   ],
   "giveRules": [
@@ -403,9 +513,16 @@
     {
       "characterName": "Mysterious Wizard",
       "requiredAttribute": "knowledge",
-      "responseText": "The wizard's face brightens. 'Ah, the ancient spell book! You have done well to bring this to me. In return, I shall grant you passage to freedom through my portal!' The wizard waves his staff and reality shimmers around you...",
-      "rewardObjects": [],
-      "endsGame": true
+      "responseText": "The wizard's face brightens. 'Ah, the ancient spell book! You have done well to bring this to me. In return for this knowledge, I grant you this silver key. It will open the iron chest in this room.'",
+      "rewardObjects": ["silver_key"],
+      "endsGame": false
+    },
+    {
+      "characterName": "Old Prisoner",
+      "requiredAttribute": "metal",
+      "responseText": "The old prisoner's eyes light up as he takes the rusty knife. 'Ah, metal! My hands remember this...' He works the metal with surprising skill, and within moments, he hands you back a deadly concealed weapon. 'Take this. Use it wisely, and may it help you escape.'",
+      "rewardObjects": ["concealed_weapon"],
+      "endsGame": false
     }
   ]
 }
