@@ -62,8 +62,33 @@ public class UseCommand extends Command {
 
         // Find the primary object
         GameObject primaryObj = findObject(primaryObjectName, player, location);
+
+        // Check if object exists but is not in inventory (and is pickable)
         if (primaryObj == null) {
+            GameObject roomObj = location.getObjectByName(primaryObjectName);
+            if (roomObj == null) {
+                // Try by ID
+                for (GameObject candidate : location.getObjects()) {
+                    if (candidate != null && primaryObjectName.equalsIgnoreCase(candidate.getId())) {
+                        roomObj = candidate;
+                        break;
+                    }
+                }
+            }
+
+            if (roomObj != null && roomObj.canBePickedUp()) {
+                return CommandResult.ofMessage(
+                        "You need to pick up the " + roomObj.getName() + " first before you can use it."
+                );
+            }
             return CommandResult.ofMessage("You don't have '" + primaryObjectName + "' and it's not here.");
+        }
+
+        // Additional check: If primary object is pickable and found, ensure it's in inventory
+        if (primaryObj.canBePickedUp() && !player.getInventory().contains(primaryObj)) {
+            return CommandResult.ofMessage(
+                    "You need to pick up the " + primaryObj.getName() + " first before you can use it."
+            );
         }
 
         // Determine if this is single or two-object use
@@ -73,10 +98,58 @@ public class UseCommand extends Command {
         } else {
             // Two object use
             GameObject secondaryObj = findObject(secondaryObjectName, player, location);
+
+            // If not found as object, check if it's a character
             if (secondaryObj == null) {
+                Character character = location.getCharacterByName(secondaryObjectName);
+                if (character != null) {
+                    // Create a temporary GameObject to represent the character for UseRule matching
+                    secondaryObj = new CharacterProxy(character);
+                }
+            }
+
+            // Check if secondary object exists but is not in inventory
+            if (secondaryObj == null) {
+                GameObject roomObj = location.getObjectByName(secondaryObjectName);
+                if (roomObj == null) {
+                    // Try by ID
+                    for (GameObject candidate : location.getObjects()) {
+                        if (candidate != null && secondaryObjectName.equalsIgnoreCase(candidate.getId())) {
+                            roomObj = candidate;
+                            break;
+                        }
+                    }
+                }
+
+                if (roomObj != null && roomObj.canBePickedUp()) {
+                    return CommandResult.ofMessage(
+                            "You need to pick up the " + roomObj.getName() + " first before you can use it."
+                    );
+                }
                 return CommandResult.ofMessage("You don't have '" + secondaryObjectName + "' and it's not here.");
             }
+
+            // Additional check: If secondary object is pickable, ensure it's in inventory
+            // Skip this check for CharacterProxy
+            if (!(secondaryObj instanceof CharacterProxy) &&
+                    secondaryObj.canBePickedUp() &&
+                    !player.getInventory().contains(secondaryObj)) {
+                return CommandResult.ofMessage(
+                        "You need to pick up the " + secondaryObj.getName() + " first before you can use it."
+                );
+            }
+
             return handleTwoObjectUse(engine, player, location, primaryObj, secondaryObj);
+        }
+    }
+
+    /**
+     * Proxy class to allow characters to be targeted by UseRules.
+     * This creates a GameObject wrapper around a Character.
+     */
+    private static class CharacterProxy extends GameObject {
+        public CharacterProxy(Character character) {
+            super(character.getId(), character.getName(), character.getDescription(), false);
         }
     }
 
@@ -99,7 +172,7 @@ public class UseCommand extends Command {
      * Handle two-object use by finding a matching UseRule.
      */
     private CommandResult handleTwoObjectUse(GameEngine engine, Player player, Location location,
-                                              GameObject first, GameObject second) {
+                                             GameObject first, GameObject second) {
         List<UseRule> rules = engine.getUseRules();
 
         for (UseRule rule : rules) {
@@ -115,11 +188,11 @@ public class UseCommand extends Command {
      * Apply a UseRule by removing used objects and creating resulting objects.
      */
     private CommandResult applyUseRule(GameEngine engine, Player player, Location location,
-                                        UseRule rule, GameObject first, GameObject second) {
-        
+                                       UseRule rule, GameObject first, GameObject second) {
+
         boolean firstInInventory = player.getInventory().contains(first);
         boolean secondInInventory = (second != null) && player.getInventory().contains(second);
-        
+
         // Determine where to place resulting objects
         boolean placeInLocation = (!firstInInventory) || (second != null && !secondInInventory);
 
@@ -141,12 +214,47 @@ public class UseCommand extends Command {
         // Create resulting objects
         for (String resultObjectId : rule.getResultingObjects()) {
             GameObject resultObj = engine.getObjects().get(resultObjectId);
-            
+
             if (resultObj != null) {
                 if (placeInLocation) {
                     location.addObject(resultObj);
                 } else {
                     player.addToInventory(resultObj);
+                }
+            }
+        }
+
+        // Special handling: If unlocking a door, unlock the corresponding connection
+        if (second != null && second.getId().toLowerCase().contains("door")) {
+            // Try to find and unlock connections in this location
+            for (Connection conn : location.getConnections().values()) {
+                if (conn.isLocked()) {
+                    conn.unlock();
+                }
+            }
+        }
+
+        // Special handling: Check for death trigger in result text
+        if (rule.getResultText().toLowerCase().contains("you have died")) {
+            engine.triggerDeath(rule.getResultText());
+        }
+
+        // Special handling: Check for character removal
+        // If we're attacking a character (second object is a character name)
+        if (second != null) {
+            // Check if we created a "dead_" version of something
+            for (String resultObjectId : rule.getResultingObjects()) {
+                if (resultObjectId.startsWith("dead_")) {
+                    // Extract character name from dead_guard -> guard -> dungeon_guard
+                    String characterId = "dungeon_" + resultObjectId.substring(5);
+                    Character character = location.getCharacterByName(characterId);
+                    if (character == null) {
+                        // Try without dungeon_ prefix
+                        character = location.getCharacterByName(resultObjectId.substring(5));
+                    }
+                    if (character != null) {
+                        location.removeCharacter(character);
+                    }
                 }
             }
         }
@@ -157,14 +265,13 @@ public class UseCommand extends Command {
     /**
      * Find an object by name in the player's inventory or current location.
      * Also checks by ID if name lookup fails.
+     *
+     * IMPORTANT: Pickable objects MUST be in inventory to use them.
+     * Non-pickable objects can be used directly in the location.
      */
     private GameObject findObject(String name, Player player, Location location) {
         // Check inventory by name
         GameObject obj = player.getInventoryObject(name);
-        if (obj != null) return obj;
-
-        // Check location by name
-        obj = location.getObjectByName(name);
         if (obj != null) return obj;
 
         // Check inventory by ID
@@ -174,9 +281,23 @@ public class UseCommand extends Command {
             }
         }
 
-        // Check location by ID
+        // Check location by name - but ONLY if object cannot be picked up
+        obj = location.getObjectByName(name);
+        if (obj != null) {
+            if (obj.canBePickedUp()) {
+                // Object is pickable but not in inventory - must pick it up first!
+                return null;
+            }
+            return obj;
+        }
+
+        // Check location by ID - but ONLY if object cannot be picked up
         for (GameObject candidate : location.getObjects()) {
             if (candidate != null && name.equalsIgnoreCase(candidate.getId())) {
+                if (candidate.canBePickedUp()) {
+                    // Object is pickable but not in inventory - must pick it up first!
+                    return null;
+                }
                 return candidate;
             }
         }
