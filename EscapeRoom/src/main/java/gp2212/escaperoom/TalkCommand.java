@@ -6,6 +6,8 @@ package gp2212.escaperoom;
  * Each time the command is used, the character says their next phrase.
  * When they run out of phrases, the player is informed that they have
  * nothing more to say.
+ *
+ * SPECIAL: The guard will kill you if you talk to him too many times!
  */
 public class TalkCommand extends Command {
 
@@ -40,12 +42,20 @@ public class TalkCommand extends Command {
         // Try to find a character by name
         Character character = location.getCharacterByName(nameLower);
 
-        // If found → handle talking to a real character
+        // If found, handle talking to a real character
         if (character != null) {
             String nextPhrase = character.getNextDialogueLine();
 
             if (nextPhrase == null) {
                 return CommandResult.ofMessage(character.getName() + " has nothing more to say.");
+            }
+
+            // Special check: Guard's final dialogue kills the player
+            if (character.getId().equals("dungeon_guard") &&
+                    nextPhrase.contains("strikes you down")) {
+                // Trigger death
+                engine.triggerDeath("The guard has killed you for being too annoying!");
+                return CommandResult.ofMessage(character.getName() + " says: \"" + nextPhrase + "\"");
             }
 
             return CommandResult.ofMessage(character.getName() + " says: \"" + nextPhrase + "\"");
