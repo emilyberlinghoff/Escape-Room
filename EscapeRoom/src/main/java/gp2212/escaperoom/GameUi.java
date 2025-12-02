@@ -34,6 +34,17 @@ public class GameUi {
     @FXML private ImageView doorImageView;
     @FXML private ImageView prisonerImageView;
 
+    // Room 2
+    @FXML private ImageView chamberDoorImageView;
+    @FXML private ImageView chestImageView;
+    @FXML private ImageView vineImageView;
+    @FXML private ImageView stickImageView;
+    @FXML private ImageView knifeImageView;
+    @FXML private ImageView wizardImageView;
+    @FXML private ImageView displayCaseImageView;
+    @FXML private ImageView pedestalImageView;
+    @FXML private ImageView mirrorShardImageView;
+
     private GameEngine gameEngine;
 
     @FXML
@@ -240,7 +251,7 @@ public class GameUi {
             }
         }
 
-            // ===== Foreground objects for Room 1 =====
+            // ===== Images for Room 1 =====
             if (tableImageView != null) {
                 boolean hasTable = (loc.getObjectByName("Wooden Table") != null);
                 tableImageView.setVisible(hasTable);
@@ -278,6 +289,62 @@ public class GameUi {
                 prisonerImageView.setManaged(hasPrisoner);
             }
 
+            // ===== Images for Room 2 =====
+            if (vineImageView != null) {
+                boolean hasVine = (loc.getObjectByName("Thick Vine") != null);
+                vineImageView.setVisible(hasVine);
+                vineImageView.setManaged(hasVine);
+            }
+
+            if (chestImageView != null) {
+                boolean hasChest = (loc.getObjectByName("Locked Iron Chest") != null);
+                chestImageView.setVisible(hasChest);
+                chestImageView.setManaged(hasChest);
+            }
+
+            if (stickImageView != null) {
+                boolean hasStick = (loc.getObjectByName("Wooden Stick") != null);
+                stickImageView.setVisible(hasStick);
+                stickImageView.setManaged(hasStick);
+            }
+
+            if (knifeImageView != null) {
+                boolean hasKnife = (loc.getObjectByName("Rusty Knife") != null);
+                knifeImageView.setVisible(hasKnife);
+                knifeImageView.setManaged(hasKnife);
+            }
+
+            if (chamberDoorImageView != null) {
+                boolean hasChamberDoor = (loc.getObjectByName("Sealed Chamber Door") != null);
+                chamberDoorImageView.setVisible(hasChamberDoor);
+                chamberDoorImageView.setManaged(hasChamberDoor);
+            }
+
+            if (wizardImageView != null) {
+                boolean hasWizard = (loc.getCharacterByName("Mysterious Wizard") != null);
+                wizardImageView.setVisible(hasWizard);
+                wizardImageView.setManaged(hasWizard);
+            }
+
+            // ===== Images for Room 3 =====
+            if (displayCaseImageView != null) {
+                boolean hasDisplayCase = (loc.getObjectByName("Glass Display Case") != null);
+                displayCaseImageView.setVisible(hasDisplayCase);
+                displayCaseImageView.setManaged(hasDisplayCase);
+            }
+
+            if (pedestalImageView != null) {
+                boolean hasPedestal = (loc.getObjectByName("Marble Pedestal") != null);
+                pedestalImageView.setVisible(hasPedestal);
+                pedestalImageView.setManaged(hasPedestal);
+            }
+
+            if (mirrorShardImageView != null) {
+                boolean hasMirrorShard = (loc.getObjectByName("Mirror Shard") != null);
+                mirrorShardImageView.setVisible(hasMirrorShard);
+                mirrorShardImageView.setManaged(hasMirrorShard);
+            }
+            
         inventoryList.getItems().clear();
         for (GameObject obj : gameEngine.getPlayer().getInventory()) {
             inventoryList.getItems().add(obj.getName());

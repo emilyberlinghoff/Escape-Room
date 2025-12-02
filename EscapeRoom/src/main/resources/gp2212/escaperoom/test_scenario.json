@@ -91,6 +91,7 @@
       "id": "wizard_chamber_door",
       "name": "Sealed Chamber Door",
       "description": "A mysterious door with ancient symbols. It requires a code to unlock.",
+      "image": "images/chamberdoor.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -115,6 +116,7 @@
       "id": "iron_chest",
       "name": "Locked Iron Chest",
       "description": "A heavy iron chest with a sturdy lock. What treasures might be inside?",
+      "image": "images/ironchest.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -140,6 +142,7 @@
       "id": "rusty_knife",
       "name": "Rusty Knife",
       "description": "An old rusty knife, but still sharp enough to cut. Maybe someone could forge it into something better?",
+      "image": "images/rustyknife.png",
       "canBePicked": true,
       "attributes": {
         "sharp": true,
@@ -160,6 +163,7 @@
       "id": "vine",
       "name": "Thick Vine",
       "description": "A thick vine hanging from a crack in the ceiling.",
+      "image": "images/thickvine.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -199,6 +203,7 @@
       "id": "wooden_stick",
       "name": "Wooden Stick",
       "description": "A sturdy wooden stick.",
+      "image": "images/woodenstick.png",
       "canBePicked": true,
       "attributes": {
         "long": true,
@@ -222,6 +227,7 @@
       "id": "mirror_shard",
       "name": "Broken Mirror Shard",
       "description": "A sharp piece of broken mirror.",
+      "image": "images/broeknmirror.png",
       "canBePicked": true,
       "attributes": {
         "sharp": true,
@@ -233,6 +239,7 @@
       "id": "glass_case",
       "name": "Glass Display Case",
       "description": "A sealed glass case protecting the ancient spell book. It needs to be broken.",
+      "image": "images/glassdisplaycase.png",
       "canBePicked": false,
       "attributes": {
         "fragile": true
@@ -249,6 +256,7 @@
       "id": "pedestal",
       "name": "Stone Pedestal",
       "description": "A stone pedestal that once held the glass case.",
+      "image": "images/stonepedestal.png",
       "canBePicked": false,
       "attributes": {
         "heavy": true,
@@ -298,6 +306,7 @@
       "id": "mysterious_wizard",
       "name": "Mysterious Wizard",
       "description": "A robed figure with glowing eyes. He paces anxiously in front of the sealed chamber door. Ancient magic radiates from him.",
+      "image": "images/mysteriouswizard.png",
       "dialogue": [
         "Ah, another soul seeking freedom... but I have my own goals.",
         "This sealed chamber contains an ancient spell book I desperately need!",

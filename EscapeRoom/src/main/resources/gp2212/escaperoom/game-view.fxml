@@ -118,6 +118,114 @@
                             <Image url="@images/oldprisoner.png" />
                         </image>
                     </ImageView>
+
+                    <!-- Sealed Chamber Door (back wall) -->
+                    <ImageView fx:id="chamberDoorImageView"
+                            fitWidth="130"
+                            preserveRatio="true"
+                            layoutX="360"
+                            layoutY="80"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/chamberdoor.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Locked Iron Chest (against wall) -->
+                    <ImageView fx:id="chestImageView"
+                            fitWidth="100"
+                            preserveRatio="true"
+                            layoutX="80"
+                            layoutY="190"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/ironchest.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Thick Vine (hanging from ceiling) -->
+                    <ImageView fx:id="vineImageView"
+                            fitHeight="160"
+                            preserveRatio="true"
+                            layoutX="260"
+                            layoutY="0"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/thickvine.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Wooden Stick (in the corner) -->
+                    <ImageView fx:id="stickImageView"
+                            fitHeight="90"
+                            preserveRatio="true"
+                            layoutX="40"
+                            layoutY="180"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/woodenstick.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Rusty Knife (on a shelf) -->
+                    <ImageView fx:id="knifeImageView"
+                            fitWidth="60"
+                            preserveRatio="true"
+                            layoutX="320"
+                            layoutY="180"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/rustyknife.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Mysterious Wizard -->
+                    <ImageView fx:id="wizardImageView"
+                            fitHeight="140"
+                            preserveRatio="true"
+                            layoutX="190"
+                            layoutY="130"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/mysteriouswizard.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Glass Display Case (against wall) -->
+                    <ImageView fx:id="displayCaseImageView"
+                            fitWidth="100"
+                            preserveRatio="true"
+                            layoutX="450"
+                            layoutY="200"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/glassdisplaycase.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Stone Pedestal -->
+                    <ImageView fx:id="pedestalImageView"
+                            fitWidth="60"
+                            preserveRatio="true"
+                            layoutX="500"
+                            layoutY="150"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/stonepedestal.png" />
+                        </image>
+                    </ImageView>
+
+                    <!-- Broken Mirror Shard -->
+                    <ImageView fx:id="mirrorShardImageView"
+                            fitWidth="40"
+                            preserveRatio="true"
+                            layoutX="520"
+                            layoutY="220"
+                            pickOnBounds="true">
+                        <image>
+                            <Image url="@images/brokenmirror.png" />
+                        </image>
+                    </ImageView>
                 </children>
             </AnchorPane>
 
