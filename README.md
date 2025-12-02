@@ -65,27 +65,28 @@ ask the system to add it by independently.
 ## Full Story GamePlay Loop
 
 ## MAIN STORY LOOP:
-1. Examine gold picture frame
-2. Pickup brass key
-3. examine red bowl
-4. pick up crumpled message
-5. Use command : "Brass Key with Locked Iron Door"
-6. go north
-7. go west 
-8. Use command : "Crumpled Note with sealed door"
-9. pickup wooden stick 
-10. go north
-11. Use command: "Wooden Stick with display case"
-12. go south 
-13. Give command: "Ancient book to mysterious wizard"
-14. Use command: "Silver key with iron chest"
-15. Pick up gold coin
-16. Go east
-17. Go north
-18. Give command: "Gold coin with dungeon guard"
-19. Use command "Exit key with exit door"
-20. go north
-21. end of the game
+1. `Examine` gold picture frame
+2. `Pickup` brass key
+3. `Examine` red bowl
+4. `Pick up` crumpled note
+5. `Use` command : "Brass Key with Locked Iron Door"
+6. `Go` north
+7. `Go` west 
+8. `Use` command : "Crumpled Note with sealed chamber door"
+9. `Pickup` wooden stick 
+10. `Go` north
+11. `Use` command: "Wooden Stick with glass display case"
+12. `Pickup` ancient spell book
+13. `Go` south 
+14. `Give` command: "Ancient spell book to mysterious wizard"
+15. `Use` command: "Silver key with locked iron chest"
+16. `Pick up` gold coin
+17. `Go` east
+18. `Go` north
+19. `Give` command: "Gold coin to dungeon guard"
+20. `Use` command "Exit key with heavy exit door"
+21. `Go` north
+22. end of the game
 
 ## secret story Loop
 1. Examine gold picture frame
