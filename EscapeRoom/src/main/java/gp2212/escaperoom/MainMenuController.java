@@ -55,17 +55,44 @@ public class MainMenuController {
     }
 
     @FXML
-    private void onLoadGame(ActionEvent event) {
+    private void onLoadGame(ActionEvent event) throws GameException {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Load Saved Game");
         chooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter("Save Files", "*.txt", "*.sav")
+                new FileChooser.ExtensionFilter("Save Files", "*.txt", "*.save")
         );
 
         File file = chooser.showOpenDialog(getStage());
         if (file != null) {
             System.out.println("Load game from: " + file.getAbsolutePath());
-            // TODO: hook into backend loading
+            try{
+                GameEngine engine = new GameEngine(new JDataLoader());
+                engine.startNewGame(Path.of(file.getAbsolutePath()));
+
+                // 2. Load the new Game UI FXML
+                FXMLLoader loader = new FXMLLoader(
+                        HelloApplication.class.getResource("game-view.fxml")
+                );
+                Scene scene = new Scene(loader.load(), 900, 600);
+
+                // 3. Hook up the controller to the engine
+                GameUi controller = loader.getController();
+                controller.init(engine);
+
+                // 4. Show the window
+                Stage stage = getStage();
+                scene.getStylesheets().add(
+                        HelloApplication.class.getResource("styles.css").toExternalForm()
+                );
+                stage.setScene(scene);
+                stage.show();
+            } catch (Exception e) {
+                e.printStackTrace();
+                showInfo("Error", "Could not start new game: " + e.getMessage());
+            }
+        }
+        else{
+            System.out.println("No saved game file selected");
         }
     }
 
