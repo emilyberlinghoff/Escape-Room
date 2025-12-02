@@ -1,7 +1,9 @@
 package gp2212.escaperoom;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -19,7 +21,7 @@ import java.util.Objects;
  */
 public class GameEngine {
 
-    // Room 1 → Room 2 code puzzle
+    // Room 1 â†’ Room 2 code puzzle
     private static final String ROOM1_EXIT_CODE = "3142";
     private static final String ROOM1_ID = "dungeon_cell";
     private static final String ROOM2_ID = "corridor";
@@ -32,6 +34,10 @@ public class GameEngine {
     private Map<String, Character> characters = new HashMap<>();
     private Player player;
     private Location currentLocation;
+
+    // Rules
+    private List<UseRule> useRules = new ArrayList<>();
+    private List<GiveRule> giveRules = new ArrayList<>();
 
     // Turn + end-game state
     private int turnCount;
@@ -70,6 +76,8 @@ public class GameEngine {
             this.objects = data.getObjects();
             this.characters = data.getCharacters();
             this.player = data.getPlayer();
+            this.useRules = data.getUseRules();
+            this.giveRules = data.getGiveRules();
 
             // TODO: Decide how initial location is chosen (e.g., by ID from scenario).
             this.currentLocation = locations.get(data.getStartingLocationId());
@@ -97,6 +105,8 @@ public class GameEngine {
             this.characters = data.getCharacters();
             this.player = data.getPlayer();
             this.currentLocation = locations.get(data.getCurrentLocationId());
+            this.useRules = data.getUseRules();
+            this.giveRules = data.getGiveRules();
 
             this.turnCount = data.getTurnCount();
             this.maxTurns = data.getMaxTurns();
@@ -185,7 +195,7 @@ public class GameEngine {
             // we can count this as a turn if you want; for now, we don't:
             return CommandResult.ofMessage(
                     "You hear a sharp click. A hidden panel slides open, revealing a passage. " +
-                    "You step into the next room."
+                            "You step into the next room."
             );
         } else {
             return CommandResult.ofMessage("Nothing happens. Maybe that's not the right code.");
@@ -229,7 +239,7 @@ public class GameEngine {
         // ------------------------------------------------------------
         // EXAMINE  (replaces your look command)
         // ------------------------------------------------------------
-        /*if (parts[0].equals("examine") || parts[0].equals("look")) {
+        if (parts[0].equals("examine") || parts[0].equals("look")) {
             if (parts.length == 1) {
                 // examine room
                 if (currentLocation == null) {
@@ -240,7 +250,7 @@ public class GameEngine {
 
             String target = input.substring(parts[0].length()).trim();
             return executeCommand(new ExamineCommand(target));
-        }*/
+        }
 
         // ------------------------------------------------------------
         // PICK UP
@@ -274,11 +284,22 @@ public class GameEngine {
         // ------------------------------------------------------------
         // USE
         // ------------------------------------------------------------
-        /*if (parts[0].equals("use")) {
+        if (parts[0].equals("use")) {
             if (parts.length < 2) return CommandResult.ofMessage("Use what?");
-            String item = input.substring("use".length()).trim();
-            return executeCommand(new UseCommand(item));
-        }*/
+
+            // Check if "with" is present for two-object use
+            // Use rawInput to preserve case sensitivity for object names
+            String useTarget = rawInput.substring("use".length()).trim();
+            if (useTarget.toLowerCase().contains(" with ")) {
+                String[] useParts = useTarget.split("(?i) with ");
+                if (useParts.length == 2) {
+                    return executeCommand(new UseCommand(useParts[0].trim(), useParts[1].trim()));
+                }
+            }
+
+            // Single object use
+            return executeCommand(new UseCommand(useTarget));
+        }
 
         // ------------------------------------------------------------
         // TALK
@@ -293,7 +314,7 @@ public class GameEngine {
         // GIVE
         // Format: "give apple to bob"
         // ------------------------------------------------------------
-       /* if (parts[0].equals("give")) {
+        if (parts[0].equals("give")) {
             if (!input.contains(" to ")) {
                 return CommandResult.ofMessage("Format: give <item> to <character>");
             }
@@ -304,7 +325,7 @@ public class GameEngine {
             String item = pieces[0].trim();
             String target = pieces[1].trim();
             return executeCommand(new GiveCommand(item, target));
-        }*/
+        }
 
         // ------------------------------------------------------------
         // ENTER CODE command ("enter 3142")
@@ -341,6 +362,8 @@ public class GameEngine {
         locations.clear();
         objects.clear();
         characters.clear();
+        useRules.clear();
+        giveRules.clear();
         player = null;
         currentLocation = null;
         turnCount = 0;
@@ -380,7 +403,7 @@ public class GameEngine {
         turnCount++;
         checkGlobalEndConditions();
 
-        return CommandResult.ofMessage("You move to " + destination.getName());
+        return CommandResult.ofMessage("You move to " + destination.getName() + ".\n\n" + destination.getCurrentDescription());
     }
 
     public Location getCurrentLocation() {
@@ -417,6 +440,23 @@ public class GameEngine {
 
     public Map<String, Character> getCharacters() {
         return characters;
+    }
+
+    public List<UseRule> getUseRules() {
+        return useRules;
+    }
+
+    public List<GiveRule> getGiveRules() {
+        return giveRules;
+    }
+
+    /**
+     * Programmatically end the game with a message.
+     * Used by GiveCommand when a give action ends the game.
+     */
+    public void endGame(String message) {
+        this.gameOver = true;
+        this.endingMessage = message;
     }
 }
 
