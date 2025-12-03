@@ -92,14 +92,11 @@ public class Player {
 
     /**
      * Remove an object from the player's inventory.
+     * @param obj the object to remove
+     * @return true if the object was removed, false if it wasn't in the inventory
      */
     public boolean removeFromInventory(GameObject obj) {
-        try{
-            inventory.remove(obj);
-        } catch (Exception e) {
-            return false;
-        }
-        return true;
+        return inventory.remove(obj);
     }
 
     // ---------------- Turns ----------------
