@@ -75,7 +75,7 @@
                     <ImageView fx:id="frameImageView"
                             fitWidth="75"
                             preserveRatio="true"
-                            layoutX="240"
+                            layoutX="250"
                             layoutY="70"
                             pickOnBounds="true">
                         <image>
@@ -97,10 +97,10 @@
 
                     <!-- Door (north wall) -->
                     <ImageView fx:id="doorImageView"
-                            fitWidth="150"
+                            fitWidth="120"
                             preserveRatio="true"
-                            layoutX="275"
-                            layoutY="100"
+                            layoutX="400"
+                            layoutY="90"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/irondoor.png" />
@@ -112,7 +112,7 @@
                             fitWidth="80"
                             preserveRatio="true"
                             layoutX="80"
-                            layoutY="135"
+                            layoutY="150"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/oldprisoner.png" />
@@ -121,10 +121,10 @@
 
                     <!-- Sealed Chamber Door (back wall) -->
                     <ImageView fx:id="chamberDoorImageView"
-                            fitWidth="150"
+                            fitWidth="130"
                             preserveRatio="true"
-                            layoutX="15"
-                            layoutY="100"
+                            layoutX="360"
+                            layoutY="80"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/chamberdoor.png" />
@@ -133,10 +133,10 @@
 
                     <!-- Locked Iron Chest (against wall) -->
                     <ImageView fx:id="chestImageView"
-                            fitWidth="110"
+                            fitWidth="100"
                             preserveRatio="true"
-                            layoutX="200"
-                            layoutY="200"
+                            layoutX="80"
+                            layoutY="190"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/ironchest.png" />
@@ -145,9 +145,9 @@
 
                     <!-- Thick Vine (hanging from ceiling) -->
                     <ImageView fx:id="vineImageView"
-                            fitHeight="190"
+                            fitHeight="160"
                             preserveRatio="true"
-                            layoutX="200"
+                            layoutX="260"
                             layoutY="0"
                             pickOnBounds="true">
                         <image>
@@ -157,10 +157,10 @@
 
                     <!-- Wooden Stick (in the corner) -->
                     <ImageView fx:id="stickImageView"
-                            fitHeight="25"
+                            fitHeight="90"
                             preserveRatio="true"
-                            layoutX="260"
-                            layoutY="220"
+                            layoutX="40"
+                            layoutY="180"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/woodenstick.png" />
@@ -169,10 +169,10 @@
 
                     <!-- Rusty Knife (on a shelf) -->
                     <ImageView fx:id="knifeImageView"
-                            fitWidth="25"
+                            fitWidth="60"
                             preserveRatio="true"
-                            layoutX="200"
-                            layoutY="200"
+                            layoutX="250"
+                            layoutY="190"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/rustyknife.png" />
@@ -181,10 +181,10 @@
 
                     <!-- Mysterious Wizard -->
                     <ImageView fx:id="wizardImageView"
-                            fitHeight="150"
+                            fitHeight="140"
                             preserveRatio="true"
-                            layoutX="250"
-                            layoutY="125"
+                            layoutX="60"
+                            layoutY="155"
                             pickOnBounds="true">
                         <image>
                             <Image url="@images/mysteriouswizard.png" />
@@ -217,49 +217,13 @@
 
                     <!-- Broken Mirror Shard -->
                     <ImageView fx:id="mirrorShardImageView"
-                            fitWidth="20"
-                            preserveRatio="true"
-                            layoutX="150"
-                            layoutY="225"
-                            pickOnBounds="true">
-                        <image>
-                            <Image url="@images/brokenmirror.png" />
-                        </image>
-                    </ImageView>
-
-                    <!-- Heavy Exit Door -->
-                    <ImageView fx:id="exitImageView"
-                            fitWidth="100"
-                            preserveRatio="true"
-                            layoutX="230"
-                            layoutY="175"
-                            pickOnBounds="true">
-                        <image>
-                            <Image url="@images/heavyexitdoor.png" />
-                        </image>
-                    </ImageView>
-
-                    <!-- Coiled Rope -->
-                    <ImageView fx:id="ropeImageView"
-                            fitWidth="60"
-                            preserveRatio="true"
-                            layoutX="160"
-                            layoutY="200"
-                            pickOnBounds="true">
-                        <image>
-                            <Image url="@images/coiledrope.png" />
-                        </image>
-                    </ImageView>
-
-                    <!-- Dungeon Guard -->
-                    <ImageView fx:id="guardImageView"
                             fitWidth="40"
                             preserveRatio="true"
                             layoutX="160"
                             layoutY="220"
                             pickOnBounds="true">
                         <image>
-                            <Image url="@images/dungeonguard.png" />
+                            <Image url="@images/brokenmirror.png" />
                         </image>
                     </ImageView>
                 </children>

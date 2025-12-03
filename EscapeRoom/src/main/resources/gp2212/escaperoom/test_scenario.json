@@ -6,7 +6,6 @@
       "id": "wooden_table",
       "name": "Wooden Table",
       "description": "A sturdy wooden table in the center of the room.",
-      "image": "images/table.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -14,7 +13,6 @@
       "id": "red_bowl",
       "name": "Red Bowl",
       "description": "A glossy red ceramic bowl sitting on the table. Something appears to be underneath it...",
-      "image": "images/bowl.png",
       "canBePicked": true,
       "attributes": {},
       "containedObjects": [
@@ -35,7 +33,6 @@
       "id": "picture_frame",
       "name": "Gold Picture Frame",
       "description": "An ornate golden frame hanging on the wall. Behind it, there's a small brass key hidden!",
-      "image": "images/frame.png",
       "canBePicked": false,
       "attributes": {},
       "containedObjects": [
@@ -77,7 +74,6 @@
       "id": "three_legged_stool",
       "name": "Three-Legged Stool",
       "description": "A wobbly three-legged stool in the corner.",
-      "image": "images/stool.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -85,7 +81,6 @@
       "id": "locked_door",
       "name": "Locked Iron Door",
       "description": "A heavy iron door with a brass keyhole. This is the way out of the cell.",
-      "image": "images/irondoor.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -163,7 +158,6 @@
       "id": "rope",
       "name": "Coiled Rope",
       "description": "A length of sturdy rope.",
-      "image": "images/coiledrope.png",
       "canBePicked": true,
       "attributes": {
         "long": true
@@ -181,7 +175,6 @@
       "id": "cut_rope",
       "name": "Length of Rope",
       "description": "A useful length of rope, cut from the vine.",
-      "image": "images/coiledrope.png",
       "canBePicked": true,
       "attributes": {
         "long": true
@@ -191,7 +184,6 @@
       "id": "guard_door",
       "name": "Heavy Exit Door",
       "description": "A massive door leading to freedom. The guard holds the key.",
-      "image": "images/heavyexitdoor.png",
       "canBePicked": false,
       "attributes": {}
     },
@@ -239,7 +231,7 @@
       "id": "mirror_shard",
       "name": "Broken Mirror Shard",
       "description": "A sharp piece of broken mirror.",
-      "image": "images/brokenmirror.png",
+      "image": "images/broeknmirror.png",
       "canBePicked": true,
       "attributes": {
         "sharp": true,
@@ -279,7 +271,6 @@
       "id": "dead_guard",
       "name": "Dead Guard",
       "description": "The guard lies motionless on the ground, killed by your weapon. You can search his body for the exit key.",
-      "image": "images/dungeonguard.png",
       "canBePicked": false,
       "attributes": {},
       "containedObjects": [
@@ -305,7 +296,6 @@
       "id": "dungeon_guard",
       "name": "Dungeon Guard",
       "description": "A burly guard in dark armor. He watches you suspiciously with his hand on his weapon. He looks dangerous and short-tempered.",
-      "image": "images/dungeonguard.png",
       "dialogue": [
         "You're not going anywhere, prisoner!",
         "The only way out is through that iron door, and I have the only key.",
@@ -363,7 +353,7 @@
       "id": "corridor",
       "name": "Dark Corridor",
       "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. You can go west to a storage room, north to the guard room, or south back to your cell.",
-      "image": "images/room2.png",
+      "image": "images/room1.png",
       "endingLocation": false,
       "objectIds": [
         "torch"
@@ -443,9 +433,8 @@
       "image": "images/room5.png",
       "endingLocation": false,
       "objectIds": [
-        "heavy_exit_door",
-        "coiled_rope",
-        "dungeon_guard"
+        "guard_door",
+        "rope"
       ],
       "characterIds": [
         "dungeon_guard"
@@ -467,7 +456,7 @@
       "id": "freedom",
       "name": "Freedom!",
       "longDescription": "Fresh air fills your lungs as you step outside! The sun shines brightly overhead. You've escaped the dungeon! You are finally free!",
-      "image": "images/freedom.jpg",
+      "image": "images/freedom.png",
       "endingLocation": true,
       "objectIds": [],
       "characterIds": [],
@@ -477,7 +466,7 @@
       "id": "death",
       "name": "GAME OVER",
       "longDescription": "You have died. Your escape attempt has failed.",
-      "image": "images/death.jpg",
+      "image": "images/death.png",
       "endingLocation": true,
       "objectIds": [],
       "characterIds": [],
