@@ -1,24 +1,6 @@
-package gp2212.escaperoom;
-
-/**
- * Command that allows the player to drop an object from their inventory
- * into the current location.
- *
- * Usage:
- *   drop cup
- *   drop key
- */
-public class DropCommand extends Command {
-
-    private final String objectName;
-
-    public DropCommand(String objectName) {
-        super("drop");
-        this.objectName = objectName;
-    }
-
-    /**
-     * Legacy text-based interface; delegate to execute(...) so both paths behave the same.
+     * @param engine the game engine
+     * @param args   additional command arguments (unused)
+     * @return the result message
      */
     @Override
     public String perform(GameEngine engine, String[] args) {
@@ -26,6 +8,15 @@ public class DropCommand extends Command {
         return result.getMessage();
     }
 
+    /**
+     * Executes the drop command.
+     * 
+     * <p>Searches for the specified object in the player's inventory
+     * and transfers it to the current location if found.</p>
+     * 
+     * @param engine the game engine providing access to game state
+     * @return a CommandResult indicating success or the reason for failure
+     */
     @Override
     public CommandResult execute(GameEngine engine) {
         Player player = engine.getPlayer();
@@ -69,3 +60,4 @@ public class DropCommand extends Command {
         return CommandResult.ofMessage(message);
     }
 }
+
