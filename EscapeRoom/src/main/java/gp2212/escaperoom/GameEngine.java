@@ -34,6 +34,7 @@ public class GameEngine {
     private Map<String, Character> characters = new HashMap<>();
     private Player player;
     private Location currentLocation;
+    private String startingLocationId;
 
     // Rules
     private List<UseRule> useRules = new ArrayList<>();
@@ -76,10 +77,10 @@ public class GameEngine {
             this.objects = data.getObjects();
             this.characters = data.getCharacters();
             this.player = data.getPlayer();
-            this.useRules = data.getUseRules();
-            this.giveRules = data.getGiveRules();
+            this.useRules = new ArrayList<>(data.getUseRules());
+            this.giveRules = new ArrayList<>(data.getGiveRules());
 
-            // TODO: Decide how initial location is chosen (e.g., by ID from scenario).
+            this.startingLocationId = data.getStartingLocationId();
             this.currentLocation = locations.get(data.getStartingLocationId());
 
             this.turnCount = 0;
@@ -104,9 +105,10 @@ public class GameEngine {
             this.objects = data.getObjects();
             this.characters = data.getCharacters();
             this.player = data.getPlayer();
+            this.startingLocationId = data.getStartingLocationId();
             this.currentLocation = locations.get(data.getCurrentLocationId());
-            this.useRules = data.getUseRules();
-            this.giveRules = data.getGiveRules();
+            this.useRules = new ArrayList<>(data.getUseRules());
+            this.giveRules = new ArrayList<>(data.getGiveRules());
 
             this.turnCount = data.getTurnCount();
             this.maxTurns = data.getMaxTurns();
@@ -128,11 +130,14 @@ public class GameEngine {
                     objects,
                     characters,
                     player,
+                    startingLocationId,
                     currentLocation.getId(),
                     turnCount,
                     maxTurns,
                     gameOver,
-                    endingMessage
+                    endingMessage,
+                    useRules,
+                    giveRules
             );
 
             dataLoader.save(snapshot, saveFile);
@@ -389,6 +394,7 @@ public class GameEngine {
         giveRules.clear();
         player = null;
         currentLocation = null;
+        startingLocationId = null;
         turnCount = 0;
         maxTurns = 100;
         gameOver = false;
@@ -545,4 +551,3 @@ class CommandResult {
         return countsAsTurn;
     }
 }
-
