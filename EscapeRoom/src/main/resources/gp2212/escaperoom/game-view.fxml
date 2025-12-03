@@ -1,32 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gp2212.escaperoom.GameUi">
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gp2212.escaperoom.GameUi"
+            stylesheets="@styles.css">
 
     <!-- TOP: Location + Save and Exit -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
             <padding>
-                <Insets bottom="20" left="10" right="10" top="10" />
+                <Insets top="10" right="10" bottom="20" left="10"/>
             </padding>
             <children>
-                <Label text="Location:" />
-                <Label fx:id="locationNameLabel" styleClass="label-location" />
-                <Pane HBox.hgrow="ALWAYS" />
-                <Button onAction="#onSaveExit" text="Save and Exit" />
+                <Label text="Location:"/>
+                <Label fx:id="locationNameLabel" styleClass="label-location"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Save and Exit" onAction="#onSaveExit"/>
             </children>
         </HBox>
     </top>
@@ -35,119 +30,198 @@
     <center>
         <VBox spacing="10">
             <padding>
-                <Insets bottom="20" left="10" right="10" top="10" />
+                <Insets top="10" right="10" bottom="20" left="10"/>
             </padding>
 
             <!-- Room image with objects overlaid -->
             <AnchorPane prefHeight="300" prefWidth="600">
                 <children>
                     <!-- Background room image -->
-                    <ImageView fx:id="roomImageView" fitHeight="300" preserveRatio="true" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <ImageView fx:id="roomImageView"
+                            fitHeight="300"
+                            preserveRatio="true"
+                            AnchorPane.topAnchor="0.0"
+                            AnchorPane.leftAnchor="0.0">
                         <image>
                             <Image url="@images/room1.png" />
                         </image>
                     </ImageView>
 
                     <!-- Table (center floor) -->
-                    <ImageView fx:id="tableImageView" fitWidth="150" layoutX="165" layoutY="190" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="tableImageView"
+                            fitWidth="150"
+                            preserveRatio="true"
+                            layoutX="165"
+                            layoutY="190"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/table.png" />
                         </image>
                     </ImageView>
 
                     <!-- Bowl (on top of table) -->
-                    <ImageView fx:id="bowlImageView" fitWidth="25" layoutX="250" layoutY="180" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="bowlImageView"
+                            fitWidth="25"
+                            preserveRatio="true"
+                            layoutX="250"
+                            layoutY="180"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/bowl.png" />
                         </image>
                     </ImageView>
 
                     <!-- Picture Frame (right wall, centered vertically) -->
-                    <ImageView fx:id="frameImageView" fitWidth="75" layoutX="250" layoutY="70" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="frameImageView"
+                            fitWidth="75"
+                            preserveRatio="true"
+                            layoutX="250"
+                            layoutY="70"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/frame.png" />
                         </image>
                     </ImageView>
 
                     <!-- Stool (bottom right) -->
-                    <ImageView fx:id="stoolImageView" fitWidth="80" layoutX="50" layoutY="205" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="stoolImageView"
+                            fitWidth="80"
+                            preserveRatio="true"
+                            layoutX="50"
+                            layoutY="205"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/stool.png" />
                         </image>
                     </ImageView>
 
                     <!-- Door (north wall) -->
-                    <ImageView fx:id="doorImageView" fitWidth="120" layoutX="400" layoutY="90" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="doorImageView"
+                            fitWidth="120"
+                            preserveRatio="true"
+                            layoutX="400"
+                            layoutY="90"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/irondoor.png" />
                         </image>
                     </ImageView>
 
                     <!-- Old Prisoner (in the corner) -->
-                    <ImageView fx:id="prisonerImageView" fitWidth="80" layoutX="80" layoutY="150" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="prisonerImageView"
+                            fitWidth="80"
+                            preserveRatio="true"
+                            layoutX="80"
+                            layoutY="150"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/oldprisoner.png" />
                         </image>
                     </ImageView>
 
                     <!-- Sealed Chamber Door (back wall) -->
-                    <ImageView fx:id="chamberDoorImageView" fitWidth="130" layoutX="360" layoutY="80" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="chamberDoorImageView"
+                            fitWidth="130"
+                            preserveRatio="true"
+                            layoutX="360"
+                            layoutY="80"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/chamberdoor.png" />
                         </image>
                     </ImageView>
 
                     <!-- Locked Iron Chest (against wall) -->
-                    <ImageView fx:id="chestImageView" fitWidth="100" layoutX="80" layoutY="190" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="chestImageView"
+                            fitWidth="100"
+                            preserveRatio="true"
+                            layoutX="80"
+                            layoutY="190"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/ironchest.png" />
                         </image>
                     </ImageView>
 
                     <!-- Thick Vine (hanging from ceiling) -->
-                    <ImageView fx:id="vineImageView" fitHeight="160" layoutX="260" layoutY="0" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="vineImageView"
+                            fitHeight="160"
+                            preserveRatio="true"
+                            layoutX="260"
+                            layoutY="0"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/thickvines.png" />
                         </image>
                     </ImageView>
 
                     <!-- Wooden Stick (in the corner) -->
-                    <ImageView fx:id="stickImageView" fitHeight="90" layoutX="40" layoutY="180" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="stickImageView"
+                            fitHeight="90"
+                            preserveRatio="true"
+                            layoutX="40"
+                            layoutY="180"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/woodenstick.png" />
                         </image>
                     </ImageView>
 
                     <!-- Rusty Knife (on a shelf) -->
-                    <ImageView fx:id="knifeImageView" fitWidth="60" layoutX="250" layoutY="190" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="knifeImageView"
+                            fitWidth="60"
+                            preserveRatio="true"
+                            layoutX="250"
+                            layoutY="190"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/rustyknife.png" />
                         </image>
                     </ImageView>
 
                     <!-- Mysterious Wizard -->
-                    <ImageView fx:id="wizardImageView" fitHeight="140" layoutX="60" layoutY="155" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="wizardImageView"
+                            fitHeight="140"
+                            preserveRatio="true"
+                            layoutX="60"
+                            layoutY="155"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/mysteriouswizard.png" />
                         </image>
                     </ImageView>
 
                     <!-- Glass Display Case (against wall) -->
-                    <ImageView fx:id="displayCaseImageView" fitWidth="100" layoutX="230" layoutY="175" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="displayCaseImageView"
+                            fitWidth="100"
+                            preserveRatio="true"
+                            layoutX="230"
+                            layoutY="175"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/glassdisplaycase.png" />
                         </image>
                     </ImageView>
 
                     <!-- Stone Pedestal -->
-                    <ImageView fx:id="pedestalImageView" fitWidth="60" layoutX="160" layoutY="200" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="pedestalImageView"
+                            fitWidth="60"
+                            preserveRatio="true"
+                            layoutX="160"
+                            layoutY="200"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/stonepedestal.png" />
                         </image>
                     </ImageView>
 
                     <!-- Broken Mirror Shard -->
-                    <ImageView fx:id="mirrorShardImageView" fitWidth="40" layoutX="160" layoutY="220" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fx:id="mirrorShardImageView"
+                            fitWidth="40"
+                            preserveRatio="true"
+                            layoutX="160"
+                            layoutY="220"
+                            pickOnBounds="true">
                         <image>
                             <Image url="@images/brokenmirror.png" />
                         </image>
@@ -160,33 +234,40 @@
                 <!-- Description -->
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Description" />
-                        <TextArea fx:id="locationDescriptionArea" editable="false" prefRowCount="6" wrapText="true" VBox.vgrow="ALWAYS" />
+                        <Label text="Description"/>
+                        <TextArea fx:id="locationDescriptionArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  prefRowCount="6"
+                                  VBox.vgrow="ALWAYS"/>
                     </children>
                 </VBox>
 
                 <!-- Inventory -->
-                <VBox prefWidth="220" spacing="5">
+                <VBox spacing="5" prefWidth="220">
                     <children>
-                        <Label text="Inventory" />
-                        <ListView fx:id="inventoryList" VBox.vgrow="ALWAYS" />
+                        <Label text="Inventory"/>
+                        <ListView fx:id="inventoryList" VBox.vgrow="ALWAYS"/>
                     </children>
                 </VBox>
 
                 <!-- Game Log -->
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
                     <children>
-                        <Label text="Game Log" />
-                        <TextArea fx:id="logArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                        <Label text="Game Log"/>
+                        <TextArea fx:id="logArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  VBox.vgrow="ALWAYS"/>
                     </children>
                 </VBox>
             </HBox>
 
             <!-- Hidden controls needed by GameUi but not shown in old layout -->
-            <HBox managed="false" visible="false">
+            <HBox visible="false" managed="false">
                 <children>
-                    <ListView fx:id="charactersList" />
-                    <TextField fx:id="codeField" />
+                    <ListView fx:id="charactersList"/>
+                    <TextField fx:id="codeField"/>
                 </children>
             </HBox>
         </VBox>
@@ -196,27 +277,31 @@
     <bottom>
         <VBox spacing="8">
             <padding>
-                <Insets bottom="20" left="10" right="10" top="4" />
+                <Insets top="4" right="10" bottom="20" left="10"/>
             </padding>
             <children>
                 <!-- Command field -->
-                <HBox alignment="CENTER_LEFT" spacing="8">
+                <HBox spacing="8" alignment="CENTER_LEFT">
                     <children>
-                        <Label text="Command:" />
-                        <TextField fx:id="commandField" onAction="#getInput" promptText="Type an item or action and click the button below" HBox.hgrow="ALWAYS" />
+                        <Label text="Command:"/>
+                        <TextField fx:id="commandField"
+                                   onAction="#getInput"
+                                   HBox.hgrow="ALWAYS"
+                                   promptText="Type an item or action and click the button below"/>
+                        <Button text="Go" onAction="#onGo"/>
                     </children>
                 </HBox>
 
                 <!-- Command buttons (Use / Pick Up / Drop / Examine / Give / Talk / Go) -->
-                <HBox alignment="CENTER" spacing="8">
+                <HBox spacing="8" alignment="CENTER">
                     <children>
-                        <Button onAction="#onUse" text="Use" />
-                        <Button onAction="#onPickUp" text="Pick Up" />
-                        <Button onAction="#onDrop" text="Drop" />       <!-- placeholder -->
-                        <Button onAction="#onExamine" text="Examine" />      <!-- placeholder -->
-                        <Button onAction="#onGive" text="Give" />      <!-- add onGive in GameUi if you implement it -->
-                        <Button onAction="#onTalk" text="Talk" />
-                        <Button onAction="#onGo" text="Go" />
+                        <Button text="Use"      onAction="#onUse"/>
+                        <Button text="Pick Up"  onAction="#onPickUp"/>
+                        <Button text="Drop"     onAction="#onDrop"/>       <!-- placeholder -->
+                        <Button text="Examine"  onAction="#onExamine"/>      <!-- placeholder -->
+                        <Button text="Give"     onAction="#onGive"/>      <!-- add onGive in GameUi if you implement it -->
+                        <Button text="Talk"     onAction="#onTalk"/>
+                        <Button text="Go"       onAction="#onGo"/>
                     </children>
                 </HBox>
             </children>
