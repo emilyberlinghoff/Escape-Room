@@ -65,21 +65,21 @@ ask the system to add it by independently.
 ## Full Story GamePlay Loop
 
 ### Main Story Loop
-1. `Examine` old picture frame
+1. `Examine` gold picture frame
 2. `Pickup` brass key
 3. `Examine` red bowl
-4. `Pick up` crumpled note
+4. `Pickup` crumpled note
 5. `Use` brass key with locked iron door
 6. `Go` north
 7. `Go` west 
-8. `Use` crumpled note with sealed chamber door
-9. `Pickup` wooden stick 
+8. `Pick Up` wooden stick
+9. `Use` crumpled note with sealed chamber door
 10. `Go` north
 11. `Use` wooden stick with glass display case
-12. `Pickup` ancient spell book
+12. `Pick Up` ancient spell book
 13. `Go` south 
 14. `Give` ancient spell book to mysterious wizard
-15. `Use` ailver key with locked iron chest
+15. `Use` silver key with locked iron chest
 16. `Pick up` gold coin
 17. `Go` east
 18. `Go` north
@@ -90,21 +90,21 @@ ask the system to add it by independently.
 
 ### Secret Story Loop
 1. `Examine` gold picture frame
-2. `Pickup` brass key 
+2. `Pick Up` brass key 
 3. `Use` brass key with locked iron door
 4. `Go` north
 5. `Go` west 
-6. `Pick` up rusty key
+6. `Pick up` rusty knife
 7. `Go` east
 8. `Go` south
-9. `Give` rusty key to old prisoner
+9. `Give` rusty knife to old prisoner
 10. `Get` concealed weapon
 11. `Go` north
 12. `Go` north
-13. `Use` concealed weapon on dungeon guard
+13. `Use` concealed weapon with dungeon guard
 14. `Examine` dead guard
-15. `Pickup` exit key
-16. `Use` exit key with exit door
+15. `Pick Up` exit key
+16. `Use` exit key with heavy exit door
 17. `Go` north
 18. End of the game!
 
@@ -247,7 +247,6 @@ EscapeRoom/
 │   │   │       ├── instruction-view.fxml
 │   │   │       ├── InstructionController.class
 │   │   │       ├── JDataLoader.class
-│   │   │       ├── JDataLoader$SimpleItem.class
 │   │   │       ├── Launcher.class
 │   │   │       ├── Location.class
 │   │   │       ├── main-menu.fxml
