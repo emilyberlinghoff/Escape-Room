@@ -21,7 +21,7 @@ import java.util.Objects;
  */
 public class GameEngine {
 
-    // Room 1 â†’ Room 2 code puzzle
+    // Room 1 Ã¢â€ â€™ Room 2 code puzzle
     private static final String ROOM1_EXIT_CODE = "3142";
     private static final String ROOM1_ID = "dungeon_cell";
     private static final String ROOM2_ID = "corridor";
@@ -345,7 +345,7 @@ public class GameEngine {
         // 1. Turn limit
         if (maxTurns > 0 && turnCount >= maxTurns) {
             gameOver = true;
-            endingMessage = "You ran out of time. The room claims another victim.";
+            endingMessage = "The day of your execution has arrived. Guards storm into the dungeon and drag you away to the gallows. Your escape attempt has failed.";
         }
 
         // 2. Ending location win condition
@@ -436,11 +436,17 @@ public class GameEngine {
     /**
      * Set the current location (used by GoCommand and other movement commands).
      */
+    /**
+     * Set the current location (used by GoCommand and other movement commands).
+     * This also checks for game ending conditions.
+     */
     public void setCurrentLocation(Location location) {
         this.currentLocation = location;
         if (player != null) {
             player.setCurrentLocation(location);
         }
+        // Check if this location triggers game over
+        checkGlobalEndConditions();
     }
 
     public Player getPlayer() {
