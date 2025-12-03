@@ -2,25 +2,53 @@ package gp2212.escaperoom;
 
 /**
  * Command that allows the player to move between locations using connections.
- *
- * Usage:
- *   go north
- *   go south
- *   go east
- *   go west
- *   go door
- *   etc.
- *
- * The command checks if a connection exists in the given direction,
- * verifies it's not locked, and moves the player to the destination.
+ * 
+ * <p>The GoCommand handles all player movement in the game. It validates
+ * that a connection exists in the requested direction, checks if the
+ * path is locked, and moves the player to the destination location.</p>
+ * 
+ * <h2>Usage Examples:</h2>
+ * <pre>
+ *     go north
+ *     go south
+ *     go east
+ *     go west
+ *     go door
+ *     go stairs
+ * </pre>
+ * 
+ * <h2>Validation:</h2>
+ * <p>The command performs several checks before allowing movement:</p>
+ * <ul>
+ *   <li>A direction must be specified</li>
+ *   <li>A connection must exist in that direction from the current location</li>
+ *   <li>The connection must not be locked</li>
+ *   <li>The target location must exist in the game data</li>
+ * </ul>
+ * 
+ * <h2>End Game:</h2>
+ * <p>If the destination is an ending location, the game will end after
+ * the move is completed. This is handled by the {@link GameEngine}.</p>
+ * 
+ * @author Emily Berlinghoff
+ * @author Zachary Alexander Hettich
+ * @author Ilia Mehdizadeh-Hakak
+ * @author Tamanna Nair
+ * @author Melvin Clemens Roger
+ * @version 1.0
+ * @since 2025
+ * @see Command
+ * @see Connection
+ * @see Location
  */
 public class GoCommand extends Command {
 
+    /** The direction the player wants to move. */
     private final String direction;
 
     /**
-     * Create a new GoCommand for moving in the specified direction.
-     *
+     * Creates a new GoCommand for moving in the specified direction.
+     * 
      * @param direction the direction to move (e.g., "north", "south", "door")
      */
     public GoCommand(String direction) {
@@ -29,7 +57,11 @@ public class GoCommand extends Command {
     }
 
     /**
-     * Legacy text-based interface.
+     * Legacy text-based interface for command execution.
+     * 
+     * @param engine the game engine
+     * @param args   additional command arguments (unused)
+     * @return the result message
      */
     @Override
     public String perform(GameEngine engine, String[] args) {
@@ -37,6 +69,17 @@ public class GoCommand extends Command {
         return result.getMessage();
     }
 
+    /**
+     * Executes the movement command.
+     * 
+     * <p>This method validates the movement request and, if valid, moves
+     * the player to the destination location. The new location's description
+     * is included in the result message.</p>
+     * 
+     * @param engine the game engine providing access to locations and player state
+     * @return a CommandResult with the outcome (success message with room description,
+     *         or an error message if movement is not possible)
+     */
     @Override
     public CommandResult execute(GameEngine engine) {
         Location currentLocation = engine.getCurrentLocation();
@@ -88,10 +131,11 @@ public class GoCommand extends Command {
     }
 
     /**
-     * Get the direction this command will move the player.
+     * Returns the direction this command will move the player.
+     * 
+     * @return the direction string
      */
     public String getDirection() {
         return direction;
     }
 }
-
