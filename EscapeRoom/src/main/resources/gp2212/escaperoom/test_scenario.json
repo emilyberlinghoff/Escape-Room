@@ -15,7 +15,9 @@
       "description": "A glossy red ceramic bowl sitting on the table. Something appears to be underneath it...",
       "canBePicked": true,
       "attributes": {},
-      "containedObjects": ["hidden_note"]
+      "containedObjects": [
+        "hidden_note"
+      ]
     },
     {
       "id": "hidden_note",
@@ -33,7 +35,9 @@
       "description": "An ornate golden frame hanging on the wall. Behind it, there's a small brass key hidden!",
       "canBePicked": false,
       "attributes": {},
-      "containedObjects": ["brass_key"]
+      "containedObjects": [
+        "brass_key"
+      ]
     },
     {
       "id": "brass_key",
@@ -269,7 +273,9 @@
       "description": "The guard lies motionless on the ground, killed by your weapon. You can search his body for the exit key.",
       "canBePicked": false,
       "attributes": {},
-      "containedObjects": ["exit_key"]
+      "containedObjects": [
+        "exit_key"
+      ]
     }
   ],
   "characters": [
@@ -325,8 +331,16 @@
       "longDescription": "You wake up in a dimly lit prison cell. Stone walls surround you. In the middle stands a wooden table with a red bowl on it. A crooked picture frame hangs on one wall, and a three-legged stool sits in the corner. An old prisoner with weathered, blacksmith's hands huddles in the shadows. There's a locked iron door to the north.",
       "image": "images/room1.png",
       "endingLocation": false,
-      "objectIds": ["wooden_table", "red_bowl", "picture_frame", "three_legged_stool", "locked_door"],
-      "characterIds": ["old_prisoner"],
+      "objectIds": [
+        "wooden_table",
+        "red_bowl",
+        "picture_frame",
+        "three_legged_stool",
+        "locked_door"
+      ],
+      "characterIds": [
+        "old_prisoner"
+      ],
       "connections": [
         {
           "direction": "north",
@@ -341,7 +355,9 @@
       "longDescription": "You step into a narrow stone corridor. A flickering torch provides the only light. You can go west to a storage room, north to the guard room, or south back to your cell.",
       "image": "images/room1.png",
       "endingLocation": false,
-      "objectIds": ["torch"],
+      "objectIds": [
+        "torch"
+      ],
       "characterIds": [],
       "connections": [
         {
@@ -367,8 +383,16 @@
       "longDescription": "A dusty storage room filled with old supplies. A mysterious wizard in dark robes stands in front of a sealed chamber door, muttering about codes and ancient knowledge. A thick vine hangs from a crack in the ceiling. An iron chest sits against the far wall. A wooden stick leans in the corner. A rusty knife lies on a shelf.",
       "image": "images/room3.png",
       "endingLocation": false,
-      "objectIds": ["vine", "iron_chest", "wooden_stick", "rusty_knife", "wizard_chamber_door"],
-      "characterIds": ["mysterious_wizard"],
+      "objectIds": [
+        "vine",
+        "iron_chest",
+        "wooden_stick",
+        "rusty_knife",
+        "wizard_chamber_door"
+      ],
+      "characterIds": [
+        "mysterious_wizard"
+      ],
       "connections": [
         {
           "direction": "east",
@@ -388,7 +412,11 @@
       "longDescription": "A circular room filled with mystical artifacts and glowing crystals. This must be the wizard's secret chamber! A glass display case sits on a stone pedestal, protecting an ancient spell book. Shards of a broken mirror lie scattered on the floor.",
       "image": "images/room4.png",
       "endingLocation": false,
-      "objectIds": ["glass_case", "pedestal", "mirror_shard"],
+      "objectIds": [
+        "glass_case",
+        "pedestal",
+        "mirror_shard"
+      ],
       "characterIds": [],
       "connections": [
         {
@@ -404,8 +432,13 @@
       "longDescription": "A large room with weapons hanging on the walls. A stern guard stands watch, his hand never far from his weapon. A massive iron door dominates the north wall - it must be the exit! A coiled rope sits on a nearby bench.",
       "image": "images/room5.png",
       "endingLocation": false,
-      "objectIds": ["guard_door", "rope"],
-      "characterIds": ["dungeon_guard"],
+      "objectIds": [
+        "guard_door",
+        "rope"
+      ],
+      "characterIds": [
+        "dungeon_guard"
+      ],
       "connections": [
         {
           "direction": "south",
@@ -446,54 +479,75 @@
       "primaryObject": "brass_key",
       "secondaryObject": "locked_door",
       "resultText": "The brass key turns in the lock with a satisfying click. The heavy door swings open, revealing a dark corridor to the north.",
-      "resultingObjects": ["north_passage"]
+      "resultingObjects": [
+        "north_passage"
+      ]
     },
     {
       "primaryObject": "hidden_note",
       "secondaryObject": "wizard_chamber_door",
       "resultText": "You read the code from the note: 7531. You enter it into the mechanism on the chamber door. With a deep rumble, the door unlocks and swings open!",
-      "resultingObjects": ["open_chamber_door"]
+      "resultingObjects": [
+        "open_chamber_door"
+      ]
     },
     {
       "primaryAttribute": "sharp",
       "secondaryObject": "vine",
       "resultText": "You use the sharp implement to cut through the thick vine. It falls to the ground, giving you a useful length of rope.",
-      "resultingObjects": ["cut_rope"]
+      "resultingObjects": [
+        "cut_rope"
+      ]
     },
     {
       "primaryObject": "silver_key",
       "secondaryObject": "iron_chest",
       "resultText": "The silver key fits! You unlock the chest and open it, revealing a shiny gold coin inside.",
-      "resultingObjects": ["opened_chest", "gold_coin"]
+      "resultingObjects": [
+        "opened_chest",
+        "gold_coin"
+      ]
     },
     {
       "primaryObject": "exit_key",
       "secondaryObject": "guard_door",
       "resultText": "The exit key turns smoothly in the lock. The massive door swings open, revealing the path to freedom!",
-      "resultingObjects": ["freedom_passage"]
+      "resultingObjects": [
+        "freedom_passage"
+      ]
     },
     {
       "primaryObject": "picture_frame",
       "resultText": "You examine the picture frame more closely and lift it from the wall. Behind it, you find a small brass key that was hidden there!",
-      "resultingObjects": ["brass_key"]
+      "resultingObjects": [
+        "brass_key"
+      ]
     },
     {
       "primaryAttribute": "heavy",
       "secondaryObject": "glass_case",
       "resultText": "You swing the heavy object at the glass case. CRASH! The glass shatters, and the ancient spell book is now accessible!",
-      "resultingObjects": ["broken_case", "ancient_book"]
+      "resultingObjects": [
+        "broken_case",
+        "ancient_book"
+      ]
     },
     {
       "primaryAttribute": "sharp",
       "secondaryObject": "glass_case",
       "resultText": "You use the sharp object to carefully cut around the glass seal. With a satisfying crack, the case breaks open, revealing the ancient spell book!",
-      "resultingObjects": ["broken_case", "ancient_book"]
+      "resultingObjects": [
+        "broken_case",
+        "ancient_book"
+      ]
     },
     {
       "primaryObject": "concealed_weapon",
       "secondaryObject": "dungeon_guard",
       "resultText": "You lunge at the guard with the concealed weapon! After a desperate struggle, you manage to strike him down. The guard collapses to the ground. You can search his body for the exit key.",
-      "resultingObjects": ["dead_guard"],
+      "resultingObjects": [
+        "dead_guard"
+      ],
       "removesCharacter": "dungeon_guard"
     },
     {
@@ -516,6 +570,12 @@
       "resultText": "You attack the wizard, but his magical shield deflects your pathetic weapon. 'How dare you!' he roars. With a gesture, he incinerates you with a blast of flame. You have died.",
       "resultingObjects": [],
       "deathTrigger": true
+    },
+    {
+      "primaryAttribute": "weapon",
+      "secondaryObject": "old_prisoner",
+      "resultText": "You raise your weapon against the frail old man. He looks at you with sad, weary eyes. 'Violence against an old man? Is this what you've become?' Your weapon crumbles to dust in your hands, destroyed by your shameful act.",
+      "resultingObjects": []
     }
   ],
   "giveRules": [
@@ -523,21 +583,27 @@
       "characterName": "Dungeon Guard",
       "requiredAttribute": "valuable",
       "responseText": "The guard's eyes light up at the sight of the gold coin. 'Well, well! Perhaps you're not so bad after all. Here, take this key to the exit door. Now get out of here before I change my mind!'",
-      "rewardObjects": ["exit_key"],
+      "rewardObjects": [
+        "exit_key"
+      ],
       "endsGame": false
     },
     {
       "characterName": "Mysterious Wizard",
       "requiredAttribute": "knowledge",
       "responseText": "The wizard's face brightens. 'Ah, the ancient spell book! You have done well to bring this to me. In return for this knowledge, I grant you this silver key. It will open the iron chest in this room.'",
-      "rewardObjects": ["silver_key"],
+      "rewardObjects": [
+        "silver_key"
+      ],
       "endsGame": false
     },
     {
       "characterName": "Old Prisoner",
       "requiredAttribute": "metal",
       "responseText": "The old prisoner's eyes light up as he takes the rusty knife. 'Ah, metal! My hands remember this...' He works the metal with surprising skill, and within moments, he hands you back a deadly concealed weapon. 'Take this. Use it wisely, and may it help you escape.'",
-      "rewardObjects": ["concealed_weapon"],
+      "rewardObjects": [
+        "concealed_weapon"
+      ],
       "endsGame": false
     }
   ]
