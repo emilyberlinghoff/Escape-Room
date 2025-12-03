@@ -3,27 +3,63 @@ package gp2212.escaperoom;
 import java.util.List;
 
 /**
- * Command that allows the player to use an object, either on its own or with another object.
- *
- * The Use command is highly versatile and serves as the primary puzzle-solving mechanism.
- * It allows for object substitution based on UseRules defined in the game data.
- *
- * Usage patterns:
- *   - use key (single object use)
- *   - use key with door (two object use)
- *
- * When a use action succeeds:
- *   - The used object(s) are removed from inventory or location
- *   - New resulting objects are added to inventory or location
- *   - Descriptive text is displayed to the player
+ * Command that allows the player to use objects, either alone or combined.
+ * 
+ * <p>The UseCommand is the primary puzzle-solving mechanism in the Escape Room.
+ * It enables both single-object actions (like examining a picture frame) and
+ * two-object combinations (like using a key on a door).</p>
+ * 
+ * <h2>Usage Patterns:</h2>
+ * <pre>
+ *     use key                    - Single object use
+ *     use key with door          - Two object use
+ *     use brass key with locked iron door  - Full names
+ * </pre>
+ * 
+ * <h2>Rule Matching:</h2>
+ * <p>Use actions are governed by {@link UseRule}s which can match by:</p>
+ * <ul>
+ *   <li>Exact object name or ID</li>
+ *   <li>Object attributes (sharp, heavy, hot, etc.)</li>
+ * </ul>
+ * 
+ * <h2>Special Effects:</h2>
+ * <p>UseRules can trigger various effects:</p>
+ * <ul>
+ *   <li>Remove used objects</li>
+ *   <li>Create new objects (unlocked door, broken case)</li>
+ *   <li>Unlock connections between locations</li>
+ *   <li>Remove characters (kill enemies)</li>
+ *   <li>Trigger player death</li>
+ * </ul>
+ * 
+ * <h2>Inventory Requirements:</h2>
+ * <p>Pickable objects must be in the player's inventory to use them.
+ * Fixed objects (like doors) can be used directly in the location.</p>
+ * 
+ * @author Emily Berlinghoff
+ * @author Zachary Alexander Hettich
+ * @author Ilia Mehdizadeh-Hakak
+ * @author Tamanna Nair
+ * @author Melvin Clemens Roger
+ * @version 1.0
+ * @since 2025
+ * @see Command
+ * @see UseRule
+ * @see GameObject
  */
 public class UseCommand extends Command {
 
+    /** The name or ID of the primary object to use. */
     private final String primaryObjectName;
-    private final String secondaryObjectName;  // null if single-object use
+    
+    /** The name or ID of the secondary object (null for single-object use). */
+    private final String secondaryObjectName;
 
     /**
-     * Construct a single-object use command.
+     * Constructs a single-object use command.
+     * 
+     * @param primaryObjectName the object to use
      */
     public UseCommand(String primaryObjectName) {
         super("use");
@@ -32,7 +68,10 @@ public class UseCommand extends Command {
     }
 
     /**
-     * Construct a two-object use command.
+     * Constructs a two-object use command.
+     * 
+     * @param primaryObjectName   the first object (tool/key)
+     * @param secondaryObjectName the second object (target/lock)
      */
     public UseCommand(String primaryObjectName, String secondaryObjectName) {
         super("use");
@@ -40,12 +79,28 @@ public class UseCommand extends Command {
         this.secondaryObjectName = secondaryObjectName;
     }
 
+    /**
+     * Legacy text-based interface for command execution.
+     * 
+     * @param engine the game engine
+     * @param args   additional command arguments (unused)
+     * @return the result message
+     */
     @Override
     public String perform(GameEngine engine, String[] args) {
         CommandResult result = execute(engine);
         return result.getMessage();
     }
 
+    /**
+     * Executes the use command.
+     * 
+     * <p>Validates that objects exist and are accessible, then searches
+     * for a matching UseRule to apply.</p>
+     * 
+     * @param engine the game engine providing access to game state
+     * @return a CommandResult with the action outcome or error message
+     */
     @Override
     public CommandResult execute(GameEngine engine) {
         Player player = engine.getPlayer();
@@ -145,16 +200,29 @@ public class UseCommand extends Command {
 
     /**
      * Proxy class to allow characters to be targeted by UseRules.
-     * This creates a GameObject wrapper around a Character.
+     * 
+     * <p>Creates a GameObject wrapper around a Character so that UseRules
+     * can target characters (e.g., using a weapon on a guard).</p>
      */
     private static class CharacterProxy extends GameObject {
+        /**
+         * Creates a proxy for the given character.
+         * 
+         * @param character the character to wrap
+         */
         public CharacterProxy(Character character) {
             super(character.getId(), character.getName(), character.getDescription(), false);
         }
     }
 
     /**
-     * Handle single-object use by finding a matching UseRule.
+     * Handles single-object use by finding a matching UseRule.
+     * 
+     * @param engine   the game engine
+     * @param player   the player
+     * @param location the current location
+     * @param obj      the object being used
+     * @return the result of the use action
      */
     private CommandResult handleSingleUse(GameEngine engine, Player player, Location location, GameObject obj) {
         List<UseRule> rules = engine.getUseRules();
@@ -169,7 +237,14 @@ public class UseCommand extends Command {
     }
 
     /**
-     * Handle two-object use by finding a matching UseRule.
+     * Handles two-object use by finding a matching UseRule.
+     * 
+     * @param engine   the game engine
+     * @param player   the player
+     * @param location the current location
+     * @param first    the primary object
+     * @param second   the secondary object
+     * @return the result of the use action
      */
     private CommandResult handleTwoObjectUse(GameEngine engine, Player player, Location location,
                                              GameObject first, GameObject second) {
@@ -185,7 +260,24 @@ public class UseCommand extends Command {
     }
 
     /**
-     * Apply a UseRule by removing used objects and creating resulting objects.
+     * Applies a UseRule, handling object transformation and special effects.
+     * 
+     * <p>This method handles:</p>
+     * <ul>
+     *   <li>Removing used objects from inventory/location</li>
+     *   <li>Creating resulting objects</li>
+     *   <li>Unlocking connections</li>
+     *   <li>Removing characters</li>
+     *   <li>Triggering death</li>
+     * </ul>
+     * 
+     * @param engine   the game engine
+     * @param player   the player
+     * @param location the current location
+     * @param rule     the matching UseRule
+     * @param first    the primary object
+     * @param second   the secondary object (may be null)
+     * @return the result message from the rule
      */
     private CommandResult applyUseRule(GameEngine engine, Player player, Location location,
                                        UseRule rule, GameObject first, GameObject second) {
@@ -261,11 +353,15 @@ public class UseCommand extends Command {
     }
 
     /**
-     * Find an object by name in the player's inventory or current location.
-     * Also checks by ID if name lookup fails.
-     *
-     * IMPORTANT: Pickable objects MUST be in inventory to use them.
-     * Non-pickable objects can be used directly in the location.
+     * Finds an object by name in inventory or location.
+     * 
+     * <p>Pickable objects must be in inventory to be usable.
+     * Non-pickable objects can be used directly in the location.</p>
+     * 
+     * @param name     the object name or ID
+     * @param player   the player
+     * @param location the current location
+     * @return the found object, or null if not found
      */
     private GameObject findObject(String name, Player player, Location location) {
         // Check inventory by name
