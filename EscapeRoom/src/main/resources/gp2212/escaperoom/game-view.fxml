@@ -288,7 +288,6 @@
                                    onAction="#getInput"
                                    HBox.hgrow="ALWAYS"
                                    promptText="Type an item or action and click the button below"/>
-                        <Button text="Go" onAction="#onGo"/>
                     </children>
                 </HBox>
 
