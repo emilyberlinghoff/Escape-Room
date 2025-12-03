@@ -1,29 +1,87 @@
 package gp2212.escaperoom;
 
 /**
- * Allows the player to talk to a character (or optionally objects) in the room.
- *
- * Each time the command is used, the character says their next phrase.
- * When they run out of phrases, the player is informed that they have
- * nothing more to say.
- *
- * SPECIAL: The guard will kill you if you talk to him too many times!
+ * Command that allows the player to talk to characters in the current room.
+ * 
+ * <p>The TalkCommand initiates dialogue with NPCs. Each time the command
+ * is used on a character, they deliver their next dialogue line. When
+ * all dialogue is exhausted, the character indicates they have nothing
+ * more to say.</p>
+ * 
+ * <h2>Usage Examples:</h2>
+ * <pre>
+ *     talk guard
+ *     talk old prisoner
+ *     talk wizard
+ * </pre>
+ * 
+ * <h2>Dialogue System:</h2>
+ * <p>Characters have a predetermined sequence of dialogue lines. Each
+ * talk command advances to the next line. This allows for:</p>
+ * <ul>
+ *   <li>Story progression through conversation</li>
+ *   <li>Revealing hints and puzzle clues</li>
+ *   <li>Building character personality</li>
+ * </ul>
+ * 
+ * <h2>Special Characters:</h2>
+ * <p>Some characters have special behavior triggered by their dialogue.
+ * For example, the dungeon guard may attack the player if annoyed too
+ * many times, triggering game over.</p>
+ * 
+ * <h2>Talking to Objects:</h2>
+ * <p>The command also handles attempts to talk to objects (not characters),
+ * responding appropriately that there is no response.</p>
+ * 
+ * @author Emily Berlinghoff
+ * @author Zachary Alexander Hettich
+ * @author Ilia Mehdizadeh-Hakak
+ * @author Tamanna Nair
+ * @author Melvin Clemens Roger
+ * @version 1.0
+ * @since 2025
+ * @see Command
+ * @see Character
+ * @see GiveCommand
  */
 public class TalkCommand extends Command {
 
+    /** The name of the character to talk to. */
     private final String targetName;
 
+    /**
+     * Creates a new TalkCommand for the specified character.
+     * 
+     * @param targetName the name of the character to talk to
+     */
     public TalkCommand(String targetName) {
         super("talk");
         this.targetName = targetName;
     }
 
+    /**
+     * Legacy text-based interface for command execution.
+     * 
+     * @param engine the game engine
+     * @param args   additional command arguments (unused)
+     * @return the result message
+     */
     @Override
     public String perform(GameEngine engine, String[] args) {
         CommandResult result = execute(engine);
         return result.getMessage();
     }
 
+    /**
+     * Executes the talk command.
+     * 
+     * <p>Searches for a character with the given name in the current
+     * location and retrieves their next dialogue line. Handles special
+     * cases like the guard's death trigger.</p>
+     * 
+     * @param engine the game engine providing access to game state
+     * @return a CommandResult with the character's dialogue or an error message
+     */
     @Override
     public CommandResult execute(GameEngine engine) {
         Player player = engine.getPlayer();
@@ -61,7 +119,7 @@ public class TalkCommand extends Command {
             return CommandResult.ofMessage(character.getName() + " says: \"" + nextPhrase + "\"");
         }
 
-        // Optional: allow talking to objects
+        // Optional: allow talking to objects (they don't respond)
         GameObject obj = location.getObjectByName(targetName);
 
         if (obj != null) {
