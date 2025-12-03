@@ -98,7 +98,7 @@ ask the system to add it by independently.
 7. `Go` east
 8. `Go` south
 9. `Give` rusty key to old prisoner
-10. `Get` concealed weapon
+10. `Pick Up` concealed weapon
 11. `Go` north
 12. `Go` north
 13. `Use` concealed weapon on dungeon guard
