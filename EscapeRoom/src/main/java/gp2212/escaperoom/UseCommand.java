@@ -234,28 +234,26 @@ public class UseCommand extends Command {
             }
         }
 
-        // Special handling: Check for death trigger in result text
-        if (rule.getResultText().toLowerCase().contains("you have died")) {
+        // Special handling: Check for death trigger
+        if (rule.isDeathTrigger()) {
             engine.triggerDeath(rule.getResultText());
         }
 
         // Special handling: Check for character removal
-        // If we're attacking a character (second object is a character name)
-        if (second != null) {
-            // Check if we created a "dead_" version of something
-            for (String resultObjectId : rule.getResultingObjects()) {
-                if (resultObjectId.startsWith("dead_")) {
-                    // Extract character name from dead_guard -> guard -> dungeon_guard
-                    String characterId = "dungeon_" + resultObjectId.substring(5);
-                    Character character = location.getCharacterByName(characterId);
-                    if (character == null) {
-                        // Try without dungeon_ prefix
-                        character = location.getCharacterByName(resultObjectId.substring(5));
-                    }
-                    if (character != null) {
-                        location.removeCharacter(character);
-                    }
+        if (rule.getRemovesCharacter() != null) {
+            String characterId = rule.getRemovesCharacter();
+
+            // Search for character by ID (not by name!)
+            Character characterToRemove = null;
+            for (Character character : location.getCharacters()) {
+                if (character != null && characterId.equalsIgnoreCase(character.getId())) {
+                    characterToRemove = character;
+                    break;
                 }
+            }
+
+            if (characterToRemove != null) {
+                location.removeCharacter(characterToRemove);
             }
         }
 
