@@ -216,6 +216,12 @@ public class JDataLoader implements DataLoader {
         }
         root.add("playerInventory", inventoryArray);
 
+        // Save useRules
+        root.add("useRules", serializeUseRules(data.getUseRules()));
+
+        // Save giveRules
+        root.add("giveRules", serializeGiveRules(data.getGiveRules()));
+
         // Write to file
         String json = gson.toJson(root);
         Files.writeString(saveFile, json);
@@ -253,6 +259,11 @@ public class JDataLoader implements DataLoader {
                     boolean value = attributesObj.get(key).getAsBoolean();
                     item.setAttribute(key, value);
                 }
+            }
+
+            // Restore examination state
+            if (objJson.has("hasBeenExamined") && objJson.get("hasBeenExamined").getAsBoolean()) {
+                item.markAsExamined();
             }
 
             objects.put(id, item);
@@ -428,6 +439,20 @@ public class JDataLoader implements DataLoader {
                 objJson.add("attributes", attributesObj);
             }
 
+            // Serialize contained objects (by ID)
+            if (!obj.getContainedObjects().isEmpty()) {
+                JsonArray containedArray = new JsonArray();
+                for (GameObject contained : obj.getContainedObjects()) {
+                    containedArray.add(contained.getId());
+                }
+                objJson.add("containedObjects", containedArray);
+            }
+
+            // Save examination state
+            if (obj.hasBeenExamined()) {
+                objJson.addProperty("hasBeenExamined", true);
+            }
+
             array.add(objJson);
         }
 
@@ -495,6 +520,85 @@ public class JDataLoader implements DataLoader {
             locJson.add("connections", connectionsArray);
 
             array.add(locJson);
+        }
+
+        return array;
+    }
+
+    private JsonArray serializeUseRules(List<UseRule> rules) {
+        JsonArray array = new JsonArray();
+
+        if (rules == null) {
+            return array;
+        }
+
+        for (UseRule rule : rules) {
+            JsonObject ruleJson = new JsonObject();
+
+            if (rule.getPrimaryObjectName() != null) {
+                ruleJson.addProperty("primaryObject", rule.getPrimaryObjectName());
+            }
+            if (rule.getPrimaryAttribute() != null) {
+                ruleJson.addProperty("primaryAttribute", rule.getPrimaryAttribute());
+            }
+            if (rule.getSecondaryObjectName() != null) {
+                ruleJson.addProperty("secondaryObject", rule.getSecondaryObjectName());
+            }
+            if (rule.getSecondaryAttribute() != null) {
+                ruleJson.addProperty("secondaryAttribute", rule.getSecondaryAttribute());
+            }
+
+            ruleJson.addProperty("resultText", rule.getResultText());
+
+            JsonArray resultingObjects = new JsonArray();
+            for (String objId : rule.getResultingObjects()) {
+                resultingObjects.add(objId);
+            }
+            ruleJson.add("resultingObjects", resultingObjects);
+
+            if (rule.getRemovesCharacter() != null) {
+                ruleJson.addProperty("removesCharacter", rule.getRemovesCharacter());
+            }
+            if (rule.isDeathTrigger()) {
+                ruleJson.addProperty("deathTrigger", true);
+            }
+
+            array.add(ruleJson);
+        }
+
+        return array;
+    }
+
+    private JsonArray serializeGiveRules(List<GiveRule> rules) {
+        JsonArray array = new JsonArray();
+
+        if (rules == null) {
+            return array;
+        }
+
+        for (GiveRule rule : rules) {
+            JsonObject ruleJson = new JsonObject();
+
+            ruleJson.addProperty("characterName", rule.getCharacterName());
+
+            if (rule.getRequiredObjectName() != null) {
+                ruleJson.addProperty("requiredObject", rule.getRequiredObjectName());
+            }
+            if (rule.getRequiredAttribute() != null) {
+                ruleJson.addProperty("requiredAttribute", rule.getRequiredAttribute());
+            }
+
+            ruleJson.addProperty("responseText", rule.getResponseText());
+
+            JsonArray rewardObjects = new JsonArray();
+            for (String objId : rule.getRewardObjects()) {
+                rewardObjects.add(objId);
+            }
+            ruleJson.add("rewardObjects", rewardObjects);
+
+            ruleJson.addProperty("endsGame", rule.endsGame());
+
+            array.add(ruleJson);
         }
 
         return array;
@@ -600,4 +704,3 @@ public class JDataLoader implements DataLoader {
         return rules;
     }
 }
-
