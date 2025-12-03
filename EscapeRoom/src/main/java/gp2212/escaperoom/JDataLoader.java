@@ -243,8 +243,8 @@ public class JDataLoader implements DataLoader {
                     ? objJson.get("canBePicked").getAsBoolean()
                     : true;
 
-            // Create a simple item (not a Character)
-            SimpleItem item = new SimpleItem(id, name, description, canBePicked);
+            // Create a GameObject directly (GameObject is not abstract)
+            GameObject item = new GameObject(id, name, description, canBePicked);
 
             // Parse attributes
             if (objJson.has("attributes")) {
@@ -464,6 +464,11 @@ public class JDataLoader implements DataLoader {
             locJson.addProperty("longDescription", location.getLongDescription());
             locJson.addProperty("endingLocation", location.isEndingLocation());
 
+            // Save image path
+            if (location.getImagePath() != null) {
+                locJson.addProperty("image", location.getImagePath());
+            }
+
             // Serialize object IDs
             JsonArray objectIdsArray = new JsonArray();
             for (GameObject obj : location.getObjects()) {
@@ -523,6 +528,13 @@ public class JDataLoader implements DataLoader {
                     : null;
             String resultText = ruleJson.get("resultText").getAsString();
 
+            String removesCharacter = ruleJson.has("removesCharacter")
+                    ? ruleJson.get("removesCharacter").getAsString()
+                    : null;
+            boolean deathTrigger = ruleJson.has("deathTrigger")
+                    ? ruleJson.get("deathTrigger").getAsBoolean()
+                    : false;
+
             List<String> resultingObjects = new ArrayList<>();
             if (ruleJson.has("resultingObjects")) {
                 JsonArray resultArray = ruleJson.getAsJsonArray("resultingObjects");
@@ -531,31 +543,13 @@ public class JDataLoader implements DataLoader {
                 }
             }
 
-            // Determine which constructor to use based on what's present
-            UseRule rule;
-
-            if (secondaryObject == null && secondaryAttribute == null) {
-                // Single object use
-                if (primaryObject != null) {
-                    rule = new UseRule(primaryObject, resultText, resultingObjects);
-                } else {
-                    rule = new UseRule(primaryAttribute, resultText, resultingObjects, true);
-                }
-            } else if (secondaryAttribute != null) {
-                // Both attributes
-                if (primaryAttribute != null) {
-                    rule = new UseRule(primaryAttribute, secondaryAttribute, resultText, resultingObjects, true, true);
-                } else {
-                    // Primary is object, secondary is attribute (not directly supported, fallback)
-                    rule = new UseRule(primaryObject, secondaryObject, resultText, resultingObjects);
-                }
-            } else if (primaryAttribute != null) {
-                // Primary attribute, secondary object
-                rule = new UseRule(primaryAttribute, secondaryObject, resultText, resultingObjects, 0);
-            } else {
-                // Both are objects
-                rule = new UseRule(primaryObject, secondaryObject, resultText, resultingObjects);
-            }
+            // Use the full constructor
+            UseRule rule = new UseRule(
+                    primaryObject, primaryAttribute,
+                    secondaryObject, secondaryAttribute,
+                    resultText, resultingObjects,
+                    removesCharacter, deathTrigger
+            );
 
             rules.add(rule);
         }
@@ -605,14 +599,5 @@ public class JDataLoader implements DataLoader {
 
         return rules;
     }
-
-    /**
-     * Simple concrete implementation of GameObject for regular items.
-     * We need this because GameObject is abstract.
-     */
-    private static class SimpleItem extends GameObject {
-        public SimpleItem(String id, String name, String description, boolean canBePicked) {
-            super(id, name, description, canBePicked);
-        }
-    }
 }
+
