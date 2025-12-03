@@ -9,33 +9,79 @@ import java.nio.file.Path;
 import java.util.*;
 
 /**
- * JSON-based implementation of DataLoader using Gson.
- *
- * This class handles:
- * - Loading game scenarios from JSON files
- * - Loading saved games from JSON files
- * - Saving game state to JSON files
- *
- * JSON Structure Expected:
+ * JSON-based implementation of {@link DataLoader} using Google Gson.
+ * 
+ * <p>JDataLoader handles all file I/O operations for the Escape Room game,
+ * including loading scenario files and saving/loading game progress. It uses
+ * the Gson library for JSON parsing and serialization.</p>
+ * 
+ * <h2>Supported Operations:</h2>
+ * <ul>
+ *   <li>Loading game scenarios from JSON files</li>
+ *   <li>Loading saved games from JSON files</li>
+ *   <li>Saving game state to JSON files</li>
+ * </ul>
+ * 
+ * <h2>JSON Structure for Scenarios:</h2>
+ * <pre>
  * {
  *   "startingLocationId": "room1",
  *   "maxTurns": 100,
  *   "objects": [...],
  *   "characters": [...],
  *   "locations": [...],
- *   "playerInventory": [...]
+ *   "playerInventory": [...],
+ *   "useRules": [...],
+ *   "giveRules": [...]
  * }
+ * </pre>
+ * 
+ * <h2>Dependencies:</h2>
+ * <p>This class requires the Google Gson library. Add the following to pom.xml:</p>
+ * <pre>
+ * &lt;dependency&gt;
+ *     &lt;groupId&gt;com.google.code.gson&lt;/groupId&gt;
+ *     &lt;artifactId&gt;gson&lt;/artifactId&gt;
+ *     &lt;version&gt;2.10.1&lt;/version&gt;
+ * &lt;/dependency&gt;
+ * </pre>
+ * 
+ * @author Emily Berlinghoff
+ * @author Zachary Alexander Hettich
+ * @author Ilia Mehdizadeh-Hakak
+ * @author Tamanna Nair
+ * @author Melvin Clemens Roger
+ * @version 1.0
+ * @since 2025
+ * @see DataLoader
+ * @see GameData
+ * @see GameEngine
  */
 public class JDataLoader implements DataLoader {
 
+    /** Gson instance configured for pretty printing. */
     private final Gson gson;
 
+    /**
+     * Constructs a new JDataLoader with default Gson configuration.
+     */
     public JDataLoader() {
         this.gson = new GsonBuilder()
                 .setPrettyPrinting()
                 .create();
     }
 
+    /**
+     * {@inheritDoc}
+     * 
+     * <p>Loads a scenario file and creates all game objects, locations,
+     * characters, and rules defined in the JSON.</p>
+     * 
+     * @param scenarioFile path to the JSON scenario file
+     * @return a GameData object containing all loaded data
+     * @throws FileNotFoundException if the scenario file doesn't exist
+     * @throws IllegalStateException if the starting location is not found
+     */
     @Override
     public GameData loadScenario(Path scenarioFile) throws Exception {
         if (!Files.exists(scenarioFile)) {
@@ -110,6 +156,16 @@ public class JDataLoader implements DataLoader {
         );
     }
 
+    /**
+     * {@inheritDoc}
+     * 
+     * <p>Loads a previously saved game, restoring all state including
+     * player position, inventory, turn count, and world modifications.</p>
+     * 
+     * @param saveFile path to the JSON save file
+     * @return a GameData object containing the saved state
+     * @throws FileNotFoundException if the save file doesn't exist
+     */
     @Override
     public GameData loadSave(Path saveFile) throws Exception {
         if (!Files.exists(saveFile)) {
@@ -186,6 +242,15 @@ public class JDataLoader implements DataLoader {
         );
     }
 
+    /**
+     * {@inheritDoc}
+     * 
+     * <p>Saves the current game state to a JSON file. The file can be
+     * loaded later with {@link #loadSave(Path)}.</p>
+     * 
+     * @param data     the game data to save
+     * @param saveFile path to write the save file
+     */
     @Override
     public void save(GameData data, Path saveFile) throws Exception {
         JsonObject root = new JsonObject();
@@ -228,9 +293,18 @@ public class JDataLoader implements DataLoader {
     }
 
     // -------------------------------------------------------------------------
-    // Parsing helpers
+    // Parsing Helper Methods
     // -------------------------------------------------------------------------
 
+    /**
+     * Parses a JSON array of objects into a map.
+     * 
+     * <p>Handles both simple objects and containers with contained objects.
+     * Two-pass parsing ensures contained objects are properly linked.</p>
+     * 
+     * @param objectsArray the JSON array of object definitions
+     * @return map of object ID to GameObject
+     */
     private Map<String, GameObject> parseObjects(JsonArray objectsArray) {
         Map<String, GameObject> objects = new HashMap<>();
 
@@ -249,7 +323,6 @@ public class JDataLoader implements DataLoader {
                     ? objJson.get("canBePicked").getAsBoolean()
                     : true;
 
-            // Create a GameObject directly (GameObject is not abstract)
             GameObject item = new GameObject(id, name, description, canBePicked);
 
             // Parse attributes
@@ -290,6 +363,12 @@ public class JDataLoader implements DataLoader {
         return objects;
     }
 
+    /**
+     * Parses a JSON array of characters into a map.
+     * 
+     * @param charactersArray the JSON array of character definitions
+     * @return map of character ID to Character
+     */
     private Map<String, Character> parseCharacters(JsonArray charactersArray) {
         Map<String, Character> characters = new HashMap<>();
 
@@ -320,6 +399,17 @@ public class JDataLoader implements DataLoader {
         return characters;
     }
 
+    /**
+     * Parses a JSON array of locations into a map.
+     * 
+     * <p>Links objects and characters to their respective locations
+     * based on the ID references in the JSON.</p>
+     * 
+     * @param locationsArray the JSON array of location definitions
+     * @param allObjects     map of all parsed objects
+     * @param allCharacters  map of all parsed characters
+     * @return map of location ID to Location
+     */
     private Map<String, Location> parseLocations(
             JsonArray locationsArray,
             Map<String, GameObject> allObjects,
@@ -341,7 +431,7 @@ public class JDataLoader implements DataLoader {
                     ? locJson.get("endingLocation").getAsBoolean()
                     : false;
 
-            // room image path
+            // Room image path
             String imagePath = locJson.has("image")
                     ? locJson.get("image").getAsString()
                     : null;
@@ -402,24 +492,134 @@ public class JDataLoader implements DataLoader {
                     connections
             );
 
-            // Set image path (may be null if not present)
             location.setImagePath(imagePath);
-
             locations.put(id, location);
         }
 
         return locations;
     }
 
+    /**
+     * Parses a JSON array of UseRules.
+     * 
+     * @param rulesArray the JSON array of rule definitions
+     * @return list of UseRule objects
+     */
+    private List<UseRule> parseUseRules(JsonArray rulesArray) {
+        List<UseRule> rules = new ArrayList<>();
+
+        if (rulesArray == null) {
+            return rules;
+        }
+
+        for (JsonElement element : rulesArray) {
+            JsonObject ruleJson = element.getAsJsonObject();
+
+            String primaryObject = ruleJson.has("primaryObject")
+                    ? ruleJson.get("primaryObject").getAsString()
+                    : null;
+            String primaryAttribute = ruleJson.has("primaryAttribute")
+                    ? ruleJson.get("primaryAttribute").getAsString()
+                    : null;
+            String secondaryObject = ruleJson.has("secondaryObject")
+                    ? ruleJson.get("secondaryObject").getAsString()
+                    : null;
+            String secondaryAttribute = ruleJson.has("secondaryAttribute")
+                    ? ruleJson.get("secondaryAttribute").getAsString()
+                    : null;
+            String resultText = ruleJson.get("resultText").getAsString();
+
+            String removesCharacter = ruleJson.has("removesCharacter")
+                    ? ruleJson.get("removesCharacter").getAsString()
+                    : null;
+            boolean deathTrigger = ruleJson.has("deathTrigger")
+                    ? ruleJson.get("deathTrigger").getAsBoolean()
+                    : false;
+
+            List<String> resultingObjects = new ArrayList<>();
+            if (ruleJson.has("resultingObjects")) {
+                JsonArray resultArray = ruleJson.getAsJsonArray("resultingObjects");
+                for (JsonElement resultElement : resultArray) {
+                    resultingObjects.add(resultElement.getAsString());
+                }
+            }
+
+            UseRule rule = new UseRule(
+                    primaryObject, primaryAttribute,
+                    secondaryObject, secondaryAttribute,
+                    resultText, resultingObjects,
+                    removesCharacter, deathTrigger
+            );
+
+            rules.add(rule);
+        }
+
+        return rules;
+    }
+
+    /**
+     * Parses a JSON array of GiveRules.
+     * 
+     * @param rulesArray the JSON array of rule definitions
+     * @return list of GiveRule objects
+     */
+    private List<GiveRule> parseGiveRules(JsonArray rulesArray) {
+        List<GiveRule> rules = new ArrayList<>();
+
+        if (rulesArray == null) {
+            return rules;
+        }
+
+        for (JsonElement element : rulesArray) {
+            JsonObject ruleJson = element.getAsJsonObject();
+
+            String characterName = ruleJson.get("characterName").getAsString();
+            String requiredObject = ruleJson.has("requiredObject")
+                    ? ruleJson.get("requiredObject").getAsString()
+                    : null;
+            String requiredAttribute = ruleJson.has("requiredAttribute")
+                    ? ruleJson.get("requiredAttribute").getAsString()
+                    : null;
+            String responseText = ruleJson.get("responseText").getAsString();
+            boolean endsGame = ruleJson.has("endsGame")
+                    ? ruleJson.get("endsGame").getAsBoolean()
+                    : false;
+
+            List<String> rewardObjects = new ArrayList<>();
+            if (ruleJson.has("rewardObjects")) {
+                JsonArray rewardArray = ruleJson.getAsJsonArray("rewardObjects");
+                for (JsonElement rewardElement : rewardArray) {
+                    rewardObjects.add(rewardElement.getAsString());
+                }
+            }
+
+            GiveRule rule;
+            if (requiredObject != null) {
+                rule = new GiveRule(characterName, requiredObject, responseText, rewardObjects, endsGame);
+            } else {
+                rule = new GiveRule(characterName, requiredAttribute, responseText, rewardObjects, endsGame, true);
+            }
+
+            rules.add(rule);
+        }
+
+        return rules;
+    }
+
     // -------------------------------------------------------------------------
-    // Serialization helpers
+    // Serialization Helper Methods
     // -------------------------------------------------------------------------
 
+    /**
+     * Serializes a map of objects to a JSON array.
+     * 
+     * @param objects the objects to serialize
+     * @return JSON array representation
+     */
     private JsonArray serializeObjects(Map<String, GameObject> objects) {
         JsonArray array = new JsonArray();
 
         for (GameObject obj : objects.values()) {
-            // Skip characters (they're serialized separately)
             if (obj instanceof Character) {
                 continue;
             }
@@ -430,7 +630,6 @@ public class JDataLoader implements DataLoader {
             objJson.addProperty("description", obj.getDescription());
             objJson.addProperty("canBePicked", obj.canBePickedUp());
 
-            // Serialize attributes
             if (!obj.getAttributes().isEmpty()) {
                 JsonObject attributesObj = new JsonObject();
                 for (Map.Entry<String, Boolean> entry : obj.getAttributes().entrySet()) {
@@ -439,7 +638,6 @@ public class JDataLoader implements DataLoader {
                 objJson.add("attributes", attributesObj);
             }
 
-            // Serialize contained objects (by ID)
             if (!obj.getContainedObjects().isEmpty()) {
                 JsonArray containedArray = new JsonArray();
                 for (GameObject contained : obj.getContainedObjects()) {
@@ -448,7 +646,6 @@ public class JDataLoader implements DataLoader {
                 objJson.add("containedObjects", containedArray);
             }
 
-            // Save examination state
             if (obj.hasBeenExamined()) {
                 objJson.addProperty("hasBeenExamined", true);
             }
@@ -459,6 +656,12 @@ public class JDataLoader implements DataLoader {
         return array;
     }
 
+    /**
+     * Serializes a map of characters to a JSON array.
+     * 
+     * @param characters the characters to serialize
+     * @return JSON array representation
+     */
     private JsonArray serializeCharacters(Map<String, Character> characters) {
         JsonArray array = new JsonArray();
 
@@ -468,8 +671,6 @@ public class JDataLoader implements DataLoader {
             charJson.addProperty("name", character.getName());
             charJson.addProperty("description", character.getDescription());
 
-            // Note: We can't easily serialize dialogue state without adding getters
-            // For now, we'll serialize an empty dialogue array
             JsonArray dialogueArray = new JsonArray();
             charJson.add("dialogue", dialogueArray);
 
@@ -479,6 +680,12 @@ public class JDataLoader implements DataLoader {
         return array;
     }
 
+    /**
+     * Serializes a map of locations to a JSON array.
+     * 
+     * @param locations the locations to serialize
+     * @return JSON array representation
+     */
     private JsonArray serializeLocations(Map<String, Location> locations) {
         JsonArray array = new JsonArray();
 
@@ -489,26 +696,22 @@ public class JDataLoader implements DataLoader {
             locJson.addProperty("longDescription", location.getLongDescription());
             locJson.addProperty("endingLocation", location.isEndingLocation());
 
-            // Save image path
             if (location.getImagePath() != null) {
                 locJson.addProperty("image", location.getImagePath());
             }
 
-            // Serialize object IDs
             JsonArray objectIdsArray = new JsonArray();
             for (GameObject obj : location.getObjects()) {
                 objectIdsArray.add(obj.getId());
             }
             locJson.add("objectIds", objectIdsArray);
 
-            // Serialize character IDs
             JsonArray characterIdsArray = new JsonArray();
             for (Character character : location.getCharacters()) {
                 characterIdsArray.add(character.getId());
             }
             locJson.add("characterIds", characterIdsArray);
 
-            // Serialize connections
             JsonArray connectionsArray = new JsonArray();
             for (Connection conn : location.getConnections().values()) {
                 JsonObject connJson = new JsonObject();
@@ -525,6 +728,12 @@ public class JDataLoader implements DataLoader {
         return array;
     }
 
+    /**
+     * Serializes a list of UseRules to a JSON array.
+     * 
+     * @param rules the rules to serialize
+     * @return JSON array representation
+     */
     private JsonArray serializeUseRules(List<UseRule> rules) {
         JsonArray array = new JsonArray();
 
@@ -569,6 +778,12 @@ public class JDataLoader implements DataLoader {
         return array;
     }
 
+    /**
+     * Serializes a list of GiveRules to a JSON array.
+     * 
+     * @param rules the rules to serialize
+     * @return JSON array representation
+     */
     private JsonArray serializeGiveRules(List<GiveRule> rules) {
         JsonArray array = new JsonArray();
 
@@ -602,105 +817,5 @@ public class JDataLoader implements DataLoader {
         }
 
         return array;
-    }
-
-    // -------------------------------------------------------------------------
-    // UseRule and GiveRule parsing
-    // -------------------------------------------------------------------------
-
-    private List<UseRule> parseUseRules(JsonArray rulesArray) {
-        List<UseRule> rules = new ArrayList<>();
-
-        if (rulesArray == null) {
-            return rules;
-        }
-
-        for (JsonElement element : rulesArray) {
-            JsonObject ruleJson = element.getAsJsonObject();
-
-            String primaryObject = ruleJson.has("primaryObject")
-                    ? ruleJson.get("primaryObject").getAsString()
-                    : null;
-            String primaryAttribute = ruleJson.has("primaryAttribute")
-                    ? ruleJson.get("primaryAttribute").getAsString()
-                    : null;
-            String secondaryObject = ruleJson.has("secondaryObject")
-                    ? ruleJson.get("secondaryObject").getAsString()
-                    : null;
-            String secondaryAttribute = ruleJson.has("secondaryAttribute")
-                    ? ruleJson.get("secondaryAttribute").getAsString()
-                    : null;
-            String resultText = ruleJson.get("resultText").getAsString();
-
-            String removesCharacter = ruleJson.has("removesCharacter")
-                    ? ruleJson.get("removesCharacter").getAsString()
-                    : null;
-            boolean deathTrigger = ruleJson.has("deathTrigger")
-                    ? ruleJson.get("deathTrigger").getAsBoolean()
-                    : false;
-
-            List<String> resultingObjects = new ArrayList<>();
-            if (ruleJson.has("resultingObjects")) {
-                JsonArray resultArray = ruleJson.getAsJsonArray("resultingObjects");
-                for (JsonElement resultElement : resultArray) {
-                    resultingObjects.add(resultElement.getAsString());
-                }
-            }
-
-            // Use the full constructor
-            UseRule rule = new UseRule(
-                    primaryObject, primaryAttribute,
-                    secondaryObject, secondaryAttribute,
-                    resultText, resultingObjects,
-                    removesCharacter, deathTrigger
-            );
-
-            rules.add(rule);
-        }
-
-        return rules;
-    }
-
-    private List<GiveRule> parseGiveRules(JsonArray rulesArray) {
-        List<GiveRule> rules = new ArrayList<>();
-
-        if (rulesArray == null) {
-            return rules;
-        }
-
-        for (JsonElement element : rulesArray) {
-            JsonObject ruleJson = element.getAsJsonObject();
-
-            String characterName = ruleJson.get("characterName").getAsString();
-            String requiredObject = ruleJson.has("requiredObject")
-                    ? ruleJson.get("requiredObject").getAsString()
-                    : null;
-            String requiredAttribute = ruleJson.has("requiredAttribute")
-                    ? ruleJson.get("requiredAttribute").getAsString()
-                    : null;
-            String responseText = ruleJson.get("responseText").getAsString();
-            boolean endsGame = ruleJson.has("endsGame")
-                    ? ruleJson.get("endsGame").getAsBoolean()
-                    : false;
-
-            List<String> rewardObjects = new ArrayList<>();
-            if (ruleJson.has("rewardObjects")) {
-                JsonArray rewardArray = ruleJson.getAsJsonArray("rewardObjects");
-                for (JsonElement rewardElement : rewardArray) {
-                    rewardObjects.add(rewardElement.getAsString());
-                }
-            }
-
-            GiveRule rule;
-            if (requiredObject != null) {
-                rule = new GiveRule(characterName, requiredObject, responseText, rewardObjects, endsGame);
-            } else {
-                rule = new GiveRule(characterName, requiredAttribute, responseText, rewardObjects, endsGame, true);
-            }
-
-            rules.add(rule);
-        }
-
-        return rules;
     }
 }
