@@ -42,6 +42,12 @@ public class UseRule {
     /** List of newly created objects after applying the use rule. */
     private final List<String> resultingObjects;
 
+    /** ID of character to remove when this rule triggers (optional). */
+    private final String removesCharacter;
+
+    /** Whether this rule triggers player death. */
+    private final boolean deathTrigger;
+
     /**
      * Constructs a rule involving a primary object only, matched by object name.
      *
@@ -57,6 +63,8 @@ public class UseRule {
         this.secondaryAttribute = null;
         this.resultText = resultText;
         this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = null;
+        this.deathTrigger = false;
     }
 
     /**
@@ -75,6 +83,8 @@ public class UseRule {
         this.secondaryAttribute = null;
         this.resultText = resultText;
         this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = null;
+        this.deathTrigger = false;
     }
 
     /**
@@ -93,6 +103,8 @@ public class UseRule {
         this.secondaryAttribute = null;
         this.resultText = resultText;
         this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = null;
+        this.deathTrigger = false;
     }
 
     /**
@@ -112,6 +124,8 @@ public class UseRule {
         this.secondaryAttribute = null;
         this.resultText = resultText;
         this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = null;
+        this.deathTrigger = false;
     }
 
     /**
@@ -132,6 +146,34 @@ public class UseRule {
         this.secondaryAttribute = secondaryAttribute;
         this.resultText = resultText;
         this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = null;
+        this.deathTrigger = false;
+    }
+
+    /**
+     * Full constructor with all optional fields for use by JDataLoader.
+     *
+     * @param primaryObjectName first required object name (or null)
+     * @param primaryAttribute first required attribute (or null)
+     * @param secondaryObjectName second required object name (or null)
+     * @param secondaryAttribute second required attribute (or null)
+     * @param resultText text shown upon successful use
+     * @param resultingObjects list of objects created after use
+     * @param removesCharacter ID of character to remove (or null)
+     * @param deathTrigger whether this rule kills the player
+     */
+    public UseRule(String primaryObjectName, String primaryAttribute,
+                   String secondaryObjectName, String secondaryAttribute,
+                   String resultText, List<String> resultingObjects,
+                   String removesCharacter, boolean deathTrigger) {
+        this.primaryObjectName = primaryObjectName;
+        this.primaryAttribute = primaryAttribute;
+        this.secondaryObjectName = secondaryObjectName;
+        this.secondaryAttribute = secondaryAttribute;
+        this.resultText = resultText;
+        this.resultingObjects = resultingObjects == null ? Collections.emptyList() : List.copyOf(resultingObjects);
+        this.removesCharacter = removesCharacter;
+        this.deathTrigger = deathTrigger;
     }
 
     /** Returns the required primary object name, or null if attribute-based. */
@@ -162,6 +204,16 @@ public class UseRule {
     /** Returns an immutable list of object names produced by this rule. */
     public List<String> getResultingObjects() {
         return resultingObjects;
+    }
+
+    /** Returns the ID of the character to remove, or null if none. */
+    public String getRemovesCharacter() {
+        return removesCharacter;
+    }
+
+    /** Returns true if this rule triggers player death. */
+    public boolean isDeathTrigger() {
+        return deathTrigger;
     }
 
     /**
