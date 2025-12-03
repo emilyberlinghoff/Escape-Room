@@ -1,3 +1,59 @@
+  package gp2212.escaperoom;
+
+/**
+ * Command that allows the player to drop an object from their inventory.
+ * 
+ * <p>The DropCommand transfers objects from the player's inventory to
+ * the current location. Dropped objects become available for pickup
+ * again and can be seen in the room description.</p>
+ * 
+ * <h2>Usage Examples:</h2>
+ * <pre>
+ *     drop key
+ *     drop brass key
+ *     drop torch
+ * </pre>
+ * 
+ * <h2>Object Lookup:</h2>
+ * <p>The command searches the player's inventory by both name and ID,
+ * supporting flexible player input. Name matching is case-insensitive.</p>
+ * 
+ * <h2>Use Cases:</h2>
+ * <ul>
+ *   <li>Clearing inventory space (if a limit is implemented)</li>
+ *   <li>Leaving items for puzzle solutions</li>
+ *   <li>Correcting mistakes (picking up the wrong item)</li>
+ * </ul>
+ * 
+ * @author Emily Berlinghoff
+ * @author Zachary Alexander Hettich
+ * @author Ilia Mehdizadeh-Hakak
+ * @author Tamanna Nair
+ * @author Melvin Clemens Roger
+ * @version 1.0
+ * @since 2025
+ * @see Command
+ * @see PickUpCommand
+ * @see Player
+ */
+public class DropCommand extends Command {
+
+    /** The name or ID of the object to drop. */
+    private final String objectName;
+
+    /**
+     * Creates a new DropCommand for the specified object.
+     * 
+     * @param objectName the name or ID of the object to drop
+     */
+    public DropCommand(String objectName) {
+        super("drop");
+        this.objectName = objectName;
+    }
+
+    /**
+     * Legacy text-based interface for command execution.
+     * 
      * @param engine the game engine
      * @param args   additional command arguments (unused)
      * @return the result message
@@ -60,4 +116,3 @@
         return CommandResult.ofMessage(message);
     }
 }
-
