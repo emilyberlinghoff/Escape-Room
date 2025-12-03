@@ -64,48 +64,49 @@ ask the system to add it by independently.
 
 ## Full Story GamePlay Loop
 
-## MAIN STORY LOOP:
-1. `Examine` gold picture frame
+### Main Story Loop
+1. `Examine` old picture frame
 2. `Pickup` brass key
 3. `Examine` red bowl
 4. `Pick up` crumpled note
-5. `Use` command : "Brass Key with Locked Iron Door"
+5. `Use` brass key with locked iron door
 6. `Go` north
 7. `Go` west 
-8. `Use` command : "Crumpled Note with sealed chamber door"
+8. `Use` crumpled note with sealed chamber door
 9. `Pickup` wooden stick 
 10. `Go` north
-11. `Use` command: "Wooden Stick with glass display case"
+11. `Use` wooden stick with glass display case
 12. `Pickup` ancient spell book
 13. `Go` south 
-14. `Give` command: "Ancient spell book to mysterious wizard"
-15. `Use` command: "Silver key with locked iron chest"
+14. `Give` ancient spell book to mysterious wizard
+15. `Use` ailver key with locked iron chest
 16. `Pick up` gold coin
 17. `Go` east
 18. `Go` north
-19. `Give` command: "Gold coin to dungeon guard"
-20. `Use` command "Exit key with heavy exit door"
+19. `Give` gold coin to dungeon guard
+20. `Use` exit key with heavy exit door
 21. `Go` north
-22. end of the game
+22. End of the game!
 
-## secret story Loop
-1. Examine gold picture frame
-2. Pickup brass key 
-3. Use command : "Brass Key with Locked Iron Door"
-4. go north
-5. go west 
-6. pick up rusty key
-7. go east
-8. go south
-9. Give command : "rusty key to old prisoner"
-10. get "concealed weapon"
-11. go north
-12. go north
-13. use concealed weapon on dungeon guard
-14. examine dead guard
-15. pickup exit key
-16. use command: exit key with exit door
-17. go north and finish the game
+### Secret Story Loop
+1. `Examine` gold picture frame
+2. `Pickup` brass key 
+3. `Use` brass key with locked iron door
+4. `Go` north
+5. `Go` west 
+6. `Pick` up rusty key
+7. `Go` east
+8. `Go` south
+9. `Give` rusty key to old prisoner
+10. `Get` concealed weapon
+11. `Go` north
+12. `Go` north
+13. `Use` concealed weapon on dungeon guard
+14. `Examine` dead guard
+15. `Pickup` exit key
+16. `Use` exit key with exit door
+17. `Go` north
+18. End of the game!
 
 
 
@@ -136,57 +137,141 @@ EscapeRoom/
 │   └── main/
 │       ├── java/
 │       │   └── gp2212/
-│       │       └── escaperoom/
-│       │           ├── Character.java
-│       │           ├── Command.java
-│       │           ├── Connection.java
-│       │           ├── DataLoader.java
-│       │           ├── GameData.java
-│       │           ├── GameEngine.java
-│       │           ├── GameObject.java
-│       │           ├── GameUi.java
-│       │           ├── HelloApplication.java
-│       │           ├── HelloController.java
-│       │           ├── Launcher.java
-│       │           ├── Location.java
-│       │           └── Player.java
-│       │       module-info.java
+│       │       ├── escaperoom/
+│       │       │   ├── Character.java
+│       │       │   ├── Command.java
+│       │       │   ├── ComprehensiveTest.java
+│       │       │   ├── Connection.java
+│       │       │   ├── DataLoader.java
+│       │       │   ├── DropCommand.java
+│       │       │   ├── ExamineCommand.java
+│       │       │   ├── GameData.java
+│       │       │   ├── GameEngine.java
+│       │       │   ├── GameObject.java
+│       │       │   ├── GameUi.java
+│       │       │   ├── GiveCommand.java
+│       │       │   ├── GiveRule.java
+│       │       │   ├── GoCommand.java
+│       │       │   ├── HelloApplication.java
+│       │       │   ├── HelloController.java
+│       │       │   ├── InstructionController.java
+│       │       │   ├── JDataLoader.java
+│       │       │   ├── Launcher.java
+│       │       │   ├── Location.java
+│       │       │   ├── MainMenuConroller.java
+│       │       │   ├── PickUpCommand.java
+│       │       │   ├── Player.java
+│       │       │   ├── TalkCommand.java
+│       │       │   ├── UseCommand.java
+│       │       │   └── UseRule.java
+│       │       └── module-info.java
 │       └── resources/
 │           └── gp2212/
-│               ├── escaperoom/
-│               ├── game-view.fxml
-│               ├── hello-view.fxml
-│               ├── main-menu.fxml
-│               ├── MainMenuController.java
-│               ├── styles.css
-│               └── images/
-│                   ├── room1.png
-│                   ├── room2.png
-│                   ├── room3.png
-│                   ├── room4.png
-│                   └── room5.png
+│               └── escaperoom/
+│                   ├── images/
+│                   │   ├── bowl.png
+│                   │   ├── brokenmirror.png
+│                   │   ├── chamberdoor.png
+│                   │   ├── death.jpg
+│                   │   ├── frame.png
+│                   │   ├── freedom.jpg
+│                   │   ├── glassdisplaycase.png
+│                   │   ├── irondoor.png
+│                   │   ├── mysteriouswizard.png
+│                   │   ├── oldprisoner.png
+│                   │   ├── room1.png
+│                   │   ├── room2.png
+│                   │   ├── room3.png
+│                   │   ├── room4.png
+│                   │   ├── room5.png
+│                   │   ├── rustyknife.png
+│                   │   ├── spider.png
+│                   │   ├── stonepedestal.png
+│                   │   ├── stool.png
+│                   │   ├── table.png
+│                   │   ├── thickvines.png
+│                   │   ├── woodenchest.png
+│                   │   └── woodenstick.png
+│                   ├── game-view.fxml
+│                   ├── hello-view.fxml
+│                   ├── main-menu.fxml
+│                   ├── MainMenuController.java
+│                   └── styles.css
 ├── target/
 │   ├── classes/
 │   │   ├── gp2212/
 │   │   │   └── escaperoom/
-│   │   │       ├── Characer.class
+│   │   │       └── images/
+│   │   │       │   ├── bowl.png
+│   │   │       │   ├── brokenmirror.png
+│   │   │       │   ├── chamberdoor.png
+│   │   │       │   ├── death.jpg
+│   │   │       │   ├── frame.png
+│   │   │       │   ├── freedom.jpg
+│   │   │       │   ├── glassdisplaycase.png
+│   │   │       │   ├── irondoor.png
+│   │   │       │   ├── mysteriouswizard.png
+│   │   │       │   ├── oldprisoner.png
+│   │   │       │   ├── room1.png
+│   │   │       │   ├── room2.png
+│   │   │       │   ├── room3.png
+│   │   │       │   ├── room4.png
+│   │   │       │   ├── room5.png
+│   │   │       │   ├── rustyknife.png
+│   │   │       │   ├── spider.png
+│   │   │       │   ├── stonepedestal.png
+│   │   │       │   ├── stool.png
+│   │   │       │   ├── table.png
+│   │   │       │   ├── thickvines.png
+│   │   │       │   ├── woodenchest.png
+│   │   │       │   └── woodenstick.png
+│   │   │       ├── Character.class
 │   │   │       ├── Command.class
 │   │   │       ├── CommandResult.class
+│   │   │       ├── ComprehensiveTest.class
+│   │   │       ├── Connection.class
+│   │   │       ├── DataLoader.class
+│   │   │       ├── DropCommand.class
+│   │   │       ├── ExamineCommand.class
 │   │   │       ├── game-view.fxml
+│   │   │       ├── GameData.class
 │   │   │       ├── GameEngine.class
 │   │   │       ├── GameException.class
 │   │   │       ├── GameObject.class
 │   │   │       ├── GameUi.class
-│   │   │       ├── GameUi$DummyDataLoader.class
-│   │   │       ├── hell-view.fxml
+│   │   │       ├── GiveCommand.class
+│   │   │       ├── GiveRule.class
+│   │   │       ├── GoCommand.class
 │   │   │       ├── HelloApplication.class
 │   │   │       ├── HelloController.class
+│   │   │       ├── instruction-view.fxml
+│   │   │       ├── InstructionController.class
+│   │   │       ├── JDataLoader.class
+│   │   │       ├── JDataLoader$SimpleItem.class
 │   │   │       ├── Launcher.class
-│   │   │       └── layer.class
+│   │   │       ├── Location.class
+│   │   │       ├── main-menu.fxml
+│   │   │       ├── MainMenuConroller.class
+│   │   │       ├── PickUpCommand.class
+│   │   │       ├── Player.class
+│   │   │       ├── styles.css
+│   │   │       ├── TalkCommand.class
+│   │   │       ├── test_scenario.json
+│   │   │       ├── UseCommand.class
+│   │   │       ├── UseCommand$CharacterProxy.class
+│   │   │       └── UseRule.class
 │   │   └── module-info.class
-│   └── test-classes/
+│   ├── generated-sources/
+│   │   └── annotations/
+│   └── maven-status/
+│       └── maven-compiler-plugin/
+│           └── compile/
+│               └── default-compile/
+│                   ├── createdFiles.lst
+│                   └── inputFiles.lst
 ├── .gitignore
 ├── mvnw
+├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
